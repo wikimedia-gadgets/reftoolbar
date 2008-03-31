@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 202145952 as of 21:31, March 30, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 202182776 as of 00:27, March 31, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -56,36 +56,36 @@ function citeNewsWeb(templatename) {
   template = templatename;
   newtime = getTime();
   numforms++;
-  form = '<div id=\"citediv'+numforms+'\"><form id=\"citeform'+numforms+'\">'+
-    '<table cellspacing=\"5\" border=\"1\" bordercolor=\"#808080\">'+
-    '<tr><td width=\"120\"><label for=\"url\">&nbsp;URL: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"url\"></td>'+
-    '<td width=\"120\"><label for=\"title\">&nbsp;Title: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"title\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"last\">&nbsp;Last name: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"last\"></td>'+
-    '<td width=\"120\"><label for=\"first\">&nbsp;First name: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"first\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"coauthors\">&nbsp;Coauthors: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"coauthors\"></td>'+
-    '<td width=\"120\"><label for=\"date\">&nbsp;Publication date: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"date\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"work\">&nbsp;Work: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"work\"></td>'+
-    '<td width=\"120\"><label for=\"publisher\">&nbsp;Publisher: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"publisher\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"pages\">&nbsp;Pages: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"pages\"></td>'+
-    '<td width=\"120\"><label for=\"language\">&nbsp;Language: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"language\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"date\">&nbsp;Date: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"date\"></td>'+
-    '<td width=\"120\"><label for=\"accessdate\">&nbsp;Access date: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"accessdate\" value=\"'+ newtime +'\"></td></tr>'+
-    '<input type=\"button\" value=\"Add citation\" onClick=\"addcites(template)\">'+
+  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
+    '<td width="120"><label for="title">&nbsp;Title: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="title"></td></tr>'+
+    '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
+    '<td width="120"><label for="first">&nbsp;First name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="first"></td></tr>'+
+    '<tr><td width="120"><label for="coauthors">&nbsp;Coauthors: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="coauthors"></td>'+
+    '<td width="120"><label for="date">&nbsp;Publication date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="date"></td></tr>'+
+    '<tr><td width="120"><label for="work">&nbsp;Work: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="work"></td>'+
+    '<td width="120"><label for="publisher">&nbsp;Publisher: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="publisher"></td></tr>'+
+    '<tr><td width="120"><label for="pages">&nbsp;Pages: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="pages"></td>'+
+    '<td width="120"><label for="language">&nbsp;Language: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
+    '<tr><td width="120"><label for="date">&nbsp;Date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="date"></td>'+
+    '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="accessdate" value="'+ newtime +'"></td></tr>'+
     '</table>'+
+    '<input type="button" value="Add citation" onClick="addcites(template)"><input type="button" value="Cancel" onClick="hideBox()">'+
  '</form></div>';
-   document.getElementById('wikiPreview').innerHTML += form;
+   document.getElementById('toolbar').innerHTML += form;
 }
 
 function citeBook() {
@@ -94,50 +94,54 @@ function citeBook() {
   }
   template = "cite book";
   numforms++;
-  form = '<div id=\"citediv'+numforms+'\"><form id=\"citeform'+numforms+'\">'+
-    '<table cellspacing=\"5\" border=\"1\" bordercolor=\"#808080\">'+
-    '<tr><td width=\"120\"><label for=\"last\">&nbsp;Last name: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"last\"></td>'+
-    '<td width=\"120\"><label for=\"first\">&nbsp;First name: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"first\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"coauthors\">&nbsp;Coauthors: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"coauthors\"></td>'+
-    '<td width=\"120\"><label for=\"others\">&nbsp;Others: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"others\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"title\">&nbsp;Title: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"title\"></td>'+
-    '<td width=\"120\"><label for=\"editor\">&nbsp;Editor: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"editor\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"publisher\">&nbsp;Publisher: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"publisher\"></td>'+
-    '<td width=\"120\"><label for=\"location\">&nbsp;Location: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"Location\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"date\">&nbsp;Publication date: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"date\"></td>'+
-    '<td width=\"120\"><label for=\"edition\">&nbsp;Edition: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"edition\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"series\">&nbsp;Series: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"series\"></td>'+
-    '<td width=\"120\"><label for=\"volume\">&nbsp;Volume: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"volume\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"pages\">&nbsp;Pages: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"pages\"></td>'+
-    '<td width=\"120\"><label for=\"chapter\">&nbsp;Chapter: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"chapter\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"isbn\">&nbsp;ISBN: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"isbn\"></td>'+
-    '<td width=\"120\"><label for=\"oclc\">&nbsp;OCLC: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"oclc\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"url\">&nbsp;URL: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"url\"></td>'+
-    '<td width=\"120\"><label for=\"accessdate\">&nbsp;Access date: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"accessdate\"></td></tr>'+
-    '<tr><td width=\"120\"><label for=\"language\">&nbsp;Language: </label></td>'+
-              '<td width=\"400\"><input type=\"text\" style=\"width:100%\" id=\"language\"></td></tr>'+
-    '<input type=\"button\" value=\"Add citation\" onClick=\"addcites(template)\">'+
+  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
+    '<td width="120"><label for="first">&nbsp;First name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="first"></td></tr>'+
+    '<tr><td width="120"><label for="coauthors">&nbsp;Coauthors: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="coauthors"></td>'+
+    '<td width="120"><label for="others">&nbsp;Others: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="others"></td></tr>'+
+    '<tr><td width="120"><label for="title">&nbsp;Title: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="title"></td>'+
+    '<td width="120"><label for="editor">&nbsp;Editor: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="editor"></td></tr>'+
+    '<tr><td width="120"><label for="publisher">&nbsp;Publisher: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="publisher"></td>'+
+    '<td width="120"><label for="location">&nbsp;Location: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="Location"></td></tr>'+
+    '<tr><td width="120"><label for="date">&nbsp;Publication date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="date"></td>'+
+    '<td width="120"><label for="edition">&nbsp;Edition: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="edition"></td></tr>'+
+    '<tr><td width="120"><label for="series">&nbsp;Series: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="series"></td>'+
+    '<td width="120"><label for="volume">&nbsp;Volume: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="volume"></td></tr>'+
+    '<tr><td width="120"><label for="pages">&nbsp;Pages: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="pages"></td>'+
+    '<td width="120"><label for="chapter">&nbsp;Chapter: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="chapter"></td></tr>'+
+    '<tr><td width="120"><label for="isbn">&nbsp;ISBN: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="isbn"></td>'+
+    '<td width="120"><label for="oclc">&nbsp;OCLC: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="oclc"></td></tr>'+
+    '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
+    '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="accessdate"></td></tr>'+
+    '<tr><td width="120"><label for="language">&nbsp;Language: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
     '</table>'+
+    '<input type="button" value="Add citation" onClick="addcites(template)"><input type="button" value="Cancel" onClick="hideBox()">'+
  '</form></div>';
-   document.getElementById('wikiPreview').innerHTML += form;
+   document.getElementById('toolbar').innerHTML += form;
+}
+
+function hideBox() {
+  document.getElementById('citediv'+numforms).style.display = 'none';
 }
 
 function addcites(template) {
