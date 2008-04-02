@@ -5,27 +5,39 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 202182776 as of 00:27, March 31, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 202716829 as of 03:31, April 2, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
 var numforms = 0;
-function fancyButton(image, JSfunction, title) {
-  button = document.createElement('a');
-  button.href = JSfunction;
-  button.title = title;
-  buttonimage = document.createElement('img');
-  buttonimage.src = image;
-  buttonimage.alt = title;
-  button.appendChild(buttonimage);
-  document.getElementById('toolbar').appendChild(button);
-}
-
 function refbuttons() {
   if (mwCustomEditButtons && document.getElementById('toolbar')) {
-    fancyButton("http://upload.wikimedia.org/wikipedia/commons/9/91/Button_cite_web.png", "javascript:citeWeb()", "Web citation");
-    fancyButton("http://upload.wikimedia.org/wikipedia/commons/2/2c/Button_cite_news.png", "javascript:citeNews()", "News citation");
-    fancyButton("http://upload.wikimedia.org/wikipedia/commons/e/ef/Button_cite_book.png", "javascript:citeBook()", "Book citation");
+    button = document.createElement('a');
+    button.href = "javascript:easyCiteMain()";
+    button.title = "Insert Citation";
+    buttonimage = document.createElement('img');
+    buttonimage.src = "http://upload.wikimedia.org/wikipedia/commons/e/ea/Button_easy_cite.png";
+    buttonimage.alt = "Insert Citation";
+    button.appendChild(buttonimage);
+    document.getElementById('toolbar').appendChild(button);
+  }
+}
+function hideInitial() {
+  document.getElementById('citeselect').style.display = 'none';
+  if (document.getElementById('citediv1') ) {
+    hideBox();
+  }
+}
+
+function easyCiteMain() {
+  if (!document.getElementById('citeselect') ) {
+    selection = '<div id="citeselect"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
+    '<input type="button" value="Cite News" onclick="citeNews()" />'+
+    '<input type="button" value="Cite Book" onclick="citeBook()" />'+
+    '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
+    document.getElementById('toolbar').innerHTML += selection;
+  } else {
+    document.getElementById('citeselect').style.display = '';
   }
 }
 
@@ -83,7 +95,7 @@ function citeNewsWeb(templatename) {
     '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="accessdate" value="'+ newtime +'"></td></tr>'+
     '</table>'+
-    '<input type="button" value="Add citation" onClick="addcites(template)"><input type="button" value="Cancel" onClick="hideBox()">'+
+    '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
    document.getElementById('toolbar').innerHTML += form;
 }
@@ -135,7 +147,7 @@ function citeBook() {
     '<tr><td width="120"><label for="language">&nbsp;Language: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
     '</table>'+
-    '<input type="button" value="Add citation" onClick="addcites(template)"><input type="button" value="Cancel" onClick="hideBox()">'+
+    '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
    document.getElementById('toolbar').innerHTML += form;
 }
