@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 202716829 as of 03:31, April 2, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 202730713 as of 05:00, April 2, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -25,7 +25,7 @@ function refbuttons() {
 function hideInitial() {
   document.getElementById('citeselect').style.display = 'none';
   if (document.getElementById('citediv1') ) {
-    hideBox();
+    document.getElementById('citediv'+numforms).style.display = 'none';
   }
 }
 
@@ -150,10 +150,6 @@ function citeBook() {
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
    document.getElementById('toolbar').innerHTML += form;
-}
-
-function hideBox() {
-  document.getElementById('citediv'+numforms).style.display = 'none';
 }
 
 function addcites(template) {
