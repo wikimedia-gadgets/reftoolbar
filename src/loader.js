@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 203424567 as of 01:18, April 5, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 204536298 as of 20:47, April 9, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -34,6 +34,7 @@ function easyCiteMain() {
     selection = '<div id="citeselect"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
     '<input type="button" value="Cite News" onclick="citeNews()" />'+
     '<input type="button" value="Cite Book" onclick="citeBook()" />'+
+    '<input type="button" value="Cite Journal" onclick="citeJournal()" />'+
     '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
     document.getElementById('toolbar').innerHTML += selection;
   } else {
@@ -121,7 +122,7 @@ function citeBook() {
     '<tr><td width="120"><label for="publisher">&nbsp;Publisher: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="publisher"></td>'+
     '<td width="120"><label for="location">&nbsp;Location: </label></td>'+
-              '<td width="400"><input type="text" style="width:100%" id="Location"></td></tr>'+
+              '<td width="400"><input type="text" style="width:100%" id="location"></td></tr>'+
     '<tr><td width="120"><label for="date">&nbsp;Publication date: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="date"></td>'+
     '<td width="120"><label for="edition">&nbsp;Edition: </label></td>'+
@@ -144,6 +145,52 @@ function citeBook() {
               '<td width="400"><input type="text" style="width:100%" id="accessdate"></td></tr>'+
     '<tr><td width="120"><label for="language">&nbsp;Language: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
+    '</table>'+
+    '<input type="button" value="Add citation" onClick="addcites(template)">'+
+ '</form></div>';
+   document.getElementById('toolbar').innerHTML += form;
+}
+
+function citeJournal() {
+  if (numforms != 0) {
+    document.getElementById('citediv'+numforms).style.display = 'none';
+  }
+  template = "cite journal";
+  numforms++;
+  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
+    '<td width="120"><label for="first">&nbsp;First name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="first"></td></tr>'+
+    '<tr><td width="120"><label for="coauthors">&nbsp;Coauthors: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="coauthors"></td>'+
+    '<td width="120"><label for="date">&nbsp;Publication date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="date"></td></tr>'+
+    '<tr><td width="120"><label for="title">&nbsp;Title: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="title"></td>'+
+    '<td width="120"><label for="journal">&nbsp;Journal: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="journal"></td></tr>'+
+    '<tr><td width="120"><label for="publisher">&nbsp;Publisher: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="publisher"></td>'+
+    '<td width="120"><label for="location">&nbsp;Location: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="location"></td></tr>'+
+    '<tr><td width="120"><label for="volume">&nbsp;Volume: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="volume"></td>'+
+    '<td width="120"><label for="issue">&nbsp;Issue: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="issue"></td></tr>'+
+    '<tr><td width="120"><label for="pages">&nbsp;Pages: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="pages"></td>'+
+    '<td width="120"><label for="issn">&nbsp;ISSN: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="issn"></td></tr>'+
+    '<tr><td width="120"><label for="oclc">&nbsp;OCLC: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="oclc"></td>'+
+    '<td width="120"><label for="language">&nbsp;Language: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
+    '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
+    '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="accessdate"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
