@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 206058358 as of 17:24, April 16, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 206344362 as of 21:51, April 17, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -22,6 +22,7 @@ function refbuttons() {
     document.getElementById('toolbar').appendChild(button);
   }
 }
+
 function hideInitial() {
   document.getElementById('citeselect').style.display = 'none';
   if (document.getElementById('citediv1') ) {
@@ -36,7 +37,7 @@ function easyCiteMain() {
     '<input type="button" value="Cite Book" onclick="citeBook()" />'+
     '<input type="button" value="Cite Journal" onclick="citeJournal()" />'+
     '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
-    document.getElementById('toolbar').innerHTML += selection;
+    document.getElementById('editform').innerHTML = selection + document.getElementById('editform').innerHTML;
   } else {
     document.getElementById('citeselect').style.display = '';
   }
@@ -67,7 +68,7 @@ function citeNewsWeb(templatename) {
   template = templatename;
   newtime = getTime();
   numforms++;
-  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+  form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
     '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
@@ -94,7 +95,7 @@ function citeNewsWeb(templatename) {
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
-   document.getElementById('toolbar').innerHTML += form;
+   document.getElementById('citeselect').innerHTML += form;
 }
 
 function citeBook() {
@@ -103,7 +104,7 @@ function citeBook() {
   }
   template = "cite book";
   numforms++;
-  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+  form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
@@ -146,7 +147,7 @@ function citeBook() {
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
-   document.getElementById('toolbar').innerHTML += form;
+   document.getElementById('citeselect').innerHTML += form;
 }
 
 function citeJournal() {
@@ -155,7 +156,7 @@ function citeJournal() {
   }
   template = "cite journal";
   numforms++;
-  form = '<div id="citediv'+numforms+'"><form id="citeform'+numforms+'">'+
+  form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
@@ -192,11 +193,11 @@ function citeJournal() {
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
-   document.getElementById('toolbar').innerHTML += form;
+   document.getElementById('citeselect').innerHTML += form;
 }
 
 function addcites(template) {
-  cites = document.getElementById('citeform'+numforms).getElementsByTagName('input');
+  cites = document.getElementById('citediv'+numforms).getElementsByTagName('input');
   var insert = "<ref>{{" + template;
   for (var i=0; i<cites.length-1; i++) {
     if (cites[i].value != '') {
