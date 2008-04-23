@@ -5,13 +5,14 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 207487791 as of 00:09, April 23, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 207495443 as of 00:48, April 23, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
 var numforms = 0;
+var wikEdAutoUpdateUrl;
 function refbuttons() {
-  if (mwCustomEditButtons && document.getElementById('toolbar')) {
+  if (mwCustomEditButtons && document.getElementById('toolbar') && wikEdAutoUpdateUrl == null) {
     button = document.createElement('a');
     button.href = "javascript:easyCiteMain()";
     button.title = "Insert Citation";
