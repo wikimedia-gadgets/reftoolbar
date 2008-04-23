@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 206344362 as of 21:51, April 17, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 207487791 as of 00:09, April 23, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -20,6 +20,12 @@ function refbuttons() {
     buttonimage.alt = "Insert Citation";
     button.appendChild(buttonimage);
     document.getElementById('toolbar').appendChild(button);
+    selection = '<div id="citeselect" style="display:none"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
+      '<input type="button" value="Cite News" onclick="citeNews()" />'+
+      '<input type="button" value="Cite Book" onclick="citeBook()" />'+
+      '<input type="button" value="Cite Journal" onclick="citeJournal()" />'+
+      '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
+    document.getElementById('editform').innerHTML = selection + document.getElementById('editform').innerHTML;
   }
 }
 
@@ -31,16 +37,7 @@ function hideInitial() {
 }
 
 function easyCiteMain() {
-  if (!document.getElementById('citeselect') ) {
-    selection = '<div id="citeselect"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
-    '<input type="button" value="Cite News" onclick="citeNews()" />'+
-    '<input type="button" value="Cite Book" onclick="citeBook()" />'+
-    '<input type="button" value="Cite Journal" onclick="citeJournal()" />'+
-    '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
-    document.getElementById('editform').innerHTML = selection + document.getElementById('editform').innerHTML;
-  } else {
-    document.getElementById('citeselect').style.display = '';
-  }
+  document.getElementById('citeselect').style.display = '';
 }
 
 function getTime() {
@@ -91,7 +88,9 @@ function citeNewsWeb(templatename) {
     '<td width="120"><label for="language">&nbsp;Language: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
     '<tr><td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
-              '<td width="400"><input type="text" style="width:100%" id="accessdate" value="'+ newtime +'"></td></tr>'+
+              '<td width="400"><input type="text" style="width:100%" id="accessdate" value="'+ newtime +'"></td>'+
+    '<td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
@@ -143,7 +142,9 @@ function citeBook() {
     '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="accessdate"></td></tr>'+
     '<tr><td width="120"><label for="language">&nbsp;Language: </label></td>'+
-              '<td width="400"><input type="text" style="width:100%" id="language"></td></tr>'+
+              '<td width="400"><input type="text" style="width:100%" id="language"></td>'+
+    '<td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
@@ -190,6 +191,8 @@ function citeJournal() {
               '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
     '<td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="accessdate"></td></tr>'+
+    '<tr><td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
+              '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites(template)">'+
  '</form></div>';
@@ -198,15 +201,19 @@ function citeJournal() {
 
 function addcites(template) {
   cites = document.getElementById('citediv'+numforms).getElementsByTagName('input');
-  var insert = "<ref>{{" + template;
+  var citebegin = '<ref';
+  var citeinner = '>{{' + template;
   for (var i=0; i<cites.length-1; i++) {
-    if (cites[i].value != '') {
-     insert += "|" + cites[i].id + "=" + cites[i].value;
+    if (cites[i].value != '' && cites[i].id != "refname") {
+      citeinner += "|" + cites[i].id + "=" + cites[i].value;
+    }
+    else if (cites[i].value != '' && cites[i].id == "refname") {
+      citebegin += ' name="' + cites[i].value + '"';
     }
   }
-  insert += "}}</ref>";
-  insertTags(insert, '', '');
+  cite = citebegin + citeinner + "}}</ref>";
+  insertTags(cite, '', '');
   document.getElementById('citediv'+numforms).style.display = 'none';
-}
+} 
 
 hookEvent("load", refbuttons);
