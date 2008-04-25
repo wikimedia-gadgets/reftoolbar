@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 207701063 as of 21:19, April 23, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 208141281 as of 16:52, April 25, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -25,18 +25,11 @@ function refbuttons() {
       citemain = document.createElement('div');
       citemain.style.display = 'none';
       citemain.setAttribute('Id', 'citeselect');
-      selection = document.createElement('select');
-      selection.appendChild( addOption("", "Citation templates") );
-      selection.appendChild( addOption("citeWeb()", "Cite Web") );
-      selection.appendChild( addOption("citeNews()", "Cite News") );
-      selection.appendChild( addOption("citeBook()", "Cite Book") );
-      selection.appendChild( addOption("citeJournal()", "Cite Journal") );
-      cancel = document.createElement('input');
-      cancel.setAttribute("type", "button");
-      cancel.setAttribute("onclick", "hideInitial()");
-      cancel.setAttribute("value", "Cancel");
-      citemain.appendChild(selection);
-      citemain.appendChild(cancel);
+      citemain.appendChild( addOption("citeWeb()", "Cite Web") );
+      citemain.appendChild( addOption("citeNews()", "Cite News") );
+      citemain.appendChild( addOption("citeBook()", "Cite Book") );
+      citemain.appendChild( addOption("citeJournal()", "Cite Journal") );
+      citemain.appendChild( addOption("hideInitial()", "Cancel") );
       document.getElementById('editform').insertBefore(citemain, document.getElementById('wpTextbox1'));
     }
     else {
@@ -51,9 +44,10 @@ function refbuttons() {
 }
 
 function addOption(script, text) {
-  option = document.createElement('option');
+  option = document.createElement('input');
+  option.setAttribute('type', 'button');
   option.setAttribute('onclick', script);
-  option.appendChild(document.createTextNode(text));
+  option.setAttribute("value", text);
   return option;
 }
 
