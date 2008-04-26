@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 208141281 as of 16:52, April 25, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 208275991 as of 07:01, April 26, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -30,7 +30,7 @@ function refbuttons() {
       citemain.appendChild( addOption("citeBook()", "Cite Book") );
       citemain.appendChild( addOption("citeJournal()", "Cite Journal") );
       citemain.appendChild( addOption("hideInitial()", "Cancel") );
-      document.getElementById('editform').insertBefore(citemain, document.getElementById('wpTextbox1'));
+      document.getElementById('wpTextbox1').parentNode.insertBefore(citemain, document.getElementById('wpTextbox1'));
     }
     else {
     selection = '<div id="citeselect" style="display:none"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
@@ -89,6 +89,7 @@ function citeNewsWeb(templatename) {
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
     '<td width="120"><label for="title">&nbsp;Title: </label></td>'+
@@ -114,7 +115,7 @@ function citeNewsWeb(templatename) {
     '<td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
-    '<input type="button" value="Add citation" onClick="addcites(template)">'+
+    '<input type="button" value="Add citation" onClick="addcites()">'+
  '</form></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
@@ -127,6 +128,7 @@ function citeBook() {
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
     '<td width="120"><label for="first">&nbsp;First name: </label></td>'+
@@ -168,7 +170,7 @@ function citeBook() {
     '<td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
-    '<input type="button" value="Add citation" onClick="addcites(template)">'+
+    '<input type="button" value="Add citation" onClick="addcites()">'+
  '</form></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
@@ -181,6 +183,7 @@ function citeJournal() {
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
     '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
     '<td width="120"><label for="first">&nbsp;First name: </label></td>'+
@@ -216,7 +219,7 @@ function citeJournal() {
     '<tr><td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
-    '<input type="button" value="Add citation" onClick="addcites(template)">'+
+    '<input type="button" value="Add citation" onClick="addcites()">'+
  '</form></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
@@ -224,16 +227,20 @@ function citeJournal() {
 function addcites(template) {
   cites = document.getElementById('citediv'+numforms).getElementsByTagName('input');
   var citebegin = '<ref';
-  var citeinner = '>{{' + template;
+  var citename = '';
+  var citeinner = '';
   for (var i=0; i<cites.length-1; i++) {
-    if (cites[i].value != '' && cites[i].id != "refname") {
+    if (cites[i].value != '' && cites[i].id != "refname" && cites[i].id != "template") {
       citeinner += "|" + cites[i].id + "=" + cites[i].value;
     }
-    else if (cites[i].value != '' && cites[i].id == "refname") {
+    else if (cites[i].value != '' && cites[i].id == "refname" && cites[i].id != "template") {
       citebegin += ' name="' + cites[i].value + '"';
     }
+    else if (cites[i].value != '' && cites[i].id != "refname" && cites[i].id == "template") {
+      citename = '>{{' + cites[i].value;
+    }
   }
-  cite = citebegin + citeinner + "}}</ref>";
+  cite = citebegin + citename + citeinner + "}}</ref>";
   insertTags(cite, '', '');
   document.getElementById('citediv'+numforms).style.display = 'none';
 } 
