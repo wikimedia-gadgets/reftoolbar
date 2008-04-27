@@ -5,12 +5,13 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 208275991 as of 07:01, April 26, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 208454156 as of 03:25, April 27, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
 var numforms = 0;
 var wikEdAutoUpdateUrl;
+
 function refbuttons() {
   if (mwCustomEditButtons && document.getElementById('toolbar') && wikEdAutoUpdateUrl == null) {
     button = document.createElement('a');
@@ -25,18 +26,20 @@ function refbuttons() {
       citemain = document.createElement('div');
       citemain.style.display = 'none';
       citemain.setAttribute('Id', 'citeselect');
-      citemain.appendChild( addOption("citeWeb()", "Cite Web") );
-      citemain.appendChild( addOption("citeNews()", "Cite News") );
-      citemain.appendChild( addOption("citeBook()", "Cite Book") );
-      citemain.appendChild( addOption("citeJournal()", "Cite Journal") );
+      citemain.appendChild( addOption("citeWeb()", "Web") );
+      citemain.appendChild( addOption("citeNews()", "News") );
+      citemain.appendChild( addOption("citeBook()", "Book") );
+      citemain.appendChild( addOption("citeJournal()", "Journal") );
+      citemain.appendChild( addOption("citeNamedRef()", "Named references") );
       citemain.appendChild( addOption("hideInitial()", "Cancel") );
       document.getElementById('wpTextbox1').parentNode.insertBefore(citemain, document.getElementById('wpTextbox1'));
     }
     else {
-    selection = '<div id="citeselect" style="display:none"><input type="button" value="Cite Web" onclick="citeWeb()" />'+
-      '<input type="button" value="Cite News" onclick="citeNews()" />'+
-      '<input type="button" value="Cite Book" onclick="citeBook()" />'+
-      '<input type="button" value="Cite Journal" onclick="citeJournal()" />'+
+    selection = '<div id="citeselect" style="display:none"><input type="button" value="Web" onclick="citeWeb()" />'+
+      '<input type="button" value="News" onclick="citeNews()" />'+
+      '<input type="button" value="Book" onclick="citeBook()" />'+
+      '<input type="button" value="Journal" onclick="citeJournal()" />'+
+      '<input type="button" value="Named references" onclick="citeNamedRef()" />'+
       '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
     document.getElementById('editform').innerHTML = selection + document.getElementById('editform').innerHTML;
     }
@@ -85,10 +88,17 @@ function citeNewsWeb(templatename) {
     document.getElementById('citediv'+numforms).style.display = 'none';
   }
   template = templatename;
+  var legend;
+  if (template="cite web") {
+    legend = "Cite web source";
+  } else {
+    legend = "Cite news source";
+  }
   newtime = getTime();
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
-    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<fieldset><legend>'+legend+'</legend>'+
+    '<table cellspacing="5">'+
     '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="url">&nbsp;URL: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="url"></td>'+
@@ -116,7 +126,7 @@ function citeNewsWeb(templatename) {
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites()">'+
- '</form></div>';
+ '</fieldset></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
 
@@ -127,7 +137,8 @@ function citeBook() {
   template = "cite book";
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
-    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<fieldset><legend>Cite book source</legend>'+
+    '<table cellspacing="5">'+
     '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
@@ -171,7 +182,7 @@ function citeBook() {
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites()">'+
- '</form></div>';
+ '</fieldset></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
 
@@ -182,7 +193,8 @@ function citeJournal() {
   template = "cite journal";
   numforms++;
   form = '<div id="citediv'+numforms+'">'+
-    '<table cellspacing="5" border="1" bordercolor="#808080">'+
+    '<fieldset><legend>Cite book source</legend>'+
+    '<table cellspacing="5">'+
     '<input type="hidden" value="'+template+'" id="template">'+
     '<tr><td width="120"><label for="last">&nbsp;Last name: </label></td>'+
               '<td width="400"><input type="text" style="width:100%" id="last"></td>'+
@@ -220,7 +232,7 @@ function citeJournal() {
               '<td width="400"><input type="text" style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites()">'+
- '</form></div>';
+ '</fieldset></div>';
    document.getElementById('citeselect').innerHTML += form;
 }
 
@@ -244,5 +256,62 @@ function addcites(template) {
   insertTags(cite, '', '');
   document.getElementById('citediv'+numforms).style.display = 'none';
 } 
+
+function getNamedRefs() {
+  text = document.getElementById('wpTextbox1').value;
+  regex = /<\s*?ref\s+?name\s*?=\s*?['"]?([^"']*?)['"]?\s*?>/gi  //'
+  var namedrefs = new Array();
+  var i=0;
+  var nr=true;
+  do {
+    ref = regex.exec(text);
+    if(ref != null){
+      namedrefs[i] = ref[1];
+      i++;
+    } else {
+      nr=false;
+    }
+  } while (nr==true);
+  return namedrefs;
+}
+
+function citeNamedRef() {
+  namedrefs = getNamedRefs();
+  if (namedrefs == '') {
+    if (numforms != 0) {
+      document.getElementById('citediv'+numforms).style.display = 'none';
+    }
+    numforms++;
+    out = '<div id="citediv'+numforms+'"><fieldset>'+
+      '<legend>References in text</legend>There are no named refs (<tt>&lt;ref name="Name"&gt;</tt>) in the text</fieldset></div>';
+    document.getElementById('citeselect').innerHTML += out;
+  }
+  else {
+    if (numforms != 0) {
+      document.getElementById('citediv'+numforms).style.display = 'none';
+    }
+    numforms++;
+    form = '<div id="citediv'+numforms+'">'+
+      '<fieldset><legend>References in article</legend>'+
+      '<table cellspacing="5">'+
+      '<tr><td><label for="namedrefs">&nbsp;Named references in text</label></td>'+
+            '<td><select name="namedrefs" id="namedrefs">';
+    for (var i=0;i<namedrefs.length;i++) {
+      form+= '<option value="'+namedrefs[i]+'">'+namedrefs[i]+'</option>';
+    }
+    form+= '</select>'+
+      '</td></tr></table>'+
+      '<input type="button" value="Add citation" onClick="addnamedcite()">'+
+      '</fieldset></div>';
+     document.getElementById('citeselect').innerHTML += form;
+  }
+}
+
+function addnamedcite() {
+  name = document.getElementById('citediv'+numforms).getElementsByTagName('select')[0].value;
+  ref = '<ref name="'+name+'" />';
+  insertTags(ref, '', '');
+  document.getElementById('citediv'+numforms).style.display = 'none';  
+}
 
 hookEvent("load", refbuttons);
