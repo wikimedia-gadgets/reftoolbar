@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 208454156 as of 03:25, April 27, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 208865990 as of 22:46, April 28, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -259,14 +259,14 @@ function addcites(template) {
 
 function getNamedRefs() {
   text = document.getElementById('wpTextbox1').value;
-  regex = /<\s*?ref\s+?name\s*?=\s*?['"]?([^"']*?)['"]?\s*?>/gi  //'
+  regex = /<\s*?ref\s+?name\s*?=\s*?(('([^']*?)')|("([^"]*?)"))\s*?>/gi //'
   var namedrefs = new Array();
   var i=0;
   var nr=true;
   do {
     ref = regex.exec(text);
     if(ref != null){
-      namedrefs[i] = ref[1];
+      namedrefs[i] = ref[5];
       i++;
     } else {
       nr=false;
