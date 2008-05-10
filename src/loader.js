@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 208865990 as of 22:46, April 28, 2008 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 211406421 as of 04:59, May 10, 2008 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -89,7 +89,7 @@ function citeNewsWeb(templatename) {
   }
   template = templatename;
   var legend;
-  if (template="cite web") {
+  if (template=="cite web") {
     legend = "Cite web source";
   } else {
     legend = "Cite news source";
