@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 256002428 as of 2008-12-05T07:48:12 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 257537790 as of 2008-12-12T18:26:23 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -21,14 +21,14 @@ function refbuttons() {
     buttonimage.alt = "Insert Citation";
     button.appendChild(buttonimage);
     var toolbar = document.getElementById('toolbar');
-    if (toolbar.style != null) {
-      toolbar.style.height = 'auto';
-    }
-    else {
-    	toolbar.setAttribute('style', 'margin-bottom: 6px; height: auto;');
-    }
-    toolbar.appendChild(button);
     if (navigator.userAgent.indexOf('MSIE') == -1) {
+      if (toolbar.style != null) {
+        toolbar.style.height = 'auto';
+      }
+      else {
+      	toolbar.setAttribute('style', 'margin-bottom: 6px; height: auto;');
+      }
+      toolbar.appendChild(button);
       citemain = document.createElement('div');
       citemain.style.display = 'none';
       citemain.style.margin = '0.2em 0 -0.2em 0';
@@ -43,6 +43,7 @@ function refbuttons() {
       toolbar.appendChild(citemain);
     }
     else {
+      toolbar.appendChild(button);
       selection = '<div id="citeselect" style="display:none;margin:0.2em 0 -0.2em 0;"><input type="button" value="Web" onclick="citeWeb()" />'+
       '<input type="button" value="News" onclick="citeNews()" />'+
       '<input type="button" value="Book" onclick="citeBook()" />'+
