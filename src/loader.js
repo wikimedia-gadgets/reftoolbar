@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from version 257537790 as of 2008-12-12T18:26:23 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from version 257787002 as of 2008-12-13T23:10:06 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 
@@ -44,14 +44,14 @@ function refbuttons() {
     }
     else {
       toolbar.appendChild(button);
-      selection = '<div id="citeselect" style="display:none;margin:0.2em 0 -0.2em 0;"><input type="button" value="Web" onclick="citeWeb()" />'+
+      selection = '<div id="citeselect" style="display:none"><input type="button" value="Web" onclick="citeWeb()" />'+
       '<input type="button" value="News" onclick="citeNews()" />'+
       '<input type="button" value="Book" onclick="citeBook()" />'+
       '<input type="button" value="Journal" onclick="citeJournal()" />'+
       '<input type="button" value="Named references" onclick="citeNamedRef()" />'+
       '<input type="button" value="Error check" onclick="dispErrors()" />'+
       '<input type="button" value="Cancel" onclick="hideInitial()" /></div>';
-      toolbar.innerHTML = toolbar.innerHTML + selection;
+      document.getElementById('editform').innerHTML = selection + document.getElementById('editform').innerHTML;
     }
   }
 }
