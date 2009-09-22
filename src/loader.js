@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from revision 264412998 as of 2009-01-16T05:53:39 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from revision 315567754 as of 2009-09-22T19:46:09 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 var numforms = 0;
@@ -136,7 +136,9 @@ function citeNewsWeb(templatename) {
       '<td width="400"><input type="text" tabindex=1 style="width:100%" id="language"></td></tr>'+
     '<tr><td width="120"><label for="accessdate">&nbsp;Access date: </label></td>'+
       '<td width="400"><input type="text" tabindex=1 style="width:100%" id="accessdate" value="'+ newtime +'"></td>'+
-    '<td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
+    '<td width="120"><label for="location">&nbsp;Location: </label></td>'+
+      '<td width="400"><input type="text" tabindex=1 style="width:100%" id="location"></td></tr>'+
+    '<tr><td width="120"><label for="refname">&nbsp;Reference name: </label></td>'+
       '<td width="400"><input type="text" tabindex=1 style="width:100%" id="refname"></td></tr>'+
     '</table>'+
     '<input type="button" value="Add citation" onClick="addcites()">'+
