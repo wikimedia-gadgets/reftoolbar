@@ -5,7 +5,7 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from revision 315567754 as of 2009-09-22T19:46:09 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from revision 326638496 as of 2009-11-19T00:17:41 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 var numforms = 0;
@@ -86,9 +86,10 @@ function getTime() {
   var nowdate = time.getUTCDate();
   if (nowdate<10) { nowdate = "0"+ nowdate.toString(); }
   var nowmonth = time.getUTCMonth()+1;
-  if (nowmonth<10) { nowmonth = "0"+ nowmonth.toString(); }
+  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  nowmonth = months[nowmonth];
   var nowyear = time.getUTCFullYear();
-  newtime =  nowyear + '-' + nowmonth + '-' + nowdate;
+  newtime =  nowdate + ' ' + nowmonth + ' ' + nowyear;
   return (newtime);
 }
 
