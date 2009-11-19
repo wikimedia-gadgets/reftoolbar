@@ -85,7 +85,7 @@ function getTime() {
   var time = new Date();
   var nowdate = time.getUTCDate();
   if (nowdate<10) { nowdate = "0"+ nowdate.toString(); }
-  var nowmonth = time.getUTCMonth()+1;
+  var nowmonth = time.getUTCMonth();
   var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   nowmonth = months[nowmonth];
   var nowyear = time.getUTCFullYear();
