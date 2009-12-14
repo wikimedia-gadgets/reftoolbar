@@ -5,11 +5,12 @@
 // | Please discuss changes on the talk page or on [[Wikipedia_talk:Gadget]] before editing. |
 // |_________________________________________________________________________________________|
 //
-// Imported from revision 326638496 as of 2009-11-19T00:17:41 from [[User:Mr.Z-man/refToolbar.js]]
+// Imported from revision 331691654 as of 2009-12-14T22:12:41 from [[User:Mr.Z-man/refToolbar.js]]
 // For a description, see [[User:Mr.Z-man/refToolbar]]
 
 var numforms = 0;
 var wikEdAutoUpdateUrl;
+var citeUserDateFormat;
 function refbuttons() {
   if (mwCustomEditButtons && document.getElementById('toolbar') ) {
     button = document.createElement('a');
@@ -81,16 +82,40 @@ function easyCiteMain() {
   document.getElementById('citeselect').style.display = '';
 }
 
+var months = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+var citeGlobalDateFormat = "<date> <monthname> <year>";
 function getTime() {
-  var time = new Date();
-  var nowdate = time.getUTCDate();
-  if (nowdate<10) { nowdate = "0"+ nowdate.toString(); }
-  var nowmonth = time.getUTCMonth();
-  var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  nowmonth = months[nowmonth];
-  var nowyear = time.getUTCFullYear();
-  newtime =  nowdate + ' ' + nowmonth + ' ' + nowyear;
-  return (newtime);
+  var datestr = '';
+  if (citeUserDateFormat) {
+    datestr = citeUserDateFormat;
+  } else {
+    datestr = citeGlobalDateFormat;
+  }
+  var DT = new Date();
+  var zmonth = '';
+  var month = DT.getUTCMonth()+1;
+  if (month < 10) {
+    zmonth = "0"+month.toString();
+  } else {
+    zmonth = month.toString();
+  }
+  month = month.toString();
+  var zdate = '';
+  var date = DT.getUTCDate()
+  if (date < 10) {
+    zdate = "0"+date.toString();
+  } else {
+    zdate = date.toString();
+  }
+  date = date.toString()
+  datestr = datestr.replace('<date>', date);
+  datestr = datestr.replace('<month>', month);
+  datestr = datestr.replace('<zdate>', zdate);
+  datestr = datestr.replace('<zmonth>', zmonth);
+  datestr = datestr.replace('<monthname>', months[DT.getUTCMonth()]);
+  datestr = datestr.replace('<year>', DT.getUTCFullYear().toString());
+  return (datestr);
 }
 
 function citeWeb() {
