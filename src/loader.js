@@ -437,7 +437,7 @@ function errorCheck() {
       while (p<allrefs.length && !skipcheck) {
         if (allrefscontent[i] == allrefscontent[p] && i != p) {
           errorlist[q] = '<tr><td width="75%"><tt>'+allrefscontent[i]+'</tt></td>';
-          errorlist[q] += '<td width="25%">Multiple refs contain this content, a <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Naming_a_ref_tag_so_it_can_be_used_more_than_once">named reference</a> should be used instead</td></tr>';
+          errorlist[q] += '<td width="25%">Multiple refs contain this content, a <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Reference name (naming a ref tag so it can be used more than once)">named reference</a> should be used instead</td></tr>';
           q++;
           samecontentexclude[sx] = allrefscontent[i]
           sx++;
@@ -478,7 +478,7 @@ function errorCheck() {
       while (z<namedrefs.length && !skipcheck) {
         if (namedrefs[k] == namedrefs[z] && k != z) {
           errorlist[q] = '<tr><td width="75%"><tt>'+namedrefs[k]+'</tt></td>';
-          errorlist[q] += '<td width="25%">Multiple references are given the same <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Naming_a_ref_tag_so_it_can_be_used_more_than_once">name</a></td></tr>';
+          errorlist[q] += '<td width="25%">Multiple references are given the same <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Reference name (naming a ref tag so it can be used more than once)">name</a></td></tr>';
           q++;
           repeatnameexclude[rx] = namedrefs[z];
           rx++;
@@ -501,7 +501,7 @@ function errorCheck() {
       if (!skipcheck) {
         if (!NRcallError(namedrefs, namedrefcalls[p])) {
           errorlist[q] = '<tr><td width="75%"><tt>'+namedrefcalls[p]+'</tt></td>';
-          errorlist[q] += '<td width="25%">A <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Naming_a_ref_tag_so_it_can_be_used_more_than_once">named reference</a> is used but not defined</td></tr>';
+          errorlist[q] += '<td width="25%">A <a href="http://en.wikipedia.org/wiki/Wikipedia:Footnotes#Reference name (naming a ref tag so it can be used more than once)">named reference</a> is used but not defined</td></tr>';
           q++;
           undefexclude[ux] = namedrefs[p];
           ux++;
