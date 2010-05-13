@@ -3,5 +3,5 @@ if( wgWikiEditorPreferences && wgWikiEditorPreferences.toolbar && wgWikiEditorPr
 } else if( wgWikiEditorPreferences && wgWikiEditorPreferences.toolbar && wgWikiEditorPreferences.toolbar.enable ) {
   importScript('User:Intelligentsium/reftools.js');
 } else {
-  importScript('User:Apoc2400/refToolbarPlus');
+  importScript('User:Apoc2400/refToolbarPlus.js');
 }
