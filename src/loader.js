@@ -4,6 +4,6 @@ if( typeof wgWikiEditorPreferences != 'undefined' && wgWikiEditorPreferences.too
  } else if( wgWikiEditorPreferences.toolbar.enable ) {
   importScript('User:Mr.Z-man/refToolbarIE.js');
  }
-} else {
+} else if (wgAction == 'edit' || wgAction == 'submit') {
   importScript('User:Apoc2400/refToolbarPlus.js');
 }
