@@ -2,7 +2,7 @@ if( typeof wgWikiEditorPreferences != 'undefined' && wgWikiEditorPreferences.too
  if( wgWikiEditorPreferences.toolbar.enable && wgWikiEditorPreferences.toolbar.dialogs && navigator.userAgent.indexOf('MSIE') == -1 ) {
   importScript('User:Mr.Z-man/refToolbar 2.0.js');
  } else if( wgWikiEditorPreferences.toolbar.enable ) {
-  importScript('User:Intelligentsium/reftools.js');
+  importScript('User:Mr.Z-man/refToolbarIE.js');
  }
 } else {
   importScript('User:Apoc2400/refToolbarPlus.js');
