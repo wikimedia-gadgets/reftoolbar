@@ -51,7 +51,6 @@ switch( wgUserLanguage ) {
     break;
   default:
     importScript('MediaWiki:RefToolbarLocal-en.js');
-    alert('test');
 }
 
 // Cite template definitions
