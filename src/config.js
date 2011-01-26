@@ -188,7 +188,6 @@ new citeTemplate('cite journal', 'Journal',
 {"field": "postscript"}
 ]);
 
-
 new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': "Check for references with the same content",
 'func': function(reflist) {
   var errors = [];
