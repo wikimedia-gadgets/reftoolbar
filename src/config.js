@@ -39,6 +39,8 @@ CiteTB.Options = {
 
 $j(document).ready( function() {
 
+// All user-facing messages
+// TODO: Document usage
 mw.usability.addMessages( { "cite-section-label" : "Cite",
 "cite-template-list" : "Templates",
 "cite-named-refs-label" : "Named refs",
@@ -284,11 +286,6 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'Usage of u
 
 CiteTB.init();
 });
-
-// All user-facing messages
-// TODO: Document usage
-
-
 
 $j(window).load(function() {
   CiteTB.init();
