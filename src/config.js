@@ -282,13 +282,13 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'Usage of u
 }}
 );
 
+CiteTB.init();
 });
 
 // All user-facing messages
 // TODO: Document usage
 
-CiteTB.init();
-});
+
 
 $j(window).load(function() {
   CiteTB.init();
