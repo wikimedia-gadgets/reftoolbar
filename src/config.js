@@ -37,6 +37,8 @@ CiteTB.Options = {
 "expandtemplates" : false
 };
 
+$j(document).ready( function() {
+
 // Cite template definitions
 new citeTemplate('cite web', 'Web',
 [ // Basic fields
@@ -240,6 +242,8 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'Usage of u
   return ret;
 }}
 );
+
+});
 
 // All user-facing messages
 // TODO: Document usage
