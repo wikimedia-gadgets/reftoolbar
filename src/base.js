@@ -47,7 +47,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
         $j('#cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype).live('click', CiteTB.initAutofill);	  
       }
 	  
-      var display = fieldobj.label ? mw.usability.getMsg(fieldobj.label) : CiteTB.fixStr(field);
+      var display = fieldobj.label ? mw.usability.getMsg('cite-accessdate-label') : CiteTB.fixStr(field);
       var tooltip = fieldobj.tooltip ? $j('<abbr />').attr('title', fieldobj.tooltip).text('*') : false;
       
       var input = '';
