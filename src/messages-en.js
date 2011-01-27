@@ -1,6 +1,6 @@
 // All user-facing messages
 // TODO: Document usage
-var refToolMessages = {"cite-section-label" : "Cite",
+mw.usability.addMessages( { "cite-section-label" : "Cite",
 "cite-template-list" : "Templates",
 "cite-named-refs-label" : "Named refs",
 "cite-named-refs-title" : "Insert a named reference",
@@ -35,6 +35,6 @@ var refToolMessages = {"cite-section-label" : "Cite",
 "cite-err-report-heading" : "Citation error report", // Heading for error report table
 "cite-err-report-close" : "Close", // Alt/title text for "close" icon on error report
 "cite-err-report-empty" : "No errors found", // Message displayed in the error report list if there are no errors
-"citeAutofillAlt" : "Autofill", // Alt text for autofill button image
-"cite-test" : "Howdy"
-};
+"cite-autofill-alt" : "Autofill", // Alt text for autofill button image
+"cite-accessdate-label" : "Access date yay!"
+});
