@@ -1,6 +1,7 @@
 // All user-facing messages
 // TODO: Document usage
-mw.usability.addMessages( { "cite-section-label" : "Cite",
+mw.usability.addMessages( { 
+"cite-section-label" : "Cite",
 "cite-template-list" : "Templates",
 "cite-named-refs-label" : "Named refs",
 "cite-named-refs-title" : "Insert a named reference",
