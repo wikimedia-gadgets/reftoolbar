@@ -789,7 +789,7 @@ CiteTB.displayErrors = function(errors) {
     var err = errors[e];
     var tr = $j('<tr style="width:100%;" />');
     var td1 = $j('<td style="border: 1px solid black; margin:1.5px; width:60%" />').html(err.err);
-    var td2 = $j('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(err.msg);
+    var td2 = $j('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(mw.usability.getMsg(err.msg));
     tr.append(td1).append(td2);
     table.append(tr);
   }
