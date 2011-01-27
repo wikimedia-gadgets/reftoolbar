@@ -48,7 +48,6 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       }
 	  
       var display = mw.usability.getMsg('cite-'+field+'-label');
-      /* var display = CiteTB.fixStr(field); */
       var tooltip = fieldobj.tooltip ? $j('<abbr />').attr('title', fieldobj.tooltip).text('*') : false;
       
       var input = '';
