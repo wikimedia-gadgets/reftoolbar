@@ -12,9 +12,9 @@ if (typeof CiteTB == 'undefined') {
 }
 
 if (wgServer == "https://secure.wikimedia.org") {
-  importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=User:Kaldari/refToolbar_2.0/base.js&action=raw&ctype=text/javascript");
+  importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=User:Mr.Z-man/refToolbar_2.0/base.js&action=raw&ctype=text/javascript");
 } else {
-  importScriptURI('http://en.wikipedia.org/w/index.php?title=User:Kaldari/refToolbar_2.0/base.js&action=raw&ctype=text/javascript');
+  importScriptURI('http://en.wikipedia.org/w/index.php?title=User:Mr.Z-man/refToolbar_2.0/base.js&action=raw&ctype=text/javascript');
 }
 // only load on edit, unless its a user JS/CSS page
 if ((wgAction == 'edit' || wgAction == 'submit') && !((wgNamespaceNumber == 2 || wgNamespaceNumber == 4) &&
@@ -67,7 +67,7 @@ CiteTB.init = function() {
   	var tem = CiteTB.Templates[t];
     sform = CiteTB.escStr(tem.shortform);
     var msg = {}
-    msg['cite-dialog-'+sform] = sform+ ' '+refToolMessages['cite-dialog-base']
+    msg['cite-dialog-'+sform] = sform+ ' '+mw.usability.getMsg('cite-dialog-base')
     mw.usability.addMessages(msg);
     var actionobj = { 
       type: 'dialog',
@@ -197,7 +197,7 @@ CiteTB.init = function() {
       init: function() {},
       html: '<div id="cite-namedref-loading">'+
         '<img src="http://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Loading.gif/Loading.gif" />'+
-        '&nbsp;'+refToolMessages['cite-loading']+'</div>',
+        '&nbsp;'+mw.usability.getMsg('cite-loading')+'</div>',
       dialog: {
         width:550,
         open: function() { 
@@ -225,7 +225,7 @@ CiteTB.init = function() {
       id: 'citetoolbar-namedrefs',
       html: '<div id="cite-namedref-loading">'+
         '<img src="http://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Loading.gif/Loading.gif" />'+
-        '&nbsp;'+refToolMessages['cite-loading']+'</div>',
+        '&nbsp;'+mw.usability.getMsg('cite-loading')+'</div>',
       init: function() {},
       dialog: {
         width: 550,
@@ -274,7 +274,7 @@ CiteTB.init = function() {
 
 // Load local data - messages, cite templates, etc.
 $j(document).ready( function() {
-  var RefToolbarLocal = importScript('MediaWiki:RefToolbarLocalTest.js');
+  var RefToolbarLocal = importScript('MediaWiki:RefToolbarLocal.js');
 });
 // End of code run on document ready
 
@@ -577,25 +577,25 @@ CiteTB.setupNamedRefs = function() {
   var stuff = $j('<div />')
   $j('#citetoolbar-namedrefs').html( stuff );
   if (names.length == 0) {
-    stuff.html(refToolMessages['cite-no-namedrefs']);
+    stuff.html(mw.usability.getMsg('cite-no-namedrefs'));
   } else {
-    stuff.html(refToolMessages['cite-namedrefs-intro']);
+    stuff.html(mw.usability.getMsg('cite-namedrefs-intro'));
     var select = $j('<select id="cite-namedref-select">');
-    select.append($j('<option value="" />').text(refToolMessages['cite-named-refs-dropdown']));
+    select.append($j('<option value="" />').text(mw.usability.getMsg('cite-named-refs-dropdown')));
     for(var i=0; i<names.length; i++) {
       select.append($j('<option />').text(names[i].refname));
     }
     stuff.after(select);
     select.before('<br />');      
-    var prevlabel = $j('<div id="cite-nref-preview-label" style="display:none;" />').html(refToolMessages['cite-raw-preview']);
+    var prevlabel = $j('<div id="cite-nref-preview-label" style="display:none;" />').html(mw.usability.getMsg('cite-raw-preview'));
     select.after(prevlabel);
     prevlabel.before("<br /><br />");
     prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
-    var parselabel = $j('<span id="cite-parsed-label" style="display:none;" />').html(refToolMessages['cite-parsed-label']);
+    var parselabel = $j('<span id="cite-parsed-label" style="display:none;" />').html(mw.usability.getMsg('cite-parsed-label'));
     $j('#cite-namedref-preview').after(parselabel);
     parselabel.after('<div id="cite-namedref-parsed" style="padding-bottom:0.5em; font-size:110%" />');
     var link = $j('<a href="#" id="cite-nref-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
-    link.html(refToolMessages['cite-form-parse']);
+    link.html(mw.usability.getMsg('cite-form-parse'));
     $j('#cite-namedref-parsed').after(link);
     
     $j("#cite-namedref-select").bind( 'change', CiteTB.namedRefSelectClick);
@@ -605,7 +605,7 @@ CiteTB.setupNamedRefs = function() {
 
 // Function to get the errorcheck form HTML
 CiteTB.setupErrorCheck = function() {
-  var form = $j('<div id="cite-errorcheck-heading" />').html(refToolMessages['cite-errorcheck-heading']);
+  var form = $j('<div id="cite-errorcheck-heading" />').html(mw.usability.getMsg('cite-errorcheck-heading'));
   var ul = $j("<ul id='cite-errcheck-list' />");
   for (var t in CiteTB.ErrorChecks) {
     test = CiteTB.ErrorChecks[t];
@@ -757,10 +757,10 @@ CiteTB.displayErrors = function(errors) {
   var table = $j('<table id="cite-err-report" style="width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em" />');
   $j('#editpage-copywarn').before(table);
   var tr1 = $j('<tr style="width:100%" />');
-  var th1 = $j('<th style="width:60%; font-size:110%" />').html(refToolMessages['cite-err-report-heading']);
+  var th1 = $j('<th style="width:60%; font-size:110%" />').html(mw.usability.getMsg('cite-err-report-heading'));
   var th2 = $j('<th style="text-align:right; width:40%" />');
   im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
-  im.attr('alt', refToolMessages['cite-err-report-close']).attr('title', refToolMessages['cite-err-report-close']);
+  im.attr('alt', mw.usability.getMsg('cite-err-report-close')).attr('title', mw.usability.getMsg('cite-err-report-close'));
   var ad = $j('<a id="cite-err-check-close" />').attr('href', '#');
   ad.append(im);
   th2.append(ad);
@@ -769,7 +769,7 @@ CiteTB.displayErrors = function(errors) {
   $j('#cite-err-check-close').bind('click', function() {  $j('#cite-err-report').remove(); });
   if (errors.length == 0) {
     var tr = $j('<tr style="width:100%;" />');
-    var td = $j('<td style="text-align:center; margin:1.5px;" />').html(refToolMessages['cite-err-report-empty']);
+    var td = $j('<td style="text-align:center; margin:1.5px;" />').html(mw.usability.getMsg('cite-err-report-empty'));
     tr.append(td);
     table.append(tr);
     
