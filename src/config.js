@@ -172,7 +172,7 @@ new citeTemplate('cite journal', 'journal',
 {"field": "postscript"}
 ]);
 
-new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': "Check for references with the same content",
+new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-samecontent-desc',
 'func': function(reflist) {
   var errors = [];
   var refs2 = [];
@@ -189,7 +189,7 @@ new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': "Check f
   }
   ret = [];
   for(var j=0; j<errors.length; j++) {
-    ret.push({'msg':'Multiple references contain the same content', 'err':errors[j]});
+    ret.push({'msg':'cite-samecontent-error', 'err':errors[j]});
   }
   return ret;
 }}
