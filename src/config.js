@@ -46,7 +46,7 @@ new citeTemplate('cite web', 'Web',
 {"field": "url", "label":"URL"},
 {"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
 {"field": "publisher"},
-{"field": "accessdate", "label":"Access date"}
+{"field": "accessdate", "label":"cite-accessdate-label"}
 ],
 [ // Expanded fields
 {"field": "author"},
