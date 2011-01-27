@@ -30,7 +30,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       var ad = false;
       if ($j.inArray(field, CiteTB.getOption('autodate fields')) != -1 ) {
         im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
-        im.attr('alt', mw.usability.getMsg('cite-insert-date')).attr('title', mw.usability.getMsg('cite-insert-date'));
+        im.attr('alt', refToolMessages['cite-insert-date']).attr('title', refToolMessages['cite-insert-date']);
         var ad = $j('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-date-'+CiteTB.escStr(this.shortform)+'-'+field);
@@ -40,7 +40,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       if (fieldobj.autofillid) {
         var autotype = fieldobj.autofillid;
         im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
-        im.attr('alt', mw.usability.getMsg('cite-autofill-alt')).attr('title', mw.usability.getMsg('cite-autofill-alt'));
+        im.attr('alt', refToolMessages['cite-autofill-alt']).attr('title', refToolMessages['cite-autofill-alt']);
         var ad = $j('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype);
@@ -116,7 +116,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
     var tr = $j('<tr />');
     var td1 = $j('<td class="cite-form-td" style="text-align:right; width:20%" />');
     var label1 = $j('<label />');
-    label1.attr('for', "cite-"+CiteTB.escStr(this.shortform)+'-name').text(mw.usability.getMsg('cite-name-label'));
+    label1.attr('for', "cite-"+CiteTB.escStr(this.shortform)+'-name').text(refToolMessages['cite-name-label']);
     td1.append(label1);
     var td2 = $j('<td class="cite-form-td" style="width:30%" />');
     var input1 = $j('<input tabindex="1" style="width:100%" type="text" />');
@@ -124,7 +124,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
     td2.append(input1);
     var td3 = $j('<td class="cite-form-td" style="text-align:right; padding-left:1em; width:20%">');
     var label2 = $j('<label />');
-    label2.attr('for', 'cite-'+CiteTB.escStr(this.shortform)+'-group').text(mw.usability.getMsg('cite-group-label'));
+    label2.attr('for', 'cite-'+CiteTB.escStr(this.shortform)+'-group').text(refToolMessages['cite-group-label']);
     td3.append(label2);
     var td4 = $j('<td class="cite-form-td" style="width:30%" />');
     var input2 = $j('<input tabindex="1" style="width:100%" type="text" />');
@@ -139,13 +139,13 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
     hidden.val(this.templatename);
     extras.append(hidden);
     var span1 = $j('<span class="cite-preview-label" style="display:none;" />');
-    span1.text(mw.usability.getMsg('cite-raw-preview'));
+    span1.text(refToolMessages['cite-raw-preview']);
     extras.append(span1).append('<div class="cite-ref-preview" style="padding:0.5em; font-size:110%" />');
     var span2 = $j('<span class="cite-prev-parsed-label" style="display:none;" />');
-    span2.text(mw.usability.getMsg('cite-parsed-label'));
+    span2.text(refToolMessages['cite-parsed-label']);
     extras.append(span2).append('<div class="cite-preview-parsed" style="padding-bottom:0.5em; font-size:110%" />');
     var link = $j('<a href="#" class="cite-prev-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
-    link.text(mw.usability.getMsg('cite-form-parse'));
+    link.text(refToolMessages['cite-form-parse']);
     extras.append(link);    
     main.append(extras);
     
