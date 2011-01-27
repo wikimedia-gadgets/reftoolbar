@@ -38,7 +38,7 @@ CiteTB.Options = {
 };
 
 // Cite template definitions
-new citeTemplate('cite web', 'Web',
+new citeTemplate('cite web', 'web',
 [ // Basic fields
 {"field": "last", "autofillprop":"last1"},
 {"field": "first", "autofillprop":"first1"}, 
@@ -66,7 +66,7 @@ new citeTemplate('cite web', 'Web',
 {"field": "quote"}
 ]);
 
-new citeTemplate('cite news', 'News',
+new citeTemplate('cite news', 'news',
 [ // Basic fields
 {"field": "last"},
 {"field": "first"}, 
@@ -97,7 +97,7 @@ new citeTemplate('cite news', 'News',
 {"field": "quote"}
 ]);
 
-new citeTemplate('cite book', 'Book',
+new citeTemplate('cite book', 'book',
 [ // Basic fields
 {"field": "last", "autofillprop":"last1"},
 {"field": "first", "autofillprop":"first1"}, 
@@ -127,7 +127,7 @@ new citeTemplate('cite book', 'Book',
 {"field": "quote"}
 ]);
 
-new citeTemplate('cite journal', 'Journal',
+new citeTemplate('cite journal', 'journal',
 [ // Basic fields
 {"field": "last", "autofillprop":"last1"},
 {"field": "first", "autofillprop":"first1"},
