@@ -44,22 +44,22 @@ new citeTemplate('cite web', 'Web',
 {"field": "first", "label": "cite-first-label", "autofillprop":"first1"}, 
 {"field": "title", "autofillprop":"title"},
 {"field": "url", "label": "cite-url-label"},
-{"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
+{"field": "work", "tooltip": "cite-work-tooltip", "autofillprop":"journal"},
 {"field": "publisher"},
 {"field": "accessdate", "label":"cite-accessdate-label"}
 ],
 [ // Expanded fields
 {"field": "author"},
-{"field": "authorlink", "label":"Author's article", "tooltip":"If the author has an article, the name of the article"},
+{"field": "authorlink", "label":"cite-authorlink-label", "tooltip":"cite-authorlink-tooltip"},
 {"field": "coauthors", "autofillprop":"coauthors"},
-{"field": "archiveurl", "label":"Archive URL"},
-{"field": "archivedate", "label":"Archive date"},
+{"field": "archiveurl", "label":"cite-archiveurl-label"},
+{"field": "archivedate", "label":"cite-archivedate-label"},
 {"field": "location"},
 {"field": "page"},
 {"field": "pages", "autofillprop":"pages"},
 {"field": "language"},
 {"field": "format"},
-{"field": "doi", "label":"DOI", "autofillid":"doi"},
+{"field": "doi", "label":"cite-doi-label", "autofillid":"doi"},
 {"field": "date", "autofillprop":"date"},
 {"field": "month"},
 {"field": "year"},
@@ -171,7 +171,6 @@ new citeTemplate('cite journal', 'Journal',
 {"field": "ref"},
 {"field": "postscript"}
 ]);
-
 
 new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': "Check for references with the same content",
 'func': function(reflist) {
