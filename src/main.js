@@ -66,9 +66,6 @@ CiteTB.init = function() {
   for (var t in CiteTB.Templates) {
   	var tem = CiteTB.Templates[t];
     sform = CiteTB.escStr(tem.shortform);
-    var msg = {}
-    msg['cite-dialog-'+sform] = sform+ ' '+mw.usability.getMsg('cite-dialog-base')
-    mw.usability.addMessages(msg);
     var actionobj = { 
       type: 'dialog',
       module: 'cite-dialog-'+sform
