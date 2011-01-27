@@ -9,7 +9,10 @@ mw.usability.addMessages( {
 "cite-named-refs-dropdown" : "Named refs", // Used on the top of the named refs list dropsown
 "cite-errorcheck-label" : "Error check",
 "cite-errorcheck-button" : "Check for errors",
-"cite-dialog-base" : "citation",
+"cite-web-title" : "Web citation",
+"cite-news-title" : "News citation",
+"cite-book-title" : "Book citation",
+"cite-journal-title" : "Journal citation",
 "cite-form-submit" : "Insert",
 "cite-form-showhide" : "Show/hide extra fields",
 "cite-no-namedrefs" : "Cannot find any named refs on the page",
