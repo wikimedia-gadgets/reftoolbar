@@ -99,7 +99,7 @@ new citeTemplate('cite web', 'Web',
 {"field": "url", "label":"URL"},
 {"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
 {"field": "publisher"},
-{"field": "accessdate", "label": refToolMessages.citeAutoFillAlt }
+{"field": "accessdate", "label": refToolMessages.citeAutofillAlt }
 ],
 [ // Expanded fields
 {"field": "author"},
