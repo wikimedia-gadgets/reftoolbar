@@ -54,7 +54,7 @@ switch( wgUserLanguage ) {
 
 $j(document).ready( function() {
 
-var refToolMessages = {"cite-autofill-alt" : "Hello!"};
+var refToolMessages = {"citeautofillalt" : "Hello!"};
 
 // Cite template definitions
 new citeTemplate('cite web', 'Web',
@@ -65,7 +65,7 @@ new citeTemplate('cite web', 'Web',
 {"field": "url", "label":"URL"},
 {"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
 {"field": "publisher"},
-{"field": "accessdate", "label": refToolMessages.cite-autofill-alt }
+{"field": "accessdate", "label": refToolMessages.citeautofillalt }
 ],
 [ // Expanded fields
 {"field": "author"},
