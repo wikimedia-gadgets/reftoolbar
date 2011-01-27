@@ -271,7 +271,19 @@ CiteTB.init = function() {
 
 // Load local data - messages, cite templates, etc.
 $j(document).ready( function() {
-  var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-en.js');
+  switch( wgUserLanguage ) {
+    case 'de': // German
+      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-de.js');
+      break;
+    case 'es': // Spanish
+      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-es.js');
+      break;
+    case 'fr': // French
+      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-fr.js');
+      break;
+    default: // English
+      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-en.js');
+  }
   var RefToolbarLocal = importScript('MediaWiki:RefToolbarLocalTest.js');
 });
 // End of code run on document ready
