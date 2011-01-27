@@ -43,10 +43,10 @@ new citeTemplate('cite web', 'Web',
 {"field": "last", "autofillprop":"last1"},
 {"field": "first", "autofillprop":"first1"}, 
 {"field": "title", "autofillprop":"title"},
-{"field": "url", "label": "cite-url-label"},
+{"field": "url"},
 {"field": "work", "tooltip": "cite-work-tooltip", "autofillprop":"journal"},
 {"field": "publisher"},
-{"field": "accessdate", "label":"cite-accessdate-label"}
+{"field": "accessdate"}
 ],
 [ // Expanded fields
 {"field": "author"},
