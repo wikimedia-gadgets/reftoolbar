@@ -54,6 +54,8 @@ switch( wgUserLanguage ) {
 
 $j(document).ready( function() {
 
+var refToolMessages = {"cite-autofill-alt" : "Hello!"};
+
 // Cite template definitions
 new citeTemplate('cite web', 'Web',
 [ // Basic fields
