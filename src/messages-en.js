@@ -36,5 +36,8 @@ mw.usability.addMessages( { "cite-section-label" : "Cite",
 "cite-err-report-close" : "Close", // Alt/title text for "close" icon on error report
 "cite-err-report-empty" : "No errors found", // Message displayed in the error report list if there are no errors
 "cite-autofill-alt" : "Autofill", // Alt text for autofill button image
-"cite-accessdate-label" : "Access date yay!"
+"cite-first-label" : "First name",
+"cite-last-label" : "Last name",
+"cite-url-label" : "URL",
+"cite-accessdate-label" : "Access date",
 });
