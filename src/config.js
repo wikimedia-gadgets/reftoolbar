@@ -195,7 +195,7 @@ new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-sa
 }}
 );
 
-new citeErrorCheck({'type':'reflist', 'testname':'repeated', 'desc':'Multiple references with the same name',
+new citeErrorCheck({'type':'reflist', 'testname':'repeated', 'desc':'cite-repeated-desc',
 'func': function(reflist) {
   var errors = [];
   var refs2 = [];
@@ -212,13 +212,13 @@ new citeErrorCheck({'type':'reflist', 'testname':'repeated', 'desc':'Multiple re
   }
   ret = [];
   for(var j=0; j<errors.length; j++) {
-    ret.push({'msg':'Multiple references are using the same name', 'err':errors[j]});
+    ret.push({'msg':'cite-repeated-error', 'err':errors[j]});
   }
   return ret;
 }}
 );
 
-new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'Usage of undefined named references',
+new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'cite-undefined-desc',
 'func': function(reflist) {
   var errors = [];
   var longrefs = [];
@@ -234,7 +234,7 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'Usage of u
   }
   ret = [];
   for(var j=0; j<errors.length; j++) {
-    ret.push({'msg':'A named reference is used but not defined', 'err':errors[j]});
+    ret.push({'msg':'cite-undefined-error', 'err':errors[j]});
   }
   return ret;
 }}
