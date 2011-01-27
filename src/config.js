@@ -48,7 +48,8 @@ switch( wgUserLanguage ) {
     importScript('MediaWiki:RefToolbarLocal-fr.js');
     break;
   default: // English
-    var refToolMessages = {"cite-section-label" : "Cite",
+    var refToolMessages = {
+      "cite-section-label" : "Cite",
       "cite-template-list" : "Templates",
       "cite-named-refs-label" : "Named refs",
       "cite-named-refs-title" : "Insert a named reference",
