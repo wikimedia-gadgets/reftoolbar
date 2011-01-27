@@ -40,10 +40,10 @@ CiteTB.Options = {
 // Cite template definitions
 new citeTemplate('cite web', 'Web',
 [ // Basic fields
-{"field": "last", "label":"Last name", "autofillprop":"last1"},
-{"field": "first", "label":"First name", "autofillprop":"first1"}, 
+{"field": "last", "label": "cite-last-label", "autofillprop":"last1"},
+{"field": "first", "label": "cite-first-label", "autofillprop":"first1"}, 
 {"field": "title", "autofillprop":"title"},
-{"field": "url", "label":"URL"},
+{"field": "url", "label": "cite-url-label"},
 {"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
 {"field": "publisher"},
 {"field": "accessdate", "label":"cite-accessdate-label"}
