@@ -203,7 +203,7 @@ function citeErrorCheck(obj) {
     var row = $j("<li />");
     var check = $j("<input type='checkbox' name='cite-err-test' />");
     check.attr('value', this.obj.testname);
-    var label = $j("<label />").html(this.obj.desc);
+    var label = $j("<label />").html(mw.usability.getMsg(this.obj.desc));
     label.attr('for', this.obj.testname); 
     row.append(check).append(' &ndash; ').append(label);
     return row;
