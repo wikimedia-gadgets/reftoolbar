@@ -37,7 +37,6 @@ CiteTB.Options = {
 "expandtemplates" : false
 };
 
-$j(document).ready( function() {
 
 switch( wgUserLanguage ) {
   case 'de': // German
@@ -51,8 +50,9 @@ switch( wgUserLanguage ) {
     break;
   default:
     importScript('MediaWiki:RefToolbarLocal-en.js');
-    alert('OK');
 }
+
+$j(document).ready( function() {
 
 // Cite template definitions
 new citeTemplate('cite web', 'Web',
