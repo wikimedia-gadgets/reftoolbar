@@ -274,6 +274,7 @@ CiteTB.init = function() {
 
 // Load local data - messages, cite templates, etc.
 $j(document).ready( function() {
+  var RefToolbarMessages = importScript('MediaWiki:RefToolbarLocal-en.js');
   var RefToolbarLocal = importScript('MediaWiki:RefToolbarLocalTest.js');
 });
 // End of code run on document ready
