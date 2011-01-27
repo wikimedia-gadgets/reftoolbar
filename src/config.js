@@ -63,7 +63,7 @@ new citeTemplate('cite web', 'Web',
 {"field": "url", "label":"URL"},
 {"field": "work", "tooltip": "What larger work this is part of", "autofillprop":"journal"},
 {"field": "publisher"},
-{"field": "accessdate", "label": mw.usability.getMsg('cite-autofill-alt')}
+{"field": "accessdate", "label": refToolMessages.cite-autofill-alt }
 ],
 [ // Expanded fields
 {"field": "author"},
