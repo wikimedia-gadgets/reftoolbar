@@ -153,7 +153,7 @@ new citeTemplate('cite journal', 'journal',
 {"field": "editor1-last"},
 {"field": "editor1-link"},
 {"field": "page"},
-{"field": "at"},
+{"field": "at", "tooltip":"cite-at-tooltip"},
 {"field": "trans_title"},
 {"field": "publisher"},
 {"field": "location"},
@@ -168,8 +168,8 @@ new citeTemplate('cite journal', 'journal',
 {"field": "laysource"},
 {"field": "laydate"},
 {"field": "quote"},
-{"field": "ref"},
-{"field": "postscript"}
+{"field": "ref, "tooltip":"cite-ref-tooltip"},
+{"field": "postscript, "tooltip":"cite-postscript-tooltip"}
 ]);
 
 new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-samecontent-desc',
