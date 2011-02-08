@@ -3,10 +3,10 @@
 mw.usability.addMessages( { 
 "cite-section-label" : "Cite",
 "cite-template-list" : "Templates",
-"cite-named-refs-label" : "Named refs",
+"cite-named-refs-label" : "Named references",
 "cite-named-refs-title" : "Insert a named reference",
 "cite-named-refs-button" : "Named references",
-"cite-named-refs-dropdown" : "Named refs", // Used on the top of the named refs list dropsown
+"cite-named-refs-dropdown" : "Named references", // Used on the top of the named refs list dropsown
 "cite-errorcheck-label" : "Error check",
 "cite-errorcheck-button" : "Check for errors",
 "cite-dialog-web" : "Web citation",
@@ -15,7 +15,7 @@ mw.usability.addMessages( {
 "cite-dialog-journal" : "Journal citation",
 "cite-form-submit" : "Insert",
 "cite-form-showhide" : "Show/hide extra fields",
-"cite-no-namedrefs" : "Cannot find any named refs on the page",
+"cite-no-namedrefs" : "Cannot find any named references on the page",
 "cite-namedrefs-intro" : "Select a name from the list to see the ref content. Click \"Insert\" to insert a reference to it in the text.",
 "cite-raw-preview" : "Wikitext:",
 "cite-parsed-label" : "Parsed wikitext:",
