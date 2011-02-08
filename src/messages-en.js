@@ -79,7 +79,7 @@ mw.usability.addMessages( {
 "cite-laysummary-label" : "Lay summary",
 "cite-laysource-label" : "Lay source",
 "cite-laydate-label" : "Lay date",
-"cite-ref-label" : "Ref", // ID for anchor
+"cite-ref-label" : "Ref", // The ref parameter specifies an ID for the anchor
 "cite-postscript-label" : "Postscript",
 "cite-url-label" : "URL",
 "cite-doi-label" : "DOI",
