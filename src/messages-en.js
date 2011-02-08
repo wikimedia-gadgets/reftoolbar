@@ -79,8 +79,8 @@ mw.usability.addMessages( {
 "cite-laysummary-label" : "Lay summary",
 "cite-laysource-label" : "Lay source",
 "cite-laydate-label" : "Lay date",
-"cite-ref-label" : "Ref",
-"cite-postscript" : "Postscript",
+"cite-ref-label" : "Ref", // ID for anchor
+"cite-postscript-label" : "Postscript",
 "cite-url-label" : "URL",
 "cite-doi-label" : "DOI",
 "cite-isbn-label" : "ISBN",
@@ -88,6 +88,7 @@ mw.usability.addMessages( {
 "cite-issn-label" : "ISSN",
 "cite-pmc-label" : "PMC",
 "cite-oclc-label" : "OCLC",
+"cite-bibcode-label" : "Bibcode",
 "cite-id-label" : "ID",
 "cite-work-tooltip" : "What larger work this is part of",
 "cite-authorlink-tooltip" : "If the author has an article, the name of the article",
