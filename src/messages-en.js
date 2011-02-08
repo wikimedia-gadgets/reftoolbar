@@ -56,7 +56,7 @@ mw.usability.addMessages( {
 "cite-location-label" : "Location",
 "cite-page-label" : "Page",
 "cite-pages-label" : "Pages",
-"cite-at-label" : "At"
+"cite-at-label" : "At",
 "cite-chapter-label" : "Chapter",
 "cite-volume-label" : "Volume",
 "cite-series-label" : "Series",
