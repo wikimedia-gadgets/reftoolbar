@@ -56,6 +56,7 @@ mw.usability.addMessages( {
 "cite-location-label" : "Location",
 "cite-page-label" : "Page",
 "cite-pages-label" : "Pages",
+"cite-at-label" : "At"
 "cite-chapter-label" : "Chapter",
 "cite-volume-label" : "Volume",
 "cite-series-label" : "Series",
@@ -79,7 +80,7 @@ mw.usability.addMessages( {
 "cite-laysummary-label" : "Lay summary",
 "cite-laysource-label" : "Lay source",
 "cite-laydate-label" : "Lay date",
-"cite-ref-label" : "Ref", // The ref parameter specifies an ID for the anchor
+"cite-ref-label" : "Ref",
 "cite-postscript-label" : "Postscript",
 "cite-url-label" : "URL",
 "cite-doi-label" : "DOI",
