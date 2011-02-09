@@ -9,6 +9,12 @@ if (typeof CiteTB == 'undefined') {
   };
 }
 
+if (typeof mw.usability == 'undefined') {
+  mw.usability = {};
+  mw.usability.getMsg = function(m) { return mw.messages.get(m); }
+  mw.usability.addMessages = function(msgs) { mw.messages.set(msgs); };
+}
+
 // Object for cite templates
 function citeTemplate(templatename, shortform, basicfields, expandedfields) {
   // Properties
