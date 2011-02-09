@@ -12,9 +12,9 @@ if (typeof CiteTB == 'undefined') {
 }
 
 if (wgServer == "https://secure.wikimedia.org") {
-  importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=User:Kaldari/refToolbar_2.0/base.js&action=raw&ctype=text/javascript");
+  importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=MediaWiki:RefToolbar/base.js&action=raw&ctype=text/javascript");
 } else {
-  importScriptURI('http://en.wikipedia.org/w/index.php?title=User:Kaldari/refToolbar_2.0/base.js&action=raw&ctype=text/javascript');
+  importScriptURI('http://en.wikipedia.org/w/index.php?title=MediaWiki:RefToolbar/base.js&action=raw&ctype=text/javascript');
 }
 // only load on edit, unless its a user JS/CSS page
 if ((wgAction == 'edit' || wgAction == 'submit') && !((wgNamespaceNumber == 2 || wgNamespaceNumber == 4) &&
