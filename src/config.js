@@ -168,8 +168,8 @@ new citeTemplate('cite journal', 'journal',
 {"field": "laysource"},
 {"field": "laydate"},
 {"field": "quote"},
-{"field": "ref, "tooltip":"cite-ref-tooltip"},
-{"field": "postscript, "tooltip":"cite-postscript-tooltip"}
+{"field": "ref", "tooltip":"cite-ref-tooltip"},
+{"field": "postscript", "tooltip":"cite-postscript-tooltip"}
 ]);
 
 new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-samecontent-desc',
