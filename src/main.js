@@ -284,7 +284,7 @@ $j(document).ready( function() {
     default: // English
       var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-en.js');
   }
-  var RefToolbarLocal = importScript('MediaWiki:RefToolbarLocalTest.js');
+  var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
 });
 // End of code run on document ready
 
