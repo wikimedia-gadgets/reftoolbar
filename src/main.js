@@ -275,12 +275,6 @@ $j(document).ready( function() {
     case 'de': // German
       var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-de.js');
       break;
-    case 'es': // Spanish
-      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-es.js');
-      break;
-    case 'fr': // French
-      var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-fr.js');
-      break;
     default: // English
       var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-en.js');
   }
