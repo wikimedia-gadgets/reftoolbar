@@ -1,6 +1,4 @@
 var refToolbarInstalled = true;
-console.debug(typeof $j.wikiEditor);
-console.debug(mw.user.options.get( 'usebetatoolbar' ));
 if (wgServer == "https://secure.wikimedia.org") {
   importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=User:Mr.Z-man/refToolbar_2.0/base.js&action=raw&ctype=text/javascript");
 } else {
