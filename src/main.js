@@ -188,7 +188,7 @@ CiteTB.init = function() {
       resizeme: false,
       init: function() {},
       html: '<div id="cite-namedref-loading">'+
-        '<img src="http://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Loading.gif/Loading.gif" />'+
+        '<img src="http://upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />'+
         '&nbsp;'+mw.usability.getMsg('cite-loading')+'</div>',
       dialog: {
         width:550,
