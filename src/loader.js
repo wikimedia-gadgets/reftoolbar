@@ -1,5 +1,5 @@
 if ( wgAction == 'edit' || wgAction == 'submit' ) {
-  var refToolbarInstalled = true;
+  refToolbarInstalled = true;
   if (wgServer == "https://secure.wikimedia.org") {
     importScriptURI("https://secure.wikimedia.org/wikipedia/en/w/index.php?title=User:Mr.Z-man/refToolbar_2.0/base.js&action=raw&ctype=text/javascript");
   } else {
