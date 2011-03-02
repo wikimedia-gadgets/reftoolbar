@@ -240,8 +240,5 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'cite-undef
 }}
 );
 
-CiteTB.init();
-
-$j(window).load(function() {
-  CiteTB.init();
-});
+// FIXME: dirty hack for race condition, messages need to be loaded first
+setTimeout( 'CiteTB.init()', 1000 );
