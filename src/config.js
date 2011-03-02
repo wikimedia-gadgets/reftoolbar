@@ -241,4 +241,4 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'cite-undef
 );
 
 // FIXME: dirty hack for race condition, messages need to be loaded first
-setTimeout( 'CiteTB.init()', 1000 );
+setTimeout( 'CiteTB.init()', 500 );
