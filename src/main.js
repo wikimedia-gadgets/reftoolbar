@@ -272,7 +272,6 @@ switch( wgUserLanguage ) {
   default: // English
     var RefToolbarMessages = importScript('MediaWiki:RefToolbarMessages-en.js');
 }
-var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
 
 // Setup the main object
 CiteTB.mainRefList = [];
