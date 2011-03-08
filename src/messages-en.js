@@ -105,7 +105,7 @@ mw.usability.addMessages( {
 'cite-pmc-label' : 'PMC',
 'cite-oclc-label' : 'OCLC',
 'cite-bibcode-label' : 'Bibcode',
-'cite-id-label' : 'ID',
+'cite-id-label' : 'ID'
 });
 
 // Load configuration for site
