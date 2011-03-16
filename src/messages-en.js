@@ -42,7 +42,7 @@ mw.usability.addMessages( {
 'cite-autofill-alt' : 'Autofill', // Alt text for autofill button image
 'cite-work-tooltip' : 'What larger work this is part of',
 'cite-authorlink-tooltip' : 'If the author has an article, the name of the article',
-'cite-at-tooltip' : 'Position within the resource when page is inappropriate',
+'cite-at-tooltip' : 'Position within the resource (when page is inappropriate)',
 'cite-ref-tooltip' : 'ID for anchor (for creating a linkable reference)',
 'cite-postscript-tooltip' : 'If specified, over-rides the default behavior of terminating the citation with a period',
 'cite-samecontent-desc' : 'Check for references with the same content',
