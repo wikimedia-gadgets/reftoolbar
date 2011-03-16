@@ -44,7 +44,7 @@ mw.usability.addMessages( {
 'cite-authorlink-tooltip' : 'If the author has an article, the name of the article',
 'cite-at-tooltip' : 'Position within the resource (when page is inappropriate)',
 'cite-ref-tooltip' : 'ID for anchor (for creating a linkable reference)',
-'cite-postscript-tooltip' : 'If specified, over-rides the default behavior of terminating the citation with a period',
+'cite-postscript-tooltip' : 'If specified, overrides the default behavior of terminating the citation with a period',
 'cite-samecontent-desc' : 'Check for references with the same content',
 'cite-samecontent-error' : 'Multiple references contain the same content',
 'cite-repeated-desc' : 'Multiple references with the same name',
