@@ -35,7 +35,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       var field = fieldobj.field;
       var ad = false;
       if ($j.inArray(field, CiteTB.getOption('autodate fields')) != -1 ) {
-        im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
+        im = $j('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
         im.attr('alt', mw.usability.getMsg('cite-insert-date')).attr('title', mw.usability.getMsg('cite-insert-date'));
         var ad = $j('<a />').attr('href', '#');
         ad.append(im);
@@ -45,7 +45,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
 	  
       if (fieldobj.autofillid) {
         var autotype = fieldobj.autofillid;
-        im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
+        im = $j('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
         im.attr('alt', mw.usability.getMsg('cite-autofill-alt')).attr('title', mw.usability.getMsg('cite-autofill-alt'));
         var ad = $j('<a />').attr('href', '#');
         ad.append(im);
