@@ -153,7 +153,7 @@ CiteTB.init = function() {
                   type: 'dialog',
                   module: 'cite-toolbar-namedrefs'
                 },
-                icon: 'http://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/22px-Nuvola_clipboard_lined.svg.png',
+                icon: '//upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/22px-Nuvola_clipboard_lined.svg.png',
                 section: 'cites',
                 group: 'namedrefs',
                 labelMsg: 'cite-named-refs-button'
@@ -169,7 +169,7 @@ CiteTB.init = function() {
                   type: 'dialog',
                   module: 'cite-toolbar-errorcheck'           
                 },
-                icon: 'http://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/22px-Nuvola_apps_korganizer-NO.png',
+                icon: '//upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/22px-Nuvola_apps_korganizer-NO.png',
                 section: 'cites',
                 group: 'errorcheck',
                 labelMsg: 'cite-errorcheck-button'
@@ -188,7 +188,7 @@ CiteTB.init = function() {
       resizeme: false,
       init: function() {},
       html: '<div id="cite-namedref-loading">'+
-        '<img src="http://upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />'+
+        '<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />'+
         '&nbsp;'+mw.usability.getMsg('cite-loading')+'</div>',
       dialog: {
         width:550,
@@ -216,7 +216,7 @@ CiteTB.init = function() {
       resizeme: false,
       id: 'citetoolbar-namedrefs',
       html: '<div id="cite-namedref-loading">'+
-        '<img src="http://upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />'+
+        '<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />'+
         '&nbsp;'+mw.usability.getMsg('cite-loading')+'</div>',
       init: function() {},
       dialog: {
@@ -756,7 +756,7 @@ CiteTB.displayErrors = function(errors) {
   var tr1 = $j('<tr style="width:100%" />');
   var th1 = $j('<th style="width:60%; font-size:110%" />').html(mw.usability.getMsg('cite-err-report-heading'));
   var th2 = $j('<th style="text-align:right; width:40%" />');
-  im = $j('<img />').attr('src', 'http://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
+  im = $j('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
   im.attr('alt', mw.usability.getMsg('cite-err-report-close')).attr('title', mw.usability.getMsg('cite-err-report-close'));
   var ad = $j('<a id="cite-err-check-close" />').attr('href', '#');
   ad.append(im);
