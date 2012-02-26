@@ -27,7 +27,7 @@ mw.usability.addMessages( {
 'cite-errorcheck-heading' : 'Check for the following errors:',
 'cite-error-unclosed' : 'Unclosed <span style="font-family:monospace">&lt;ref&gt;</span> tags',
 'cite-error-samecontent' : 'References with the same content',
-'cite-error-templates' : 'References not using a <a href="http://en.wikipedia.org/wiki/Wikipedia:Citation_templates">citation template</a>',
+'cite-error-templates' : 'References not using a <a href="//en.wikipedia.org/wiki/Wikipedia:Citation_templates">citation template</a>',
 'cite-error-repeated' : 'Multiple references with the same name',
 'cite-error-undef' : 'Usage of undefined named references',
 'cite-error-samecontent-msg' : 'Multiple refs contain the same content: $1',
