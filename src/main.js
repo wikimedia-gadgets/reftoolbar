@@ -469,7 +469,7 @@ CiteTB.initAutofill = function() {
 CiteTB.autoFill = function(data, template, type) {
   var cl = 'cite-'+template+'-';
   $j('.'+cl+'title').val(data.title);
-  if ($j('.'+cl+'last1')) {
+  if ($j('.'+cl+'last1').length != 0) {
     for(var i=0; i<data.authors.length; i++) {
 	  if ($j('.'+cl+'last'+(i+1)).length) {
 	     $j('.'+cl+'last'+(i+1)).val(data.authors[i][0]);
@@ -483,7 +483,7 @@ CiteTB.autoFill = function(data, template, type) {
 		break;
 	  }
 	}
-  } else if($j('.'+cl+'author1')) {
+  } else if($j('.'+cl+'author1').length != 0) {
     for(var i=0; i<data.authors.length; i++) {
 	  if ($j('.'+cl+'author'+(i+1)).length) {
 	     $j('.'+cl+'author'+(i+1)).val(data.authors[i].join(', '));
@@ -498,10 +498,10 @@ CiteTB.autoFill = function(data, template, type) {
 	}
   } else {
     var authors = [];
-	for(var i=0; j<data.authors.length; j++) {
-	  authors.push(data.authors[j].join(', '));
+	for(var i=0; i<data.authors.length; i++) {
+	  authors.push(data.authors[i].join(', '));
 	}
-	$j('.'+cl+'authors').val(authors.join(', '));
+	$j('.'+cl+'authors').val(authors.join('; '));
   }  
   if (type == 'pmid' || type == 'doi') {
     if (type == 'doi') {
