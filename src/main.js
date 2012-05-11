@@ -479,7 +479,7 @@ CiteTB.autoFill = function(data, template, type) {
 	    for(var j=i; j<data.authors.length; j++) {
 		  coauthors.push(data.authors[j].join(', '));
 		}
-		$j('.'+cl+'coauthors').val(coauthors.join(', '));
+		$j('.'+cl+'coauthors').val(coauthors.join('; '));
 		break;
 	  }
 	}
@@ -492,7 +492,7 @@ CiteTB.autoFill = function(data, template, type) {
 	    for(var j=i; j<data.authors.length; j++) {
 		  coauthors.push(data.authors[j].join(', '));
 		}
-		$j('.'+cl+'coauthors').val(coauthors.join(', '));
+		$j('.'+cl+'coauthors').val(coauthors.join('; '));
 		break;
 	  }
 	}
