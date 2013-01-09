@@ -76,7 +76,11 @@ CiteTB.init = function() {
         width:675,
         open: function() { 
           $j(this).html(CiteTB.getOpenTemplate().getForm());
-          $j('.cite-prev-parse').bind( 'click', CiteTB.prevParseClick);
+          /** @param {jQuery.Event} e */
+          $j('.cite-prev-parse').bind( 'click', function ( e ) {
+            e.preventDefault();
+            CiteTB.prevParseClick();
+          });
         },
         beforeclose: function() {
           CiteTB.resetForm();
