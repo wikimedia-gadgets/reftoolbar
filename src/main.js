@@ -11,7 +11,7 @@ if (typeof CiteTB == 'undefined') {
   };
 }
 
-// only load on edit, unless its a user JS/CSS page
+// only load on edit, unless it is a user JS/CSS page
 if ((wgAction == 'edit' || wgAction == 'submit') && !((wgNamespaceNumber == 2 || wgNamespaceNumber == 4) &&
   (wgPageName.indexOf('.js') != -1 || wgPageName.indexOf('.css') != -1 ))) {
 
