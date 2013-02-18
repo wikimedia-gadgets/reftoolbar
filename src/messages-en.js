@@ -45,6 +45,8 @@ mw.usability.addMessages( {
 'cite-at-tooltip' : 'Position within the resource (when page is inappropriate)',
 'cite-ref-tooltip' : 'ID for anchor (for creating a linkable reference)',
 'cite-postscript-tooltip' : 'If specified, overrides the default behavior of terminating the citation with a period',
+'cite-page-tooltip' : 'Page in the source that supports the content.',
+'cite-pages-tooltip' : 'Pages in the source that supports the content; separate page ranges with an en dash (–); separate non-sequential pages with a comma (,); do not use to indicate the total number of pages in the source.',
 'cite-samecontent-desc' : 'Check for references with the same content',
 'cite-samecontent-error' : 'Multiple references contain the same content',
 'cite-repeated-desc' : 'Multiple references with the same name',
