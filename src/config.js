@@ -19,8 +19,8 @@
 * All dialogs in the toolbar are modal by default
 *
 * "autoparse" - if true, previewing a ref will automatically trigger a preview of the parsed wikitext.
-* It is not recommended to set this to true as a global setting as it may slow the script down for
-* people with slow connections.
+* Its not recommended to set this to true as a global setting as it may slow the script down for people
+* with slow connections
 *
 * "expandtemplates" - if true, templates and parser functions will be expanded when getting page text
 * (templates inside of ref tags will not be expanded). This will allow references inside of templates or
@@ -55,8 +55,8 @@ new citeTemplate('cite web', 'web',
 {"field": "archiveurl"},
 {"field": "archivedate"},
 {"field": "location"},
-{"field": "page"},
-{"field": "pages", "autofillprop":"pages"},
+{"field": "page", "tooltip":"cite-page-tooltip"},
+{"field": "pages", "autofillprop":"pages", "tooltip":"cite-pages-tooltip"},
 {"field": "language"},
 {"field": "format"},
 {"field": "doi", "autofillid":"doi"},
@@ -87,8 +87,8 @@ new citeTemplate('cite news', 'news',
 {"field": "archiveurl"},
 {"field": "archivedate"},
 {"field": "location"},
-{"field": "page"},
-{"field": "pages"},
+{"field": "page", "tooltip":"cite-page-tooltip"},
+{"field": "pages", "autofillprop":"pages", "tooltip":"cite-pages-tooltip"},
 {"field": "language"},
 {"field": "format"},
 {"field": "doi"},
@@ -106,7 +106,8 @@ new citeTemplate('cite book', 'book',
 {"field": "publisher", "autofillprop":"publisher"},
 {"field": "location", "autofillprop":"location"},
 {"field": "isbn", "autofillid":"isbn"},
-{"field": "pages"},
+{"field": "page", "tooltip":"cite-page-tooltip"},
+{"field": "pages", "autofillprop":"pages", "tooltip":"cite-pages-tooltip"},
 {"field": "url"}
 ],
 [ // Expanded fields
@@ -118,7 +119,6 @@ new citeTemplate('cite book', 'book',
 {"field": "accessdate"},
 {"field": "archiveurl"},
 {"field": "archivedate"},
-{"field": "page"},
 {"field": "language"},
 {"field": "format"},
 {"field": "chapter"},
@@ -140,7 +140,8 @@ new citeTemplate('cite journal', 'journal',
 {"field": "volume", "autofillprop":"volume"},
 {"field": "series"},
 {"field": "issue", "autofillprop":"issue"},
-{"field": "pages", "autofillprop":"pages"},
+{"field": "page", "tooltip":"cite-page-tooltip"},
+{"field": "pages", "autofillprop":"pages", "tooltip":"cite-pages-tooltip"},
 {"field": "doi", "autofillid":"doi"},
 {"field": "pmid", "autofillid":"pmid"},
 {"field": "url"},
@@ -152,7 +153,6 @@ new citeTemplate('cite journal', 'journal',
 {"field": "editor1-first"},
 {"field": "editor1-last"},
 {"field": "editor1-link"},
-{"field": "page"},
 {"field": "at", "tooltip":"cite-at-tooltip"},
 {"field": "trans_title"},
 {"field": "publisher"},
