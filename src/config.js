@@ -19,8 +19,8 @@
 * All dialogs in the toolbar are modal by default
 *
 * "autoparse" - if true, previewing a ref will automatically trigger a preview of the parsed wikitext.
-* Its not recommended to set this to true as a global setting as it may slow the script down for people
-* with slow connections
+* It is not recommended to set this to true as a global setting as it may slow the script down for
+* people with slow connections.
 *
 * "expandtemplates" - if true, templates and parser functions will be expanded when getting page text
 * (templates inside of ref tags will not be expanded). This will allow references inside of templates or
