@@ -41,7 +41,7 @@ mw.usability.addMessages( {
 'cite-err-report-empty' : 'No errors found', // Message displayed in the error report list if there are no errors
 'cite-autofill-alt' : 'Autofill', // Alt text for autofill button image
 'cite-work-tooltip' : 'Name of journal, magazine, newspaper, periodical or website',
-'cite-authorlink-tooltip' : 'If the author has an article, the name of the article',
+'cite-authorlink-tooltip' : 'If the author has a Wikipedia article, the name of the article',
 'cite-at-tooltip' : 'Position within the resource (when page is inappropriate)',
 'cite-ref-tooltip' : 'ID for anchor (for creating a linkable reference)',
 'cite-postscript-tooltip' : 'If specified, overrides the default behavior of terminating the citation with a period',
