@@ -103,6 +103,3 @@ mw.usability.addMessages( {
 'cite-bibcode-label' : 'Bibcode',
 'cite-id-label' : 'ID'
 });
-
-// Load configuration for site
-var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
