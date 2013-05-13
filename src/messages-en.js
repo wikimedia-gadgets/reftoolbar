@@ -47,7 +47,7 @@ mw.usability.addMessages( {
 'cite-postscript-tooltip' : 'If specified, overrides the default behavior of terminating the citation with a period',
 'cite-page-tooltip' : 'Page in the source that supports the content.',
 'cite-pages-tooltip' : 'Pages in the source that supports the content; separate page ranges with an en dash (–); separate non-sequential pages with a comma (,); do not use to indicate the total number of pages in the source.',
-'cite-samecontent-desc' : 'References with the same content',
+'cite-samecontent-desc' : 'Check for references with the same content',
 'cite-samecontent-error' : 'Multiple references contain the same content',
 'cite-repeated-desc' : 'Multiple references with the same name',
 'cite-repeated-error' : 'Multiple references are using the same name',
@@ -103,3 +103,6 @@ mw.usability.addMessages( {
 'cite-bibcode-label' : 'Bibcode',
 'cite-id-label' : 'ID'
 });
+
+// Load configuration for site
+var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
