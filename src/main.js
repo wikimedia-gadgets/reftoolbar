@@ -282,9 +282,6 @@ $(document).ready( function() {
   }
 });
 
-// Load configuration for site
-var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
-
 // Setup the main object
 CiteTB.mainRefList = [];
 CiteTB.refsLoaded = false;
