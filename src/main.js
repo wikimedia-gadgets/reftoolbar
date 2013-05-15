@@ -744,6 +744,7 @@ CiteTB.fixStr = function(s) {
   s = s.replace('_',' ');
   return s;
 };
+
 // Escape spaces and quotes for use in HTML classes/ids
 CiteTB.escStr = function(s) {
   return s.replace(' ', '-').replace("'", "\'").replace('"', '\"');
