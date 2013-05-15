@@ -32,6 +32,7 @@ CiteTB.DefaultOptions = {
   "autoparse" : false,
   "expandtemplates": false
 };
+
 // Get an option - user settings override global which override defaults
 CiteTB.getOption = function(opt) {
   if (CiteTB.UserOptions[opt] != undefined) {
