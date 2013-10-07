@@ -31,7 +31,7 @@ mw.usability.addMessages( {
 'cite-error-repeated' : 'Multiple references with the same name',
 'cite-error-undef' : 'Usage of undefined named references',
 'cite-error-samecontent-msg' : 'Multiple refs contain the same content: $1',
-'cite-error-repeated-msg' : 'Mutiple refs are given the name: \'$1\'',
+'cite-error-repeated-msg' : 'Multiple refs are given the name: \'$1\'',
 'cite-error-templates-msg' : 'Does not use a template: $1',
 'cite-form-reset' : 'Reset form',
 'cite-loading' : 'Loading data', // Shown while pagetext is being downloaded from the API
