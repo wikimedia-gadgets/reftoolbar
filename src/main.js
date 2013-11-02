@@ -513,9 +513,14 @@ CiteTB.autoFill = function(data, template, type) {
 	$('.'+cl+'authors').val(authors.join('; '));
   }
   if (type === 'pmid' || type === 'doi') {
-    if (type === 'doi') {
+    if (type === 'doi' && data.fulldate) {
       var DT = new Date(data.date);
       $('.'+cl+'date').val(CiteTB.formatDate(DT));
+    } else if (type === 'doi' && !data.fulldate) {
+      if (data.month) { // lookup.php sets month to false if it isn't provided
+        $('.'+cl+'month').val( CiteTB.getOption('months')[parseInt(data.month)] );
+      }
+      $('.'+cl+'year').val(data.year);
     } else {
       $('.'+cl+'date').val(data.date);
     }
