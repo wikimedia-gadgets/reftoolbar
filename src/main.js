@@ -513,7 +513,7 @@ CiteTB.autoFill = function(data, template, type) {
 	$('.'+cl+'authors').val(authors.join('; '));
   }
   if (type === 'pmid' || type === 'doi') {
-    if (type === 'doi' && data.fulldate) {
+    if (type === 'doi' && (data.fulldate || $('.'+cl+'month').size() == 0)) {
       var DT = new Date(data.date);
       $('.'+cl+'date').val(CiteTB.formatDate(DT));
     } else if (type === 'doi' && !data.fulldate) {
