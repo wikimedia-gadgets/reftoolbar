@@ -463,7 +463,7 @@ CiteTB.initAutofill = function() {
   if (!id) {
     return false;
   }
-  var url = '//toolserver.org/~alexz/ref/lookup.php?';
+  var url = '//tools.wmflabs.org/reftoolbar/lookup.php?';
   url+=autotype+'='+encodeURIComponent(id);
   url+='&template='+encodeURIComponent(tem);
   var s = document.createElement('script');
