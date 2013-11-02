@@ -518,7 +518,7 @@ CiteTB.autoFill = function(data, template, type) {
       $('.'+cl+'date').val(CiteTB.formatDate(DT));
     } else if (type === 'doi' && !data.fulldate) {
       if (data.month) { // lookup.php sets month to false if it isn't provided
-        $('.'+cl+'month').val( CiteTB.getOption('months')[parseInt(data.month)] );
+        $('.'+cl+'month').val( CiteTB.getOption('months')[parseInt(data.month)-1] );
       }
       $('.'+cl+'year').val(data.year);
     } else {
