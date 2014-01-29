@@ -515,7 +515,9 @@ CiteTB.autoFill = function(data, template, type) {
   if (type === 'pmid' || type === 'doi') {
     if (type === 'doi' && (data.fulldate || $('.'+cl+'month').size() == 0)) {
       var DT = new Date(data.date);
-      $('.'+cl+'date').val(CiteTB.formatDate(DT));
+      var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
+      var usemonth = /\d{4}-\d{2}/.test(data.date);
+      $('.'+cl+'date').val(CiteTB.formatDate(DT, useday, usemonth));
     } else if (type === 'doi' && !data.fulldate) {
       if (data.month) { // lookup.php sets month to false if it isn't provided
         $('.'+cl+'month').val( CiteTB.getOption('months')[parseInt(data.month)-1] );
@@ -549,7 +551,13 @@ CiteTB.fillAccessdate = function() {
   return false;
 };
 
-CiteTB.formatDate = function(DT) {
+CiteTB.formatDate = function(DT, useday, usemonth) {
+  if (typeof useday == "undefined") {
+    useday = true;	
+  }
+  if (typeof usemonth == "undefined") {
+    usemonth = true;	
+  }
   var datestr = CiteTB.getOption('date format');
   var zmonth = '';
   var month = DT.getUTCMonth()+1;
@@ -567,13 +575,24 @@ CiteTB.formatDate = function(DT) {
     zdate = date.toString();
   }
   date = date.toString();
-  datestr = datestr.replace('<date>', date);
-  datestr = datestr.replace('<month>', month);
-  datestr = datestr.replace('<zdate>', zdate);
-  datestr = datestr.replace('<zmonth>', zmonth);
-  datestr = datestr.replace('<monthname>', CiteTB.getOption('months')[DT.getUTCMonth()]);
+  if (useday) {
+    datestr = datestr.replace('<date>', date);
+    datestr = datestr.replace('<zdate>', zdate);
+  } else {
+    datestr = datestr.replace('<date>', '');
+    datestr = datestr.replace('<zdate>', '');
+  }
+  if (usemonth) {
+    datestr = datestr.replace('<month>', month);
+    datestr = datestr.replace('<zmonth>', zmonth);
+    datestr = datestr.replace('<monthname>', CiteTB.getOption('months')[DT.getUTCMonth()]);
+  } else {
+  	datestr = datestr.replace('<month>', '');
+    datestr = datestr.replace('<zmonth>', '');
+    datestr = datestr.replace('<monthname>', '');
+  }  
   datestr = datestr.replace('<year>', DT.getUTCFullYear().toString());
-  return datestr;
+  return datestr.replace(/^[ \/\-\,\.]*(.*?)[ \/\-\,\.]*$/g, "$1"); // Cleanup any dangling spaces or connectors that might result from omitting date/month
 };
 
 // Function called after the ref list is loaded, to actually set the contents of the named ref dialog
