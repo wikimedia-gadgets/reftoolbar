@@ -91,7 +91,7 @@ new citeTemplate('cite news', 'news',
 {"field": "language"},
 {"field": "format"},
 {"field": "doi"},
-{"field": "year"},
+//{"field": "year"},
 {"field": "quote"}
 ]);
 
@@ -120,8 +120,8 @@ new citeTemplate('cite book', 'book',
 {"field": "language"},
 {"field": "format"},
 {"field": "chapter"},
-{"field": "year"},
-{"field": "month"},
+//{"field": "year"},
+//{"field": "month"},
 {"field": "quote"}
 ]);
 
@@ -155,7 +155,7 @@ new citeTemplate('cite journal', 'journal',
 {"field": "location"},
 {"field": "language"},
 {"field": "format"},
-{"field": "year"},
+//{"field": "year"},
 {"field": "issn"},
 {"field": "pmc"},
 {"field": "oclc"},
