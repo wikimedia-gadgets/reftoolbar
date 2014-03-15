@@ -34,39 +34,39 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       var fieldobj = fields[i];
       var field = fieldobj.field;
       var ad = false;
-      if ($j.inArray(field, CiteTB.getOption('autodate fields')) != -1 ) {
-        im = $j('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
+      if ($.inArray(field, CiteTB.getOption('autodate fields')) != -1 ) {
+        im = $('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
         im.attr('alt', mw.usability.getMsg('cite-insert-date')).attr('title', mw.usability.getMsg('cite-insert-date'));
-        var ad = $j('<a />').attr('href', '#');
+        var ad = $('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-date-'+CiteTB.escStr(this.shortform)+'-'+field);
-        $j('#cite-date-'+CiteTB.escStr(this.shortform)+'-'+field).live('click', CiteTB.fillAccessdate);
+        $('#cite-date-'+CiteTB.escStr(this.shortform)+'-'+field).live('click', CiteTB.fillAccessdate);
       }
 	  
       if (fieldobj.autofillid) {
         var autotype = fieldobj.autofillid;
-        im = $j('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
+        im = $('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
         im.attr('alt', mw.usability.getMsg('cite-autofill-alt')).attr('title', mw.usability.getMsg('cite-autofill-alt'));
-        var ad = $j('<a />').attr('href', '#');
+        var ad = $('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype);
-        $j('#cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype).live('click', CiteTB.initAutofill);	  
+        $('#cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype).live('click', CiteTB.initAutofill);	  
       }
 	  
       var display = mw.usability.getMsg('cite-'+field+'-label');
-      var tooltip = fieldobj.tooltip ? $j('<abbr />').attr('title', mw.usability.getMsg(fieldobj.tooltip)).html('<sup>?</sup>') : false;
+      var tooltip = fieldobj.tooltip ? $('<abbr />').attr('title', mw.usability.getMsg(fieldobj.tooltip)).html('<sup>?</sup>') : false;
       
       var input = '';
       if (ad) {
-        input = $j('<input tabindex="1" style="width:85%" type="text" />');
+        input = $('<input tabindex="1" style="width:85%" type="text" />');
       } else {
-        input = $j('<input tabindex="1" style="width:100%" type="text" />');
+        input = $('<input tabindex="1" style="width:100%" type="text" />');
       }
       input.attr('id', 'cite-'+CiteTB.escStr(this.shortform)+'-'+field);
 	  if (fieldobj.autofillprop) {
 	    input.addClass('cite-'+CiteTB.escStr(this.shortform)+'-'+fieldobj.autofillprop);
 	  }
-      var label = $j('<label />');
+      var label = $('<label />');
       label.attr('for', 'cite-'+CiteTB.escStr(this.shortform)+'-'+field).text(display);
       if (tooltip) {
         label.append(tooltip);
@@ -75,12 +75,12 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
       if (i%2 == 1) {
         style += ' padding-left:1em;';
       } else {
-        var tr = $j('<tr />');
+        var tr = $('<tr />');
       }
-      var td1 = $j('<td class="cite-form-td" />').attr('style', style);
+      var td1 = $('<td class="cite-form-td" />').attr('style', style);
       td1.append(label);
       tr.append(td1);
-      var td2 = $j('<td class="cite-form-td" style="width:30%" />');
+      var td2 = $('<td class="cite-form-td" style="width:30%" />');
       td2.append(input);
       if (ad) {
         td2.append(ad);
@@ -96,61 +96,61 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
   
   // gives a little bit of HTML so the open form can be identified
   this.getInitial = function() {
-    var hidden = $j('<input type="hidden" class="cite-template" />');
+    var hidden = $('<input type="hidden" class="cite-template" />');
     hidden.val(this.templatename);
     return hidden;
   }
   
   // makes the form used in the dialog boxes
   this.getForm = function() {
-    var main = $j("<div class='cite-form-container' />");
-    var form1 = $j('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
+    var main = $("<div class='cite-form-container' />");
+    var form1 = $('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
     var i=0;
     var trs = this.makeFormInner(this.basic);
     for (var i=0; i<trs.length; i++) {
       form1.append(trs[i]);
     }
     
-    var form2 = $j('<table style="width:100%; background-color:transparent; display:none" class="cite-extra-fields">');
+    var form2 = $('<table style="width:100%; background-color:transparent; display:none" class="cite-extra-fields">');
     trs = this.makeFormInner(this.extra);
     for (var i=0; i<trs.length; i++) {
       form2.append(trs[i]);
     }    
     main.append(form1).append(form2);
     
-    var form3 = $j('<table style="width:100%; background-color:transparent;padding-top:1em" class="cite-other-fields">');
-    var tr = $j('<tr />');
-    var td1 = $j('<td class="cite-form-td" style="text-align:right; width:20%" />');
-    var label1 = $j('<label />');
+    var form3 = $('<table style="width:100%; background-color:transparent;padding-top:1em" class="cite-other-fields">');
+    var tr = $('<tr />');
+    var td1 = $('<td class="cite-form-td" style="text-align:right; width:20%" />');
+    var label1 = $('<label />');
     label1.attr('for', "cite-"+CiteTB.escStr(this.shortform)+'-name').text(mw.usability.getMsg('cite-name-label'));
     td1.append(label1);
-    var td2 = $j('<td class="cite-form-td" style="width:30%" />');
-    var input1 = $j('<input tabindex="1" style="width:100%" type="text" />');
+    var td2 = $('<td class="cite-form-td" style="width:30%" />');
+    var input1 = $('<input tabindex="1" style="width:100%" type="text" />');
     input1.attr('id', 'cite-'+CiteTB.escStr(this.shortform)+'-name');
     td2.append(input1);
-    var td3 = $j('<td class="cite-form-td" style="text-align:right; padding-left:1em; width:20%">');
-    var label2 = $j('<label />');
+    var td3 = $('<td class="cite-form-td" style="text-align:right; padding-left:1em; width:20%">');
+    var label2 = $('<label />');
     label2.attr('for', 'cite-'+CiteTB.escStr(this.shortform)+'-group').text(mw.usability.getMsg('cite-group-label'));
     td3.append(label2);
-    var td4 = $j('<td class="cite-form-td" style="width:30%" />');
-    var input2 = $j('<input tabindex="1" style="width:100%" type="text" />');
+    var td4 = $('<td class="cite-form-td" style="width:30%" />');
+    var input2 = $('<input tabindex="1" style="width:100%" type="text" />');
     input2.attr('id', 'cite-'+CiteTB.escStr(this.shortform)+'-group');
     td4.append(input2);
     tr.append(td1).append(td2).append(td3).append(td4);
     form3.append(tr);
     main.append(form3);
-    var extras = $j('<div />');
+    var extras = $('<div />');
     extras.append('<input type="hidden" class="cite-form-status" value="closed" />');
-    var hidden = $j('<input type="hidden" class="cite-template" />');
+    var hidden = $('<input type="hidden" class="cite-template" />');
     hidden.val(this.templatename);
     extras.append(hidden);
-    var span1 = $j('<span class="cite-preview-label" style="display:none;" />');
+    var span1 = $('<span class="cite-preview-label" style="display:none;" />');
     span1.text(mw.usability.getMsg('cite-raw-preview'));
     extras.append(span1).append('<div class="cite-ref-preview" style="padding:0.5em; font-size:110%" />');
-    var span2 = $j('<span class="cite-prev-parsed-label" style="display:none;" />');
+    var span2 = $('<span class="cite-prev-parsed-label" style="display:none;" />');
     span2.text(mw.usability.getMsg('cite-parsed-label'));
     extras.append(span2).append('<div class="cite-preview-parsed" style="padding-bottom:0.5em; font-size:110%" />');
-    var link = $j('<a href="#" class="cite-prev-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
+    var link = $('<a href="#" class="cite-prev-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
     link.text(mw.usability.getMsg('cite-form-parse'));
     extras.append(link);    
     main.append(extras);
@@ -206,13 +206,13 @@ function citeErrorCheck(obj) {
   }
   
   this.getRow = function() {
-    var row = $j("<li />");
-    var check = $j("<input type='checkbox' name='cite-err-test' />");
+    var row = $("<li />");
+    var check = $("<input type='checkbox' name='cite-err-test' />");
     check.attr('value', this.obj.testname);
-    var label = $j("<label />").html(mw.usability.getMsg(this.obj.desc));
+    var label = $("<label />").html(mw.usability.getMsg(this.obj.desc));
     label.attr('for', this.obj.testname); 
     row.append(check).append(' &ndash; ').append(label);
     return row;
   }
 }
-$j('head').trigger('reftoolbarbase');
+$('head').trigger('reftoolbarbase');
