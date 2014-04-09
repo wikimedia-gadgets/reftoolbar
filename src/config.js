@@ -172,8 +172,8 @@ new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-sa
   var refs2 = [];
   for(var i=0; i<reflist.length; i++) {
     if (!reflist[i].shorttag) {
-      if ($j.inArray(reflist[i].content, refs2) != -1) {
-        if ($j.inArray(reflist[i].content, errors) == -1) {
+      if ($.inArray(reflist[i].content, refs2) != -1) {
+        if ($.inArray(reflist[i].content, errors) == -1) {
           errors.push(reflist[i].content);
         }
       } else {
@@ -195,8 +195,8 @@ new citeErrorCheck({'type':'reflist', 'testname':'repeated', 'desc':'cite-repeat
   var refs2 = [];
   for(var i=0; i<reflist.length; i++) {
     if (!reflist[i].shorttag && reflist[i].refname) {
-      if ($j.inArray(reflist[i].refname, refs2) != -1) {
-        if ($j.inArray(reflist[i].refname, errors) == -1) {
+      if ($.inArray(reflist[i].refname, refs2) != -1) {
+        if ($.inArray(reflist[i].refname, errors) == -1) {
           errors.push(reflist[i].refname);
         }
       } else {
@@ -222,7 +222,7 @@ new citeErrorCheck({'type':'reflist', 'testname':'undefined', 'desc':'cite-undef
     }
   }
   for(var j=0; i<reflist.length; j++) {
-    if (reflist[i].shorttag && $j.inArray(reflist[i].refname, errors) == -1 && $j.inArray(reflist[i].refname, longrefs) == -1) {
+    if (reflist[i].shorttag && $.inArray(reflist[i].refname, errors) == -1 && $.inArray(reflist[i].refname, longrefs) == -1) {
       errors.push(reflist[i].refname);
     }
   }
