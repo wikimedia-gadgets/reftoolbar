@@ -1,6 +1,7 @@
-// Global object
-if (typeof CiteTB == 'undefined') {
-  var CiteTB = {
+/*jshint asi:true*/
+/*global mw, $, CiteTB, citeTemplate, citeErrorCheck */
+if ( window.CiteTB === undefined ) {
+  window.CiteTB = {
     "Templates" : {}, // All templates
     "Options" : {}, // Global options
     "UserOptions" : {}, // User options
@@ -16,7 +17,7 @@ if (typeof mw.usability == 'undefined') {
 }
 
 // Object for cite templates
-function citeTemplate(templatename, shortform, basicfields, expandedfields) {
+window.citeTemplate = function (templatename, shortform, basicfields, expandedfields) {
   // Properties
   this.templatename = templatename; // The template name - "cite web", "cite book", etc.
   this.shortform = shortform; // A short form, used for the dropdown box
@@ -175,7 +176,7 @@ function citeTemplate(templatename, shortform, basicfields, expandedfields) {
    desc - A short description of the test
 */
 
-function citeErrorCheck(obj) {
+window.citeErrorCheck = function (obj) {
   this.obj = obj
   CiteTB.ErrorChecks[this.obj.testname] = this;
   
