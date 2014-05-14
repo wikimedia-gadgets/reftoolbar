@@ -95,18 +95,12 @@ CiteTB.init = function() {
         },
         buttons: {
           'cite-form-submit': function() {
-            $.wikiEditor.modules.toolbar.fn.doAction( $(this).data( 'context' ), {
-              type: 'encapsulate',
-              options: {
-                peri: ' '
-              }
-            }, $(this) );
             var ref = CiteTB.getRef(false, true);
             $(this).dialog( 'close' );
             $.wikiEditor.modules.toolbar.fn.doAction( $(this).data( 'context' ), {
               type: 'encapsulate',
               options: {
-                pre: ref
+                post: ref
               }
             }, $(this) );
           },
@@ -242,17 +236,11 @@ CiteTB.init = function() {
             if (refname === '') {
               return;
             }
-            $.wikiEditor.modules.toolbar.fn.doAction( $(this).data( 'context' ), {
-              type: 'encapsulate',
-              options: {
-                peri: ' '
-              }
-            }, $(this) );
             $(this).dialog( 'close' );
             $.wikiEditor.modules.toolbar.fn.doAction( $(this).data( 'context' ), {
               type: 'encapsulate',
               options: {
-                pre: CiteTB.getNamedRef(refname, true)
+                post: CiteTB.getNamedRef(refname, true)
               }
             }, $(this) );
           },
