@@ -90,9 +90,6 @@ CiteTB.init = function() {
             CiteTB.prevParseClick();
           });
         },
-        beforeclose: function() {
-          CiteTB.resetForm();
-        },
         buttons: {
           'cite-form-submit': function() {
             var ref = CiteTB.getRef(false, true);
@@ -304,22 +301,41 @@ CiteTB.getRef = function(inneronly, forinsert) {
     res+='>';
   }
   var content ='{{'+templatename;
-  var fieldname, field;
+  for( g in template.incrementables ) {
+  	group = template.incrementables[g];
+  	for (i=1; i<=group.val; i++) {
+		for (j=0; j<group.fields.length; j++) {
+  			var fieldname = group.fields[j].field;
+  			var fieldid = fieldname.replace('<N>', i.toString());
+  			var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldid).val();
+  			if (field) {
+  				content+='|'+fieldid+'=';
+  				content+= $.trim(field);
+  			}
+  		}
+  	}
+  }
   for( i=0; i<template.basic.length; i++ ) {
-    fieldname = template.basic[i].field;
-    field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
+  	if (template.basic[i].increment_group) {
+  		continue;
+  	}
+    var fieldname = template.basic[i].field;
+    var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
     if (field) {
       content+='|'+fieldname+'=';
-      content+= $.trim(field.replace("|", "{{!}}"));
+      content+= $.trim(field);
     }
   }
   if ($('#cite-form-status').val() !== 'closed') {
     for( i=0; i<template.extra.length; i++ ) {
-      fieldname = template.extra[i].field;
-      field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
+      if (template.extra[i].increment_group) {
+        continue;
+      }
+      var fieldname = template.extra[i].field;
+      var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
       if (field) {
         content+='|'+fieldname+'=';
-        content+= $.trim(field.replace("|", "{{!}}"));
+        content+= $.trim(field);
       }
     }
   }
@@ -471,7 +487,41 @@ CiteTB.autoFill = function(data, template, type) {
   var cl = 'cite-'+template+'-';
   var i,j, coauthors;
   $('.'+cl+'title').val(data.title);
-  if ($('.'+cl+'last1').length) {
+  if ($('.'+cl+'last-incr-1').length != 0) {
+  	var classes = $('.'+cl+'last-incr-1').eq(0).attr('class').split(/\s+/);
+  	var group = false;
+  	var patt = /cite-[^-]*?-incr-(.*)/
+  	for (var c=0; c<classes.length; c++) {
+  		if (patt.exec(classes[c])) {
+  			group = patt.exec(classes[c])[1];
+  			break;
+  		}
+  	}
+  	$('.'+cl+'last-incr-1').val(data.authors[0][0])
+  	$('.'+cl+'first-incr-1').val(data.authors[0][1])
+  	elemid = '#cite-incr-'+template+'-'+group;
+  	for (var i=2; i<data.authors.length+1; i++) {
+  		$(elemid).click();
+  		$('.'+cl+'last-incr-'+i.toString()).val(data.authors[i-1][0])
+  		$('.'+cl+'first-incr-'+i.toString()).val(data.authors[i-1][1])
+  	}
+  } else if ($('.'+cl+'author-incr-1').length != 0) {
+	var classes = $('.'+cl+'author-incr-1').eq(0).attr('class').split(/\s+/);
+  	var group = false;
+  	var patt = /cite-[^-]*?-incr-(.*)/
+  	for (var c=0; c<classes.length; c++) {
+  		if (patt.exec(classes[c])) {
+  			group = patt.exec(classes[c])[1];
+  			break;
+  		}
+  	}
+  	$('.'+cl+'author-incr-1').val(data.authors[0].join(', '))
+  	elemid = '#cite-incr-'+template+'-'+group;
+  	for (var i=2; i<data.authors.length+1; i++) {
+  		$(elemid).click();
+  		$('.'+cl+'author-incr-'+i.toString()).val(data.authors[i-1].join(', '))
+  	}
+  } else if ($('.'+cl+'last1').length != 0) {
     for(i=0; data.authors && i<data.authors.length; i++) {
 	  if ($('.'+cl+'last'+(i+1)).length) {
 	     $('.'+cl+'last'+(i+1)).val(data.authors[i][0]);
@@ -532,6 +582,26 @@ CiteTB.autoFill = function(data, template, type) {
 };
 
 // FORM DIALOG FUNCTIONS
+// Add new incrementable fields
+CiteTB.incrementFields = function() {
+	template = CiteTB.getOpenTemplate();
+	var currentrow = $(this).parents('tr')[0];
+	$(this).prev().css('width', '100%')
+	$(this).detach();
+	var elemid = $(this).attr('id');
+	var res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
+	group = res[2];
+	increments = template.incrementables[group];
+	fields = increments.fields;
+	incrval = increments.val+1;
+	template.incrementables[group].val += 1;
+	trs = template.makeFormInner(fields, false);
+	trs.reverse();
+	for (var i=0; i<trs.length; i++) {
+		$(currentrow).after(trs[i]);
+	}
+};
+
 // fill the accessdate param with the current date
 CiteTB.fillAccessdate = function() {
   var elemid = $(this).attr('id');
@@ -726,16 +796,11 @@ CiteTB.showHideExtra = function() {
 };
 
 // Resets form fields and previews
+// Resets form fields and previews
 CiteTB.resetForm = function() {
   var template = CiteTB.getOpenTemplate();
   var div = $("#citetoolbar-"+CiteTB.escStr(template.shortform));
-  div.find('.cite-preview-label').hide();
-  div.find('.cite-ref-preview').text('').hide();
-  div.find('.cite-prev-parsed-label').hide();
-  div.find('.cite-preview-parsed').html('');
-  div.find('.cite-prev-parse').hide();
-  var id = CiteTB.escStr(template.shortform);
-  $('#citetoolbar-'+id+' input[type=text]').val('');
+  div.html(template.getForm());
 };
 
 // STRING UTILITY FUNCTIONS
