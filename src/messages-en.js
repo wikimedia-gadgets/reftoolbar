@@ -89,6 +89,9 @@ mw.usability.addMessages( {
 'cite-editor1-first-label' : "Editor's first",
 'cite-editor1-last-label' : "Editor's last",
 'cite-editor1-link-label' : "Editor's article",
+'cite-editor-first-label' : "Editor's first",
+'cite-editor-last-label' : "Editor's last",
+'cite-editor-link-label' : "Editor's article",
 'cite-edition-label' : 'Edition',
 'cite-trans_title-label' : 'Translated title',
 'cite-ref-label' : 'Ref',
@@ -101,7 +104,9 @@ mw.usability.addMessages( {
 'cite-pmc-label' : 'PMC',
 'cite-oclc-label' : 'OCLC',
 'cite-bibcode-label' : 'Bibcode',
-'cite-id-label' : 'ID'
+'cite-id-label' : 'ID',
+'cite-website-label' : 'Website',
+'cite-increment-alt' : 'Add another', // Alt text for field increment button, not specific to a particular field
 });
 
 // Load configuration for site
