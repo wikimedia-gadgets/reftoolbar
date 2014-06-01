@@ -25,23 +25,49 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
   // Less common - quote, archiveurl - should be everything the template supports minus the basic ones
   this.extra = expandedfields;
 
+  this.incrementables = {};
+
   // Add it to the list
   CiteTB.Templates[this.templatename] = this;
   // Methods
-  this.makeFormInner = function(fields) {
+  this.makeFormInner = function(fields, incrsetup) {
     var i=0;
-    var trs = new Array();
+    var trs = [];
+    var autofills = []
     for (i=0; i<fields.length; i++) {
       var fieldobj = fields[i];
-      var field = fieldobj.field;
+      var field = labelfield = fieldobj.field;
       var ad = false;
+      if (incrsetup && fieldobj.increment_group) {
+      		field = fieldobj.field.replace('<N>', '1');
+      		labelfield = fieldobj.field.replace('<N>', '');
+      		if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
+      			// The object has been created, but not fully initialized
+      			this.incrementables[fieldobj.increment_group]['fields'].push(fieldobj)
+      		} else if (!this.incrementables[fieldobj.increment_group]) {
+      			// Object not yet created
+      			this.incrementables[fieldobj.increment_group] = {
+      				'fields': [fieldobj],
+      				'val':1,
+      				'setup': false
+      			};
+      		} else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
+      			// Fully initialized from a previous invocation of this function, just resetting the number
+      			this.incrementables[fieldobj.increment_group].val = 1
+      		}
+      } else if (fieldobj.increment_group) {
+      	// Adding a new row
+      	incrval = this.incrementables[fieldobj.increment_group].val;
+      	field = fieldobj.field.replace('<N>', incrval.toString());
+      	labelfield = fieldobj.field.replace('<N>', '');
+      }
       if ($.inArray(field, CiteTB.getOption('autodate fields')) != -1 ) {
         im = $('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
         im.attr('alt', mw.usability.getMsg('cite-insert-date')).attr('title', mw.usability.getMsg('cite-insert-date'));
         var ad = $('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-date-'+CiteTB.escStr(this.shortform)+'-'+field);
-        $('#cite-date-'+CiteTB.escStr(this.shortform)+'-'+field).live('click', CiteTB.fillAccessdate);
+        $( document ).on( 'click', '#cite-date-'+CiteTB.escStr(this.shortform)+'-'+field, CiteTB.fillAccessdate );
       }
 	  
       if (fieldobj.autofillid) {
@@ -51,10 +77,26 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
         var ad = $('<a />').attr('href', '#');
         ad.append(im);
         ad.attr('id', 'cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype);
-        $('#cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype).live('click', CiteTB.initAutofill);	  
+        autofills.push('#cite-auto-'+CiteTB.escStr(this.shortform)+'-'+field+'-'+autotype);
+      }
+      
+      if (fieldobj.increment_button) {
+        var incrtype = fieldobj.increment_group;
+        im = $('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Nuvola_action_edit_add.svg/20px-Nuvola_action_edit_add.svg.png');
+        im.attr('alt', mw.usability.getMsg('cite-increment-alt')).attr('title', mw.usability.getMsg('cite-increment-alt'));
+        var ad = $('<a />').attr('href', '#');
+        ad.append(im);
+        ad.attr('id', 'cite-incr-'+CiteTB.escStr(this.shortform)+'-'+incrtype);
       }
 	  
-      var display = mw.usability.getMsg('cite-'+field+'-label');
+      var display = mw.usability.getMsg('cite-'+labelfield+'-label');
+      if (typeof display !== 'string') {
+      	if (fieldobj.label) {
+      		display = CiteTB.fixStr(fieldobj.label);
+      	} else {
+      		display = CiteTB.fixStr(labelfield)
+      	}
+      }
       var tooltip = fieldobj.tooltip ? $('<abbr />').attr('title', mw.usability.getMsg(fieldobj.tooltip)).html('<sup>?</sup>') : false;
       
       var input = '';
@@ -65,7 +107,12 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
       }
       input.attr('id', 'cite-'+CiteTB.escStr(this.shortform)+'-'+field);
 	  if (fieldobj.autofillprop) {
-	    input.addClass('cite-'+CiteTB.escStr(this.shortform)+'-'+fieldobj.autofillprop);
+	  	classname = 'cite-'+CiteTB.escStr(this.shortform)+'-'+fieldobj.autofillprop
+	    if (fieldobj.increment_group) {
+	    	input.addClass('cite-'+CiteTB.escStr(this.shortform)+'-incr-'+fieldobj.increment_group);
+	    	classname+='-'+this.incrementables[fieldobj.increment_group].val.toString();
+	    }
+	    input.addClass(classname);
 	  }
       var label = $('<label />');
       label.attr('for', 'cite-'+CiteTB.escStr(this.shortform)+'-'+field).text(display);
@@ -91,6 +138,19 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
         trs.push(tr);
       }
     }
+    var needsetup = false;
+    for (g in this.incrementables) {
+    	if (!this.incrementables[g].setup) {
+    		needsetup = true;
+    		$( document ).on( 'click', '#cite-incr-'+CiteTB.escStr(this.shortform)+'-'+g, CiteTB.incrementFields );
+        	this.incrementables[g].setup = true;
+    	}
+    }
+    if (needsetup) {
+    	for(i=0; i<autofills.length; i++) {
+    		$( document ).on( 'click', autofills[i], CiteTB.initAutofill );
+    	}	
+    }
     return trs;
   
   }
@@ -107,13 +167,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
     var main = $("<div class='cite-form-container' />");
     var form1 = $('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
     var i=0;
-    var trs = this.makeFormInner(this.basic);
+    var trs = this.makeFormInner(this.basic, true);
     for (var i=0; i<trs.length; i++) {
       form1.append(trs[i]);
     }
     
     var form2 = $('<table style="width:100%; background-color:transparent; display:none" class="cite-extra-fields">');
-    trs = this.makeFormInner(this.extra);
+    trs = this.makeFormInner(this.extra, true);
     for (var i=0; i<trs.length; i++) {
       form2.append(trs[i]);
     }    
