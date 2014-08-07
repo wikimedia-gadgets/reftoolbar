@@ -1,5 +1,6 @@
-/*jshint asi:true*/
-/*global mw, $, CiteTB, citeTemplate, citeErrorCheck */
+/* jshint asi: true */
+/* global mw, $, CiteTB, citeTemplate, citeErrorCheck */
+
 if ( window.CiteTB === undefined ) {
   window.CiteTB = {
     "Templates" : {}, // All templates
