@@ -23,7 +23,7 @@
 ( function ( mw, $ ) {
 'use strict';
 function initializeRefTools() {
-	if( !mw.user.options.get( 'showtoolbar' ) || window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ){
+	if ( window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ){
 		return;
 	}
 	if ( mw.user.options.get( 'usebetatoolbar' ) ) {
@@ -44,9 +44,11 @@ function initializeRefTools() {
 				importScript( 'MediaWiki:RefToolbarNoDialogs.js' );
 			} );
 		}
-	} else {
+	} else if ( mw.user.options.get( 'showtoolbar' ) ) {
 		// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
 		importScript( 'MediaWiki:RefToolbarLegacy.js' );
+	} else {
+		return;
 	}
 	window.refToolbarInstalled = true;
 }
