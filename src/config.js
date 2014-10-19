@@ -61,7 +61,6 @@ new citeTemplate('cite web', 'web',
 {"field": "format"},
 {"field": "doi", "autofillid":"doi"},
 {"field": "date", "autofillprop":"date"},
-{"field": "year"},
 {"field": "quote"}
 ]);
 
