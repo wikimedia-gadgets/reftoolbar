@@ -556,12 +556,12 @@ CiteTB.autoFill = function(data, template, type) {
 	$('.'+cl+'authors').val(authors.join('; '));
   }
   if (type === 'pmid' || type === 'doi') {
-    if (type === 'doi' && (data.fulldate || $('.'+cl+'month').length)) {
+    if (data.fulldate || !$('.'+cl+'month').length) {
       var DT = new Date(data.date);
       var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
       var usemonth = /\d{4}-\d{2}/.test(data.date);
       $('.'+cl+'date').val(CiteTB.formatDate(DT, useday, usemonth));
-    } else if (type === 'doi' && !data.fulldate) {
+    } else if (!data.fulldate && $('.'+cl+'month').length && $('.'+cl+'year').length) {
       if (data.month) { // lookup.php sets month to false if it isn't provided
         $('.'+cl+'month').val( CiteTB.getOption('months')[parseInt(data.month)-1] );
       }
