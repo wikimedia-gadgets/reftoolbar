@@ -105,7 +105,7 @@ mw.usability.addMessages( {
 'cite-oclc-label' : 'OCLC',
 'cite-bibcode-label' : 'Bibcode',
 'cite-id-label' : 'ID',
-'cite-website-label' : 'Name of website (not URL)',
+'cite-website-label' : 'Website',
 'cite-increment-alt' : 'Add another', // Alt text for field increment button, not specific to a particular field
 });
 
