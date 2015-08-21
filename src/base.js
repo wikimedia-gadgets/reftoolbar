@@ -217,7 +217,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
     extras.append(link);    
     main.append(extras);
     
-    return main;
+    return main.prop('outerHTML');
   }
 }
 
