@@ -158,8 +158,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
   
   // gives a little bit of HTML so the open form can be identified
   this.getInitial = function() {
-    var hidden = $('<input type="hidden" class="cite-template" />');
-    hidden.val(this.templatename);
+    var hidden = '<input type="hidden" class="cite-template" value="' + this.templatename + '"/>';
     return hidden;
   }
   
