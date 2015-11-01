@@ -147,7 +147,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
         	this.incrementables[g].setup = true;
     	}
     }
-    if (needsetup) {
+    if (needsetup || $.isEmptyObject(this.incrementables)) {
     	for(i=0; i<autofills.length; i++) {
     		$( document ).on( 'click', autofills[i], CiteTB.initAutofill );
     	}	
