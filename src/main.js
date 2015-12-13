@@ -460,7 +460,7 @@ CiteTB.getPageText = function(callback) {
   }
 };
 
-// Autofill a template from an ID (ISBN, DOI, PMID)
+// Autofill a template from an ID (ISBN, DOI, PMID, URL)
 CiteTB.initAutofill = function() {
   var elemid = $(this).attr('id');
   var res = /^cite\-auto\-(.*?)\-(.*)\-(.*)$/.exec(elemid);
