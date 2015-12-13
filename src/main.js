@@ -487,74 +487,78 @@ CiteTB.autoFill = function(data, template, type) {
   var cl = 'cite-'+template+'-';
   var i,j, coauthors;
   $('.'+cl+'title').val(data.title);
-  if ($('.'+cl+'last-incr-1').length != 0) {
-  	var classes = $('.'+cl+'last-incr-1').eq(0).attr('class').split(/\s+/);
-  	var group = false;
-  	var patt = /cite-[^-]*?-incr-(.*)/
-  	for (var c=0; c<classes.length; c++) {
-  		if (patt.exec(classes[c])) {
-  			group = patt.exec(classes[c])[1];
-  			break;
-  		}
-  	}
-  	$('.'+cl+'last-incr-1').val(data.authors[0][0])
-  	$('.'+cl+'first-incr-1').val(data.authors[0][1])
-  	elemid = '#cite-incr-'+template+'-'+group;
-  	for (var i=2; i<data.authors.length+1; i++) {
-  		$(elemid).click();
-  		$('.'+cl+'last-incr-'+i.toString()).val(data.authors[i-1][0])
-  		$('.'+cl+'first-incr-'+i.toString()).val(data.authors[i-1][1])
-  	}
-  } else if ($('.'+cl+'author-incr-1').length != 0) {
-	var classes = $('.'+cl+'author-incr-1').eq(0).attr('class').split(/\s+/);
-  	var group = false;
-  	var patt = /cite-[^-]*?-incr-(.*)/
-  	for (var c=0; c<classes.length; c++) {
-  		if (patt.exec(classes[c])) {
-  			group = patt.exec(classes[c])[1];
-  			break;
-  		}
-  	}
-  	$('.'+cl+'author-incr-1').val(data.authors[0].join(', '))
-  	elemid = '#cite-incr-'+template+'-'+group;
-  	for (var i=2; i<data.authors.length+1; i++) {
-  		$(elemid).click();
-  		$('.'+cl+'author-incr-'+i.toString()).val(data.authors[i-1].join(', '))
-  	}
-  } else if ($('.'+cl+'last1').length != 0) {
-    for(i=0; data.authors && i<data.authors.length; i++) {
-	  if ($('.'+cl+'last'+(i+1)).length) {
-	     $('.'+cl+'last'+(i+1)).val(data.authors[i][0]);
-		 $('.'+cl+'first'+(i+1)).val(data.authors[i][1]);
-	  } else {
-	    coauthors = [];
-	    for(j=i; j<data.authors.length; j++) {
-		  coauthors.push(data.authors[j].join(', '));
+  // Fill in authors
+  if (data.authors) {
+	  if ($('.'+cl+'last-incr-1').length != 0) {
+		var classes = $('.'+cl+'last-incr-1').eq(0).attr('class').split(/\s+/);
+		var group = false;
+		var patt = /cite-[^-]*?-incr-(.*)/
+		for (var c=0; c<classes.length; c++) {
+			if (patt.exec(classes[c])) {
+				group = patt.exec(classes[c])[1];
+				break;
+			}
 		}
-		$('.'+cl+'coauthors').val(coauthors.join('; '));
-		break;
-	  }
-	}
-  } else if($('.'+cl+'author1').length !== 0) {
-    for(i=0; data.authors && i<data.authors.length; i++) {
-	  if ($('.'+cl+'author'+(i+1)).length) {
-	     $('.'+cl+'author'+(i+1)).val(data.authors[i].join(', '));
-	  } else {
-	    coauthors = [];
-	    for(j=i; j<data.authors.length; j++) {
-		  coauthors.push(data.authors[j].join(', '));
+		$('.'+cl+'last-incr-1').val(data.authors[0][0])
+		$('.'+cl+'first-incr-1').val(data.authors[0][1])
+		elemid = '#cite-incr-'+template+'-'+group;
+		for (var i=2; i<data.authors.length+1; i++) {
+			$(elemid).click();
+			$('.'+cl+'last-incr-'+i.toString()).val(data.authors[i-1][0])
+			$('.'+cl+'first-incr-'+i.toString()).val(data.authors[i-1][1])
 		}
-		$('.'+cl+'coauthors').val(coauthors.join('; '));
-		break;
+	  } else if ($('.'+cl+'author-incr-1').length != 0) {
+		var classes = $('.'+cl+'author-incr-1').eq(0).attr('class').split(/\s+/);
+		var group = false;
+		var patt = /cite-[^-]*?-incr-(.*)/
+		for (var c=0; c<classes.length; c++) {
+			if (patt.exec(classes[c])) {
+				group = patt.exec(classes[c])[1];
+				break;
+			}
+		}
+		$('.'+cl+'author-incr-1').val(data.authors[0].join(', '))
+		elemid = '#cite-incr-'+template+'-'+group;
+		for (var i=2; i<data.authors.length+1; i++) {
+			$(elemid).click();
+			$('.'+cl+'author-incr-'+i.toString()).val(data.authors[i-1].join(', '))
+		}
+	  } else if ($('.'+cl+'last1').length != 0) {
+		for(i=0; data.authors && i<data.authors.length; i++) {
+		  if ($('.'+cl+'last'+(i+1)).length) {
+			 $('.'+cl+'last'+(i+1)).val(data.authors[i][0]);
+			 $('.'+cl+'first'+(i+1)).val(data.authors[i][1]);
+		  } else {
+			coauthors = [];
+			for(j=i; j<data.authors.length; j++) {
+			  coauthors.push(data.authors[j].join(', '));
+			}
+			$('.'+cl+'coauthors').val(coauthors.join('; '));
+			break;
+		  }
+		}
+	  } else if($('.'+cl+'author1').length !== 0) {
+		for(i=0; data.authors && i<data.authors.length; i++) {
+		  if ($('.'+cl+'author'+(i+1)).length) {
+			 $('.'+cl+'author'+(i+1)).val(data.authors[i].join(', '));
+		  } else {
+			coauthors = [];
+			for(j=i; j<data.authors.length; j++) {
+			  coauthors.push(data.authors[j].join(', '));
+			}
+			$('.'+cl+'coauthors').val(coauthors.join('; '));
+			break;
+		  }
+		}
+	  } else {
+		var authors = [];
+		for(i=0; data.authors && i<data.authors.length; i++) {
+		  authors.push(data.authors[i].join(', '));
+		}
+		$('.'+cl+'authors').val(authors.join('; '));
 	  }
-	}
-  } else {
-    var authors = [];
-	for(i=0; data.authors && i<data.authors.length; i++) {
-	  authors.push(data.authors[i].join(', '));
-	}
-	$('.'+cl+'authors').val(authors.join('; '));
   }
+
   if (type === 'pmid' || type === 'doi') {
     if (data.fulldate || !$('.'+cl+'month').length) {
       var DT = new Date(data.date);
