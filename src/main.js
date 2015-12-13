@@ -555,7 +555,7 @@ CiteTB.autoFill = function(data, template, type) {
 	}
 	$('.'+cl+'authors').val(authors.join('; '));
   }
-  if (type === 'pmid' || type === 'doi') {
+  if (type === 'pmid' || type === 'doi' || type === 'url' ) {
     if (data.fulldate || !$('.'+cl+'month').length) {
       var DT = new Date(data.date);
       var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
@@ -573,7 +573,7 @@ CiteTB.autoFill = function(data, template, type) {
     $('.'+cl+'volume').val(data.volume);
     $('.'+cl+'issue').val(data.issue);
     $('.'+cl+'pages').val(data.pages);
-  } else if (type === 'isbn') {
+  } else if (type === 'isbn' || type === 'url' ) {
     $('.'+cl+'publisher').val(data.publisher);
     $('.'+cl+'location').val(data.location);
     $('.'+cl+'year').val(data.year);
