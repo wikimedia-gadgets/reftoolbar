@@ -578,6 +578,24 @@ CiteTB.autoFill = function(data, template, type) {
     $('.'+cl+'location').val(data.location);
     $('.'+cl+'year').val(data.year);
     $('.'+cl+'edition').val(data.edition);
+  } else if (type === 'url') {
+    if (data.date) {
+  	  var DT = new Date(data.date);
+      var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
+      var usemonth = /\d{4}-\d{2}/.test(data.date);
+      $('.'+cl+'date').val(CiteTB.formatDate(DT, useday, usemonth));
+    }
+    $('.'+cl+'journal').val(data.journal);
+    $('.'+cl+'volume').val(data.volume);
+    $('.'+cl+'issue').val(data.issue);
+    $('.'+cl+'pages').val(data.pages);
+    $('.'+cl+'publisher').val(data.publisher);
+    $('.'+cl+'edition').val(data.edition);
+    $('.'+cl+'isbn').val(data.isbn);
+    $('.'+cl+'issn').val(data.issn);
+    $('.'+cl+'doi').val(data.doi);
+    $('.'+cl+'language').val(data.language);
+    $('.'+cl+'chapter').val(data.chapter);
   }
 };
 
