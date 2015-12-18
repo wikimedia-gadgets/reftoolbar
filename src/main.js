@@ -561,7 +561,7 @@ CiteTB.autoFill = function(data, template, type) {
   }
 
   if (type === 'pmid' || type === 'doi') {
-    if (data.fulldate || !$('.'+cl+'month').length) {
+    if (data.date && (data.fulldate || !$('.'+cl+'month').length)) {
       var DT = new Date(data.date);
       var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
       var usemonth = /\d{4}-\d{2}/.test(data.date);
