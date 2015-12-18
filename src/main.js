@@ -484,12 +484,11 @@ CiteTB.initAutofill = function() {
 // Callback for autofill
 //TODO: Autofill the URL, at least for DOI
 CiteTB.autoFill = function(data, template, type) {
-  console.debug(data);
   var cl = 'cite-'+template+'-';
   var i,j, coauthors;
   $('.'+cl+'title').val(data.title);
   // Fill in authors
-  if (data.authors) {
+  if (data.authors && data.authors.length > 0) {
 	  if ($('.'+cl+'last-incr-1').length != 0) {
 		var classes = $('.'+cl+'last-incr-1').eq(0).attr('class').split(/\s+/);
 		var group = false;
