@@ -828,17 +828,16 @@ CiteTB.resetForm = function() {
 // STRING UTILITY FUNCTIONS
 // Returns a string quoted as necessary for name/group attributes
 CiteTB.getQuotedString = function(s) {
-  var sp = /\s/.test(s); // spaces
   var sq = /\'/.test(s); // single quotes
   var dq = /\"/.test(s); // double quotes
-  if (!sp && !sq && !dq) { // No quotes necessary
-    return s;
+  if (!sq && !dq) { // Always quotes for non-latin alphabet
+    return '"'+s+'"';
   } else if (!dq) { // Can use double quotes
     return '"'+s+'"';
   } else if (!sq) { // Can use single quotes
     return "'"+s+"'";
   } else { // Has double and single quotes
-    s = s.replace(/\"/g, '\"');
+    s = s.replace(/\"/g, '\'');
     return '"'+s+'"';
   }
 };
