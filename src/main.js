@@ -598,7 +598,10 @@ CiteTB.autoFill = function(data, template, type) {
     $('.'+cl+'isbn').val(data.isbn);
     $('.'+cl+'issn').val(data.issn);
     $('.'+cl+'doi').val(data.doi);
-    $('.'+cl+'language').val(data.language);
+    // "en-US" isn't a valid value for the language parameter
+    if (data.language && data.language !== 'en-US') {
+    	$('.'+cl+'language').val(data.language);
+    }
     $('.'+cl+'chapter').val(data.chapter);
   }
 };
