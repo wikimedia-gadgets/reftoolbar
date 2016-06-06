@@ -599,7 +599,7 @@ CiteTB.autoFill = function(data, template, type) {
     $('.'+cl+'issn').val(data.issn);
     $('.'+cl+'doi').val(data.doi);
     // "en-US" isn't a valid value for the language parameter
-    if (data.language && data.language !== 'en-US') {
+    if (data.language && data.language !== 'en-US' && data.language !== 'en-GB') {
     	$('.'+cl+'language').val(data.language);
     }
     $('.'+cl+'chapter').val(data.chapter);
