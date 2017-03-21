@@ -26,9 +26,10 @@ function initializeRefTools() {
 	if ( window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ){
 		return;
 	}
-	if ( mw.user.options.get( 'usebetatoolbar' ) ) {
+        // using weak comparison because ("0") is true, but ("0" == true) is false 
+	if ( mw.user.options.get( 'usebetatoolbar' ) == true ) {
 		// Enhanced editing toolbar is on. Going to load RefToolbar 2.0a or 2.0b.
-		if ( mw.user.options.get( 'usebetatoolbar-cgd' ) ) {
+		if ( mw.user.options.get( 'usebetatoolbar-cgd' ) == true ) {
 			// Dialogs are on. Loading 2.0b. (standard)
 			// TODO:
 			// * Explicitly declare global variables from [[MediaWiki:RefToolbar.js]] using window.*
