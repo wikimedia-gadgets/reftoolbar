@@ -55,7 +55,8 @@ function initializeRefTools() {
 }
 
 if ( $.inArray( mw.config.get( 'wgAction' ), [ 'edit', 'submit' ] ) !== -1 ) {
-	$( initializeRefTools );
+	// Double check if user.options is loaded, to prevent errors when copy pasted accross installations
+	$.when( mw.loader.using( ['user.options'] ), $.ready ).done( initializeRefTools );
 }
 
 }( mediaWiki, jQuery ) );
