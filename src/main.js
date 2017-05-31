@@ -585,9 +585,10 @@ CiteTB.autoFill = function(data, template, type) {
   } else if (type === 'url') {
     if (data.date) {
   	  var DT = new Date(data.date);
-      var useday = /\d{4}-\d{2}-\d{2}/.test(data.date);
-      var usemonth = /\d{4}-\d{2}/.test(data.date);
-      $('.'+cl+'date').val(CiteTB.formatDate(DT, useday, usemonth));
+      var useday = /\d{4}-\d{2}-\d{2}/.test(data.date) && template !== 'book';
+      var usemonth = /\d{4}-\d{2}/.test(data.date) && template !== 'book';
+      var yearOrDate = (template === 'book') ? 'year' : 'date';
+      $('.'+cl+yearOrDate).val(CiteTB.formatDate(DT, useday, usemonth));
     }
     $('.'+cl+'journal').val(data.journal);
     $('.'+cl+'volume').val(data.volume);
