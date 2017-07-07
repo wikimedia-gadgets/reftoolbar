@@ -577,6 +577,9 @@ CiteTB.autoFill = function(data, template, type) {
     $('.'+cl+'volume').val(data.volume);
     $('.'+cl+'issue').val(data.issue);
     $('.'+cl+'pages').val(data.pages);
+    if (type === 'pmid' && data.doi) {
+      $('.'+cl+'doi').val(data.doi);
+    }
   } else if (type === 'isbn') {
     $('.'+cl+'publisher').val(data.publisher);
     $('.'+cl+'location').val(data.location);
