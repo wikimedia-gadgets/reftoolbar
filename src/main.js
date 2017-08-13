@@ -250,7 +250,7 @@ CiteTB.init = function() {
   };
   
   $target.wikiEditor('addDialog', defaultdialogs);
-  $('#citetoolbar-namedrefs').unbind('dialogopen');
+  $('#citetoolbar-namedrefs').off('dialogopen');
   if (!CiteTB.getOption('modal')) {
     //$('#citetoolbar-namedrefs').dialog('option', 'modal', false);
     //$('#citetoolbar-errorcheck').dialog('option', 'modal', false);
