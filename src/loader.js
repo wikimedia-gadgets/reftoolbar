@@ -30,9 +30,9 @@ function initializeRefTools() {
 		// TODO:
 		// * Explicitly declare global variables from [[MediaWiki:RefToolbar.js]] using window.*
 		// * Move [[MediaWiki:RefToolbar.js]] to [[MediaWiki:Gadget-refToolbarDialogs.js]]
-		// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase' and 'ext.wikiEditor.toolbar'
+		// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase' and 'ext.wikiEditor'
 		// * Replace the code below by mw.loader.load( 'ext.gadget.refToolbarDialogs' );
-		mw.loader.using( [ 'ext.gadget.refToolbarBase', 'ext.wikiEditor.toolbar' ], function () {
+		mw.loader.using( [ 'ext.gadget.refToolbarBase', 'ext.wikiEditor' ], function () {
 			importScript( 'MediaWiki:RefToolbar.js' );
 		} );
 	} else if ( mw.user.options.get( 'showtoolbar' ) ) {
