@@ -309,7 +309,7 @@ CiteTB.getRef = function(inneronly, forinsert) {
   			var fieldid = fieldname.replace('<N>', i.toString());
   			var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldid).val();
   			if (field) {
-  				content+='|'+fieldid+'=';
+  				content+=' |'+fieldid+'=';
   				content+= $.trim(field);
   			}
   		}
@@ -322,7 +322,7 @@ CiteTB.getRef = function(inneronly, forinsert) {
     var fieldname = template.basic[i].field;
     var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
     if (field) {
-      content+='|'+fieldname+'=';
+      content+=' |'+fieldname+'=';
       content+= $.trim(field);
     }
   }
@@ -334,7 +334,7 @@ CiteTB.getRef = function(inneronly, forinsert) {
       var fieldname = template.extra[i].field;
       var field = $('#cite-'+CiteTB.escStr(template.shortform)+'-'+fieldname).val();
       if (field) {
-        content+='|'+fieldname+'=';
+        content+=' |'+fieldname+'=';
         content+= $.trim(field);
       }
     }
