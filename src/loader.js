@@ -24,8 +24,8 @@ function initializeRefTools() {
 	if ( window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ) {
 		return;
 	}
-        // using weak comparison because ("0") is true, but ("0" == true) is false
-	if ( mw.user.options.get( 'usebetatoolbar' ) == true ) {
+        // cast to number, support both 1 and "1" 
+	if ( +mw.user.options.get( 'usebetatoolbar' ) === 1 ) {
 		// Enhanced editing toolbar is on. Going to load RefToolbar 2.0.
 		// TODO:
 		// * Explicitly declare global variables from [[MediaWiki:RefToolbar.js]] using window.*
