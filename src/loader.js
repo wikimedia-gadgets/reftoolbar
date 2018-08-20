@@ -17,14 +17,14 @@
  * @author: [[User:Kaldari]]
  */
 /*jshint browser: true, camelcase: true, curly: true, eqeqeq: true */
-/*global jQuery, mediaWiki, importScript */
-( function ( mw, $ ) {
+/*global $, mw, importScript */
+( function () {
 'use strict';
 function initializeRefTools() {
-	if ( window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ){
+	if ( window.refToolbarInstalled || $( '#wpTextbox1[readonly]' ).length ) {
 		return;
 	}
-        // using weak comparison because ("0") is true, but ("0" == true) is false 
+        // using weak comparison because ("0") is true, but ("0" == true) is false
 	if ( mw.user.options.get( 'usebetatoolbar' ) == true ) {
 		// Enhanced editing toolbar is on. Going to load RefToolbar 2.0.
 		// TODO:
@@ -44,9 +44,9 @@ function initializeRefTools() {
 	window.refToolbarInstalled = true;
 }
 
-if ( $.inArray( mw.config.get( 'wgAction' ), [ 'edit', 'submit' ] ) !== -1 ) {
+if ( /^(edit|submit)$/.test( mw.config.get( 'wgAction' ) ) ) {
 	// Double check if user.options is loaded, to prevent errors when copy pasted accross installations
-	$.when( mw.loader.using( ['user.options'] ), $.ready ).done( initializeRefTools );
+	$.when( mw.loader.using( ['user.options'] ), $.ready ).then( initializeRefTools );
 }
 
-}( mediaWiki, jQuery ) );
+}() );
