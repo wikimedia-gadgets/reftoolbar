@@ -37,7 +37,7 @@ function initializeRefTools() {
 		} );
 	} else if ( mw.user.options.get( 'showtoolbar' ) ) {
 		// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
-		importScript( 'MediaWiki:RefToolbarLegacy.js' );
+		// importScript( 'MediaWiki:RefToolbarLegacy.js' );
 	} else {
 		return;
 	}
