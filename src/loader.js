@@ -35,9 +35,9 @@ function initializeRefTools() {
 		mw.loader.using( [ 'ext.gadget.refToolbarBase', 'ext.wikiEditor' ], function () {
 			importScript( 'MediaWiki:RefToolbar.js' );
 		} );
-	} else if ( mw.user.options.get( 'showtoolbar' ) ) {
+	} else if ( +mw.user.options.get( 'gadget-legacyToolbar' ) === 1 ) {
 		// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
-		// importScript( 'MediaWiki:RefToolbarLegacy.js' );
+		mw.loader.load("/w/index.php?title=MediaWiki:RefToolbarLegacy.js&action=raw&ctype=text/javascript");
 	} else {
 		return;
 	}
