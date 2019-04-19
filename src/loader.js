@@ -3,7 +3,7 @@
  *
  * Adds tools for citing references to the edit toolbar.
  * See [[Wikipedia:RefToolbar]] for further documentation. One of two
- * possible versions will load (Reftoolbar 1.0 or Reftoolbar 1.0)
+ * possible versions will load (Reftoolbar 1.0 or Reftoolbar 2.0)
  * depending on the user preferences (the usebetatoolbar preference).
  *
  * @see: [[Wikipedia:RefToolbar]]
