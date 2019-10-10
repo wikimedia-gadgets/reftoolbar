@@ -54,6 +54,7 @@ mw.usability.addMessages( {
 'cite-repeated-error' : 'Multiple references are using the same name',
 'cite-undefined-desc' : 'Usage of undefined named references',
 'cite-undefined-error' : 'A named reference is used but not defined',
+'cite-urlstatus-tooltip' : 'Mark the status of the link.',
 'cite-first-label' : 'First name',
 'cite-last-label' : 'Last name',
 'cite-title-label' : 'Title',
