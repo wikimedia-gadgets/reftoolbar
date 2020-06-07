@@ -9,9 +9,9 @@ mw.usability.addMessages( {
 'cite-named-refs-dropdown' : 'Named references', // Used on the top of the named refs list dropdown
 'cite-errorcheck-label' : 'Error check',
 'cite-errorcheck-button' : 'Check for errors',
-'cite-dialog-web' : 'Web citation',
-'cite-dialog-news' : 'News citation',
-'cite-dialog-book' : 'Book citation',
+'cite-dialog-web' : 'Web citation (RefToolbar)',
+'cite-dialog-news' : 'News citation (RefToolbar)',
+'cite-dialog-book' : 'Book citation (RefToolbar)',
 'cite-dialog-journal' : 'Journal citation (RefToolbar)',
 'cite-form-submit' : 'Insert',
 'cite-form-showhide' : 'Show/hide extra fields',
