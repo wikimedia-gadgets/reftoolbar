@@ -12,7 +12,7 @@ mw.usability.addMessages( {
 'cite-dialog-web' : 'Web citation',
 'cite-dialog-news' : 'News citation',
 'cite-dialog-book' : 'Book citation',
-'cite-dialog-journal' : 'Journal citation',
+'cite-dialog-journal' : 'Journal citation (RefToolbar)',
 'cite-form-submit' : 'Insert',
 'cite-form-showhide' : 'Show/hide extra fields',
 'cite-no-namedrefs' : 'Cannot find any named references on the page',
