@@ -81,7 +81,7 @@ CiteTB.init = function() {
       init: function() {}, 
       html: tem.getInitial(), 
       dialog: {
-        width:675,
+        width:680,
         open: function() { 
           $(this).html(CiteTB.getOpenTemplate().getForm());
           /** @param {jQuery.Event} e */
