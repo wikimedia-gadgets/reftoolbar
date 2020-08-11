@@ -583,7 +583,7 @@ CiteTB.autoFill = function(data, template, type) {
   } else if (type === 'isbn') {
     $('.'+cl+'publisher').val(data.publisher);
     $('.'+cl+'location').val(data.location);
-    $('.'+cl+'year').val(data.year);
+    $('.'+cl+'date').val(data.date);
     $('.'+cl+'edition').val(data.edition);
   } else if (type === 'url') {
     if (data.date) {
