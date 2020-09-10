@@ -460,6 +460,15 @@ CiteTB.getPageText = function(callback) {
   }
 };
 
+// Safe version of decodeURIComponent() that doesn't throw exceptions.
+// If the native decodeURIComponent() threw an exception, the original string will be returned.
+CiteTB.safeDecodeURIComponent = function(s) {
+	try {
+		s = decodeURIComponent(s);
+	} catch (e) {}
+	return s;
+};
+
 // Autofill a template from an ID (ISBN, DOI, PMID, URL)
 CiteTB.initAutofill = function() {
   var elemid = $(this).attr('id');
@@ -472,6 +481,9 @@ CiteTB.initAutofill = function() {
     return false;
   }
   var url = '//reftoolbar.toolforge.org/lookup.php?';
+  // Citoid expects minimally encoded input, so do some speculative decoding here to avoid
+  // 404 fetches. https://phabricator.wikimedia.org/T146539
+  id = CiteTB.safeDecodeURIComponent(id);
   url+=autotype+'='+encodeURIComponent(id);
   url+='&template='+encodeURIComponent(tem);
   var s = document.createElement('script');
