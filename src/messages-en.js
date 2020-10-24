@@ -112,4 +112,5 @@ mw.usability.addMessages( {
 });
 
 // Load configuration for site
-var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
+//var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
+mw.loader.load( '/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript' );
