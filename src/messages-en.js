@@ -40,6 +40,7 @@ mw.usability.addMessages( {
 'cite-err-report-close' : 'Close', // Alt/title text for 'close' icon on error report
 'cite-err-report-empty' : 'No errors found', // Message displayed in the error report list if there are no errors
 'cite-autofill-alt' : 'Autofill', // Alt text for autofill button image
+'cite-agency-tooltip' : 'news agency (wire service) that provided the content published elsewhere',
 'cite-work-tooltip' : 'Name of journal, magazine, newspaper, periodical or website',
 'cite-authorlink-tooltip' : 'If the author has a Wikipedia article, the name of the article',
 'cite-at-tooltip' : 'Position within the resource (when page is inappropriate)',
@@ -47,6 +48,7 @@ mw.usability.addMessages( {
 'cite-postscript-tooltip' : 'If specified, overrides the default behavior of terminating the citation with a period',
 'cite-page-tooltip' : 'Page in the source that supports the content.',
 'cite-pages-tooltip' : 'Pages in the source that supports the content; separate page ranges with an en dash (–); separate non-sequential pages with a comma (,); do not use to indicate the total number of pages in the source.',
+'cite-publisher-tooltip' : 'parent company that published the work being cited',
 'cite-website-tooltip' : 'Name of the website in full, not the URL',
 'cite-samecontent-desc' : 'References with the same content',
 'cite-samecontent-error' : 'Multiple references contain the same content',
