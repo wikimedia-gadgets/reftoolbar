@@ -30,7 +30,7 @@
 
 CiteTB.Options = {
 "date format" : "<date> <monthname> <year>",
-"autodate fields" : ['accessdate'],
+"autodate fields" : ['access-date'],
 "months" : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 "modal" : true,
 "autoparse" : true,
