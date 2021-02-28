@@ -125,7 +125,11 @@ CiteTB.init = function() {
         }
       } 
     };
-    $target.wikiEditor('addDialog', dialogobj);
+    try {
+        $target.wikiEditor('addDialog', dialogobj);
+    } catch (e) {
+        // TypeError: range is null
+    }
     //if (!CiteTB.getOption('modal')) {
       //$('#citetoolbar-'+sform).dialog('option', 'modal', false);
     //}
