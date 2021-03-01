@@ -253,7 +253,11 @@ CiteTB.init = function() {
     }
   };
   
-  $target.wikiEditor('addDialog', defaultdialogs);
+  try {
+    $target.wikiEditor('addDialog', defaultdialogs);
+  } catch (e) {
+    // error occurred setting up wikieditor.
+  }
   $('#citetoolbar-namedrefs').off('dialogopen');
   if (!CiteTB.getOption('modal')) {
     //$('#citetoolbar-namedrefs').dialog('option', 'modal', false);
@@ -262,7 +266,11 @@ CiteTB.init = function() {
     "display:none !important;"+
     "}");  
   }
-  $target.wikiEditor('addToToolbar', refsection);
+  try {
+    $target.wikiEditor('addToToolbar', refsection);
+  } catch (e) {
+    // error occurred setting up wikieditor.
+  }
 };
 
 // Load local data - messages, cite templates, etc.
