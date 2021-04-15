@@ -1,5 +1,6 @@
 // All user-facing messages
 // TODO: Document usage
+if(typeof mw.usability !== 'undefined') {
 mw.usability.addMessages( { 
 'cite-section-label' : 'Cite',
 'cite-template-list' : 'Templates',
@@ -115,3 +116,4 @@ mw.usability.addMessages( {
 
 // Load configuration for site
 var RefToolbarLocal = importScript('MediaWiki:RefToolbarConfig.js');
+}
