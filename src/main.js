@@ -582,6 +582,11 @@ CiteTB.autoFill = function(data, template, type) {
 		$('.'+cl+'authors').val(authors.join('; '));
 	  }
   }
+  
+    // Accomodate Citoid fix for T132308 (which should hopefully be temporary)
+  if ( /\d{4}-\d{2}-XX/.test(data.date) ) {
+    data.date = data.date.replace('-XX','');
+  }
 
   if (type === 'pmid' || type === 'doi') {
     if (data.date && (data.fulldate || !$('.'+cl+'month').length)) {
