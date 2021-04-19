@@ -19,7 +19,6 @@ if (typeof CiteTB === 'undefined') {
 // TODO: Remove tests already done by [[MediaWiki:Gadget-refToolbar.js]]
 if (
 	['edit', 'submit'].indexOf( mw.config.get('wgAction') ) !== -1 &&
-	[2, 4].indexOf( mw.config.get('wgNamespaceNumber') ) === -1 &&
 	mw.config.get('wgPageContentModel') === 'wikitext'
 ) {
 
