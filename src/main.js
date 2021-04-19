@@ -18,9 +18,9 @@ if (typeof CiteTB === 'undefined') {
 // Only execute on edit, unless it is a user JS/CSS page
 // TODO: Remove tests already done by [[MediaWiki:Gadget-refToolbar.js]]
 if (
-	( mw.config.get('wgAction') === 'edit' || mw.config.get('wgAction') === 'submit' ) &&
-	( ( mw.config.get('wgNamespaceNumber') !== 2 && mw.config.get('wgNamespaceNumber') !== 4 ) ||
-	( mw.config.get('wgPageName').indexOf('.js') === -1 && mw.config.get('wgPageName').indexOf('.css') === -1 ) )
+	['edit', 'submit'].indexOf( mw.config.get('wgAction') ) !== -1 &&
+	[2, 4].indexOf( mw.config.get('wgNamespaceNumber') ) === -1 &&
+	mw.config.get('wgPageContentModel') === 'wikitext'
 ) {
 
 // TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]] and add it to the definition of module 'ext.gadget.refToolbarDialogs'
