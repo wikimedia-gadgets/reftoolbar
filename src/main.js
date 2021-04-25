@@ -15,7 +15,7 @@ if (typeof CiteTB === 'undefined') {
   };
 }
 
-// Only execute on edit, unless it is a user JS/CSS page
+// Only execute when editing/previewing wikitext pages
 // TODO: Remove tests already done by [[MediaWiki:Gadget-refToolbar.js]]
 if (
 	['edit', 'submit'].indexOf( mw.config.get('wgAction') ) !== -1 &&
