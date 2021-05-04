@@ -1,5 +1,5 @@
 /*jshint smarttabs:true, loopfunc:true,forin:false*/
-/*global mw, $, importScript */
+/*global mw, $ */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
 // Global object
@@ -276,10 +276,10 @@ CiteTB.init = function() {
 $(document).ready( function() {
   switch( mw.config.get('wgUserLanguage') ) {
     case 'de': // German
-      importScript('MediaWiki:RefToolbarMessages-de.js');
+      mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-de.js&action=raw&ctype=text/javascript');
       break;
     default: // English
-      importScript('MediaWiki:RefToolbarMessages-en.js');
+      mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
   }
 });
 
