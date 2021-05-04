@@ -17,7 +17,7 @@
  * @author: [[User:Kaldari]]
  */
 /*jshint browser: true, camelcase: true, curly: true, eqeqeq: true */
-/*global $, mw, importScript */
+/*global $, mw */
 ( function () {
 'use strict';
 function initializeRefTools() {
@@ -33,11 +33,11 @@ function initializeRefTools() {
 		// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase' and 'ext.wikiEditor'
 		// * Replace the code below by mw.loader.load( 'ext.gadget.refToolbarDialogs' );
 		mw.loader.using( [ 'ext.gadget.refToolbarBase', 'ext.wikiEditor' ], function () {
-			importScript( 'MediaWiki:RefToolbar.js' );
+			mw.loader.load( '/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript' );
 		} );
 	} else if ( +mw.user.options.get( 'gadget-legacyToolbar' ) === 1 ) {
 		// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
-		mw.loader.load("/w/index.php?title=MediaWiki:RefToolbarLegacy.js&action=raw&ctype=text/javascript");
+		mw.loader.load( '/w/index.php?title=MediaWiki:RefToolbarLegacy.js&action=raw&ctype=text/javascript' );
 	} else {
 		return;
 	}
