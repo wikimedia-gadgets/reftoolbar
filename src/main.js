@@ -290,13 +290,13 @@ CiteTB.refsLoaded = false;
 // REF FUNCTIONS
 // Actually assemble a ref from user input
 CiteTB.getRef = function(inneronly, forinsert) {
-  var i;
+  var i, j, g, group;
   var template = CiteTB.getOpenTemplate();
   var templatename = template.templatename;
   var res = '';
   var refobj = {'shorttag':false};
   if (!inneronly) {
-    var group = $('#cite-'+CiteTB.escStr(template.shortform)+'-group').val();
+    group = $('#cite-'+CiteTB.escStr(template.shortform)+'-group').val();
     var refname = $('#cite-'+CiteTB.escStr(template.shortform)+'-name').val();
     res += '<ref';
     if (refname) {
