@@ -589,7 +589,7 @@ CiteTB.autoFill = function(data, template, type) {
       if ( /^\d{4}-\d{2}(-XX)?$/i.test(data.date) ) {
         data.date = data.date.replace('-XX','');
         $('.'+cl+'date').val(CiteTB.formatDate(DT, false, true));
-      } else if ( /^\d{4}-\d{2}-\d{2}?$/i.test(data.date) ) {
+      } else if ( /^\d{4}-\d{2}-\d{2}?/i.test(data.date) ) {
         $('.'+cl+'date').val(CiteTB.formatDate(DT, true, true));
       } else {
         $('.'+cl+'date').val(data.date);
