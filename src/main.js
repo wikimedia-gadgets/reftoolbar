@@ -581,13 +581,17 @@ CiteTB.autoFill = function(data, template, type) {
 		$('.'+cl+'authors').val(authors.join('; '));
 	  }
   }
-  
-  // Format partial dates of the format YYYY-MM or YYYY-MM-XX correctly
-  if ( data.date && /^\d{4}-\d{2}(-XX)?$/i.test(data.date) ) {
-    data.date = data.date.replace('-XX','');
+
+  // Format partial dates of the format YYYY-MM, YYYY-MM-XX, or YYYY-MM-DD correctly
+  if ( data.date ) {
     try {
       var DT = new Date(data.date);
-      $('.'+cl+'date').val(CiteTB.formatDate(DT, false, true));
+      if ( /^\d{4}-\d{2}(-XX)?$/i.test(data.date) ) {
+        data.date = data.date.replace('-XX','');
+        $('.'+cl+'date').val(CiteTB.formatDate(DT, false, true));
+      } else if ( /^\d{4}-\d{2}-\d{2}?$/i.test(data.date) ) {
+        $('.'+cl+'date').val(CiteTB.formatDate(DT, true, true));
+      }
     } catch (e) {}
   } else {
     $('.'+cl+'date').val(data.date);
