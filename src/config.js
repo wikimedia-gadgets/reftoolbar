@@ -90,7 +90,8 @@ new citeTemplate('cite news', 'news',
 {"field": "language", "autofillprop":"language"},
 {"field": "format"},
 {"field": "doi", "autofillid":"doi", "autofillprop":"doi"},
-{"field": "quote"}
+{"field": "quote"},
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
 ]);
 
 new citeTemplate('cite book', 'book',
@@ -108,7 +109,6 @@ new citeTemplate('cite book', 'book',
 {"field": "url", "autofillid":"url"},
 {"field": "access-date"},
 {"field": "ref", "tooltip":"cite-ref-tooltip"}
-
 ],
 [ // Expanded fields
 {"field": "author<N>", 'increment_group':'author_alt', 'increment_button':true},
@@ -121,7 +121,8 @@ new citeTemplate('cite book', 'book',
 {"field": "language", "autofillprop":"language"},
 {"field": "format"},
 {"field": "chapter", "autofillprop":"chapter"},
-{"field": "quote"}
+{"field": "quote"},
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
 ]);
 
 new citeTemplate('cite journal', 'journal',
@@ -160,7 +161,8 @@ new citeTemplate('cite journal', 'journal',
 {"field": "bibcode"},
 {"field": "id"},
 {"field": "quote"},
-{"field": "postscript", "tooltip":"cite-postscript-tooltip"}
+{"field": "postscript", "tooltip":"cite-postscript-tooltip"},
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
 ]);
 
 new citeErrorCheck({'type':'reflist', 'testname':'samecontent', 'desc': 'cite-samecontent-desc',
