@@ -62,7 +62,8 @@ new citeTemplate('cite web', 'web',
 {"field": "doi", "autofillid":"doi", "autofillprop":"doi"},
 {"field": "date", "autofillprop":"date"},
 {"field": "quote"},
-{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"},
+{"field": "trans-title"},
 ]);
 
 new citeTemplate('cite news', 'news',
@@ -92,7 +93,8 @@ new citeTemplate('cite news', 'news',
 {"field": "format"},
 {"field": "doi", "autofillid":"doi", "autofillprop":"doi"},
 {"field": "quote"},
-{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"},
+{"field": "trans-title"}
 ]);
 
 new citeTemplate('cite book', 'book',
@@ -109,7 +111,7 @@ new citeTemplate('cite book', 'book',
 {"field": "edition", "autofillprop":"edition"},
 {"field": "url", "autofillid":"url"},
 {"field": "access-date"},
-{"field": "ref", "tooltip":"cite-ref-tooltip"}
+{"field": "ref", "tooltip":"cite-ref-tooltip"},
 ],
 [ // Expanded fields
 {"field": "author<N>", 'increment_group':'author_alt', 'increment_button':true},
@@ -123,7 +125,8 @@ new citeTemplate('cite book', 'book',
 {"field": "format"},
 {"field": "chapter", "autofillprop":"chapter"},
 {"field": "quote"},
-{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"}
+{"field": "url-status", "tooltip":"cite-urlstatus-tooltip"},
+{"field": "trans-title"}
 ]);
 
 new citeTemplate('cite journal', 'journal',
