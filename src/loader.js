@@ -32,8 +32,10 @@ function initializeRefTools() {
 		// * Move [[MediaWiki:RefToolbar.js]] to [[MediaWiki:Gadget-refToolbarDialogs.js]]
 		// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase' and 'ext.wikiEditor'
 		// * Replace the code below by mw.loader.load( 'ext.gadget.refToolbarDialogs' );
-		mw.loader.using( [ 'ext.gadget.refToolbarBase', 'ext.wikiEditor' ], function () {
-			mw.loader.load( '/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript' );
+		mw.loader.using( [ 'ext.gadget.refToolbarBase' ], function () {
+			mw.hook( 'wikiEditor.toolbarReady' ).add( () => {
+				mw.loader.load( '/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript' );
+			} );
 		} );
 	} else if ( +mw.user.options.get( 'gadget-legacyToolbar' ) === 1 ) {
 		// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
