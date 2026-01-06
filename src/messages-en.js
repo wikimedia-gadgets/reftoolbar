@@ -16,7 +16,7 @@ mw.messages.set({
 	'cite-form-submit': 'Insert',
 	'cite-form-showhide': 'Show/hide extra fields',
 	'cite-no-namedrefs': 'Cannot find any named references on the page',
-'cite-namedrefs-intro' : "Select a name from the list to see the ref content. Click 'Insert' to insert a reference to it in the text.",
+	'cite-namedrefs-intro' : "Select a name from the list to see the ref content. Click 'Insert' to insert a reference to it in the text.",
 	'cite-raw-preview': 'Wikitext:',
 	'cite-parsed-label': 'Parsed wikitext:',
 	'cite-form-parse': 'Show parsed preview',
@@ -114,4 +114,4 @@ mw.messages.set({
 });
 
 // Load configuration for site
-var RefToolbarLocal = mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
+mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
