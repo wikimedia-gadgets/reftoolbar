@@ -11,7 +11,6 @@
  * @see: [[MediaWiki:RefToolbarConfig.js]]
  * @see: [[MediaWiki:RefToolbarLegacy.js]]
  * @see: [[MediaWiki:RefToolbarMessages-en.js]]
- * @see: [[MediaWiki:RefToolbarMessages-de.js]]
  * @see: [[MediaWiki:Gadget-refToolbarBase.js]]
  * @author: [[User:Mr.Z-man]]
  * @author: [[User:Kaldari]]
