@@ -18,7 +18,7 @@ if (typeof CiteTB === 'undefined') {
 // Only execute when editing/previewing wikitext pages
 // TODO: Remove tests already done by [[MediaWiki:Gadget-refToolbar.js]]
 if (
-	['edit', 'submit'].indexOf(mw.config.get('wgAction')) !== -1 &&
+	['edit', 'submit'].includes(mw.config.get('wgAction')) &&
 	mw.config.get('wgPageContentModel') === 'wikitext'
 ) {
 
