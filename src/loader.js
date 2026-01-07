@@ -15,15 +15,12 @@
  * @author: [[User:Mr.Z-man]]
  * @author: [[User:Kaldari]]
  */
-/*jshint browser: true, camelcase: true, curly: true, eqeqeq: true */
-/*global $, mw */
+/* jshint browser: true, camelcase: true, curly: true, eqeqeq: true */
+/* global $, mw */
 (function () {
 	'use strict';
 
 	function initializeRefTools() {
-		if (window.refToolbarInstalled || $('#wpTextbox1[readonly]').length) {
-			return;
-		}
 
 		// 2010 wikitext editor
 		mw.hook('wikiEditor.toolbarReady').add(() => {
@@ -45,7 +42,11 @@
 		});
 	}
 
-	if (/^(edit|submit)$/.test(mw.config.get('wgAction'))) {
+	if (/^(edit|submit)$/.test(mw.config.get('wgAction')) &&
+		mw.config.get('wgPageContentModel') === 'wikitext' &&
+		!$('#wpTextbox1[readonly]').length &&
+		!window.refToolbarInstalled
+	) {
 		$(initializeRefTools);
 	}
 
