@@ -24,31 +24,29 @@
 		if (window.refToolbarInstalled || $('#wpTextbox1[readonly]').length) {
 			return;
 		}
-		// cast to number, support both 1 and "1"
-		if (+mw.user.options.get('usebetatoolbar') === 1) {
-			// Enhanced editing toolbar is on. Going to load RefToolbar 2.0.
+
+		// 2010 wikitext editor
+		mw.hook('wikiEditor.toolbarReady').add(() => {
 			// TODO:
 			// * Explicitly declare global variables from [[MediaWiki:RefToolbar.js]] using window.*
 			// * Move [[MediaWiki:RefToolbar.js]] to [[MediaWiki:Gadget-refToolbarDialogs.js]]
-			// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase' and 'ext.wikiEditor'
+			// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
 			// * Replace the code below by mw.loader.load( 'ext.gadget.refToolbarDialogs' );
-			mw.loader.using(['ext.gadget.refToolbarBase'], function () {
-				mw.hook('wikiEditor.toolbarReady').add(() => {
-					mw.loader.load('/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript');
-				});
+			mw.loader.using('ext.gadget.refToolbarBase', () => {
+				mw.loader.load('/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript');
 			});
-		} else if (+mw.user.options.get('gadget-legacyToolbar') === 1) {
-			// Enhanced editing toolbar is off. Loading RefToolbar 1.0. (legacy)
+			window.refToolbarInstalled = true;
+		});
+
+		// 2006 legacy toolbar
+		mw.hook('mw.toolbar').add(() => {
 			mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarLegacy.js&action=raw&ctype=text/javascript');
-		} else {
-			return;
-		}
-		window.refToolbarInstalled = true;
+			window.refToolbarInstalled = true;
+		});
 	}
 
 	if (/^(edit|submit)$/.test(mw.config.get('wgAction'))) {
-		// Double check if user.options is loaded, to prevent errors when copy pasted accross installations
-		$.when(mw.loader.using(['user.options']), $.ready).then(initializeRefTools);
+		$(initializeRefTools);
 	}
 
 }());
