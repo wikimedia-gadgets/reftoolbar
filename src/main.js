@@ -15,13 +15,6 @@ if (typeof CiteTB === 'undefined') {
 	};
 }
 
-// Only execute when editing/previewing wikitext pages
-// TODO: Remove tests already done by [[MediaWiki:Gadget-refToolbar.js]]
-if (
-	['edit', 'submit'].includes(mw.config.get('wgAction')) &&
-	mw.config.get('wgPageContentModel') === 'wikitext'
-) {
-
 	// TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]] and add it to the definition of module 'ext.gadget.refToolbarDialogs'
 	mw.util.addCSS(".cite-form-td {" +
 		"height: 0 !important;" +
@@ -928,5 +921,3 @@ if (
 			table.append(tr);
 		}
 	};
-
-} // End of code loaded only on edit
