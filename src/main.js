@@ -512,20 +512,20 @@ CiteTB.autoFill = function (data, template, type) {
 		if ($('.' + cl + 'last-incr-1').length != 0) {
 			var classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
 			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/
+			var patt = /cite-[^-]*?-incr-(.*)/;
 			for (var c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];
 					break;
 				}
 			}
-			$('.' + cl + 'last-incr-1').val(data.authors[0][0])
-			$('.' + cl + 'first-incr-1').val(data.authors[0][1])
+			$('.' + cl + 'last-incr-1').val(data.authors[0][0]);
+			$('.' + cl + 'first-incr-1').val(data.authors[0][1]);
 			elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).click();
-				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0])
-				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1])
+				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
+				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1]);
 			}
 		} else if ($('.' + cl + 'author-incr-1').length != 0) {
 			var classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
@@ -537,11 +537,11 @@ CiteTB.autoFill = function (data, template, type) {
 					break;
 				}
 			}
-			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '))
+			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '));
 			elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).click();
-				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '))
+				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
 			}
 		} else if ($('.' + cl + 'last1').length != 0) {
 			for (i = 0; data.authors && i < data.authors.length; i++) {
@@ -632,7 +632,7 @@ CiteTB.autoFill = function (data, template, type) {
 CiteTB.incrementFields = function () {
 	template = CiteTB.getOpenTemplate();
 	var currentrow = $(this).parents('tr')[0];
-	$(this).prev().css('width', '100%')
+	$(this).prev().css('width', '100%');
 	$(this).detach();
 	var elemid = $(this).attr('id');
 	var res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
