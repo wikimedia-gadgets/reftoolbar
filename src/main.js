@@ -68,7 +68,7 @@ CiteTB.init = function () {
 		var dialogobj = {};
 		dialogobj['cite-dialog-' + sform] = {
 			resizeme: false,
-			title: mw.message('cite-dialog-' + sform).parse(),
+			title: mw.message('cite-dialog-' + sform),
 			id: 'citetoolbar-' + sform,
 			init: function () {
 			},
