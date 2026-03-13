@@ -183,7 +183,7 @@ CiteTB.init = function () {
 
 	var defaultdialogs = {
 		'cite-toolbar-errorcheck': {
-			title: mw.message('cite-errorcheck-label').parse(),
+			title: mw.message('cite-errorcheck-label'),
 			id: 'citetoolbar-errorcheck',
 			resizeme: false,
 			init: function () {
@@ -213,7 +213,7 @@ CiteTB.init = function () {
 			}
 		},
 		'cite-toolbar-namedrefs': {
-			title: mw.message('cite-named-refs-title').parse(),
+			title: mw.message('cite-named-refs-title'),
 			resizeme: false,
 			id: 'citetoolbar-namedrefs',
 			html: '<div id="cite-namedref-loading">' +
