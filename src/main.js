@@ -153,7 +153,7 @@ CiteTB.init = function () {
 									type: 'dialog',
 									module: 'cite-toolbar-namedrefs'
 								},
-								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/22px-Nuvola_clipboard_lined.svg.png',
+								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/60px-Nuvola_clipboard_lined.svg.png',
 								section: 'cites',
 								group: 'namedrefs',
 								label: mw.msg('cite-named-refs-button')
@@ -169,7 +169,7 @@ CiteTB.init = function () {
 									type: 'dialog',
 									module: 'cite-toolbar-errorcheck'
 								},
-								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/22px-Nuvola_apps_korganizer-NO.png',
+								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/60px-Nuvola_apps_korganizer-NO.png',
 								section: 'cites',
 								group: 'errorcheck',
 								label: mw.msg('cite-errorcheck-button')
