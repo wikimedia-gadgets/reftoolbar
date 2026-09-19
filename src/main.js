@@ -477,6 +477,134 @@ CiteTB.safeDecodeURIComponent = function (s) {
 	return s;
 };
 
+/**
+ * Convert one Citoid result into RefToolbar autofill properties.
+ *
+ * The property names must match the "autofillprop" values in
+ * MediaWiki:RefToolbarConfig.js, not the citation template parameters.
+ *
+ * @param {Object} entry One item from the Citoid response body.
+ * @param {string} tem Target citation template short name, e.g. 'book'.
+ * @return {Object} Autofill properties; empty if nothing matched.
+ */
+CiteTB.transformCitoidResponse = function (entry, tem) {
+	var result = {};
+	// A pipe ends the template parameter. CiteTB.getRef joins the field
+	// values into wikitext and does not escape them.
+	var escapePipes = function (text) {
+		return typeof text === 'string' ? text.replace(/\|/g, '{{!}}') : text;
+	};
+	// Citoid puts the chapter in "title" and the book in "bookTitle". Only
+	// cite book has a chapter field.
+	var isBookSection = entry.itemType === 'bookSection' && tem === 'book';
+
+	Object.keys(entry).forEach(function (key) {
+		var value = escapePipes(entry[key]);
+
+		// Zotero has one field name for each item type. The /mediawiki/
+		// format keeps them separate, so each case lists all the names that
+		// Zotero maps to the same base field.
+		switch (key) {
+			case 'publicationTitle':
+			case 'blogTitle':
+			case 'bookTitle':
+			case 'dictionaryTitle':
+			case 'encyclopediaTitle':
+			case 'forumTitle':
+			case 'proceedingsTitle':
+			case 'programTitle':
+			case 'websiteTitle':
+				// RefToolbar maps every containing-work title to journal
+				if (isBookSection) {
+					result.title = value;
+				} else {
+					result.journal = value;
+				}
+				break;
+			case 'title':
+			case 'caseName':
+			case 'nameOfAct':
+			case 'subject':
+				if (isBookSection) {
+					result.chapter = value;
+				} else {
+					result.title = value;
+				}
+				break;
+			case 'volume':
+			case 'codeVolume':
+			case 'reporterVolume':
+				result.volume = value;
+				break;
+			case 'issue':
+				result.issue = value;
+				break;
+			case 'edition':
+				// Citoid returns "1st ed"; the templates want "1st".
+				value = value.split(' edition').join('');
+				value = value.split(' ed.').join('');
+				value = value.split(' ed').join('');
+				result.edition = value;
+				break;
+			case 'publisher':
+			case 'company':
+			case 'distributor':
+			case 'institution':
+			case 'label':
+			case 'network':
+			case 'studio':
+			case 'university':
+				result.publisher = value;
+				break;
+			case 'pages':
+			case 'codePages':
+			case 'firstPage':
+				result.pages = value;
+				break;
+			// Citoid can return several identifiers; the templates take one.
+			case 'ISBN':
+				result.isbn = escapePipes(Array.isArray(value) ? value[0] : value);
+				break;
+			case 'ISSN':
+				result.issn = escapePipes(Array.isArray(value) ? value[0] : value);
+				break;
+			case 'date':
+			case 'dateDecided':
+			case 'dateEnacted':
+			case 'issueDate':
+				result.date = value;
+				break;
+			case 'DOI':
+				result.doi = value;
+				break;
+			case 'language':
+				result.language = value;
+				break;
+			case 'place':
+				result.location = value;
+				break;
+			case 'author':
+				value.forEach(function (author) {
+					// Reject name parts that start with a digit. These are
+					// dates from bad metadata.
+					var firstName = /^\d/.test(author[0]) ?  '' : escapePipes(author[0]);
+					var lastName = /^\d/.test(author[1]) ? '' : escapePipes(author[1]);
+					// Accept an institutional author, which has no first name.
+					if (lastName) {
+						if (!result.authors) {
+							result.authors = [];
+						}
+						// CiteTB.autoFill expects [last, first].
+						result.authors.push([lastName, firstName || '']);
+					}
+				});
+				break;
+		}
+	});
+
+	return result;
+};
+
 // Autofill a template from an ID (ISBN, DOI, PMID, URL)
 CiteTB.initAutofill = function () {
 	var elemid = $(this).attr('id');
@@ -488,16 +616,31 @@ CiteTB.initAutofill = function () {
 	if (!id) {
 		return false;
 	}
-	var url = '//reftoolbar.toolforge.org/lookup.php?';
+	var serviceUrl = mw.config.get('wgCitoidConfig').citoidServiceUrl;
+	if (!serviceUrl) {
+		return false;
+	}
 	// Citoid expects minimally encoded input, so do some speculative decoding here to avoid
 	// 404 fetches. https://phabricator.wikimedia.org/T146539
 	id = CiteTB.safeDecodeURIComponent(id);
-	url += autotype + '=' + encodeURIComponent(id);
-	url += '&template=' + encodeURIComponent(tem);
-	var s = document.createElement('script');
-	s.setAttribute('src', url);
-	s.setAttribute('type', 'text/javascript');
-	document.getElementsByTagName('head')[0].appendChild(s);
+	// This is a close copy of how ve.ui.CitoidInspector does this request:
+	(new mw.Api({
+		ajax: {
+			// Older configuration has a trailing /api
+			url: serviceUrl.replace(/\/api$/, '') + '/mediawiki/' + encodeURIComponent(id),
+			// Request content language of wiki from citoid service
+			headers: { 'accept-language': mw.config.get('wgContentLanguage') },
+			timeout: 30 * 1000, // 30 seconds
+			type: 'GET'
+		}
+	})).get().then(function (results) {
+		// A failed lookup is a 404, which rejects. Do not clear the fields
+		// the user already filled in.
+		if (!results || !results[0]) {
+			return;
+		}
+		CiteTB.autoFill(CiteTB.transformCitoidResponse(results[0], tem), tem, autotype);
+	});
 	return false;
 };
 
