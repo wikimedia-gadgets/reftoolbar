@@ -607,7 +607,11 @@ CiteTB.transformCitoidResponse = function (entry, tem) {
 
 // Autofill a template from an ID (ISBN, DOI, PMID, URL)
 CiteTB.initAutofill = function () {
-	var elemid = $(this).attr('id');
+	var $lookup = $(this);
+	if ($lookup.data('loading')) {
+		return false;
+	}
+	var elemid = $lookup.attr('id');
 	var res = /^cite\-auto\-(.*?)\-(.*)\-(.*)$/.exec(elemid);
 	var tem = res[1];
 	var field = res[2];
@@ -623,6 +627,14 @@ CiteTB.initAutofill = function () {
 	// Citoid expects minimally encoded input, so do some speculative decoding here to avoid
 	// 404 fetches. https://phabricator.wikimedia.org/T146539
 	id = CiteTB.safeDecodeURIComponent(id);
+	var $loading = $('<img />').attr({
+		src: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif',
+		alt: mw.messages.get('cite-loading'),
+		title: mw.messages.get('cite-loading'),
+		width: 20,
+		height: 20
+	});
+	$lookup.data('loading', true).hide().after($loading);
 	// This is a close copy of how ve.ui.CitoidInspector does this request:
 	(new mw.Api({
 		ajax: {
@@ -633,7 +645,10 @@ CiteTB.initAutofill = function () {
 			timeout: 30 * 1000, // 30 seconds
 			type: 'GET'
 		}
-	})).get().then(function (results) {
+	})).get().always(function () {
+		$loading.remove();
+		$lookup.removeData('loading').show();
+	}).then(function (results) {
 		// A failed lookup is a 404, which rejects. Do not clear the fields
 		// the user already filled in.
 		if (!results || !results[0]) {
