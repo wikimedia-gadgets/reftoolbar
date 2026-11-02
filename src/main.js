@@ -153,7 +153,7 @@ CiteTB.init = function () {
 									type: 'dialog',
 									module: 'cite-toolbar-namedrefs'
 								},
-								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/60px-Nuvola_clipboard_lined.svg.png',
+								icon: '//thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/60px-Nuvola_clipboard_lined.svg.png',
 								section: 'cites',
 								group: 'namedrefs',
 								label: mw.msg('cite-named-refs-button')
@@ -169,7 +169,7 @@ CiteTB.init = function () {
 									type: 'dialog',
 									module: 'cite-toolbar-errorcheck'
 								},
-								icon: '//upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/60px-Nuvola_apps_korganizer-NO.png',
+								icon: '//thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/60px-Nuvola_apps_korganizer-NO.png',
 								section: 'cites',
 								group: 'errorcheck',
 								label: mw.msg('cite-errorcheck-button')
@@ -1052,7 +1052,7 @@ CiteTB.displayErrors = function (errors) {
 	var tr1 = $('<tr style="width:100%" />');
 	var th1 = $('<th style="width:60%; font-size:110%" />').html(mw.messages.get('cite-err-report-heading'));
 	var th2 = $('<th style="text-align:right; width:40%" />');
-	var im = $('<img />').attr('src', '//upload.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
+	var im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
 	im.attr('alt', mw.messages.get('cite-err-report-close')).attr('title', mw.messages.get('cite-err-report-close'));
 	var ad = $('<a id="cite-err-check-close" />').attr('href', '#');
 	ad.append(im);
