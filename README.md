@@ -20,9 +20,15 @@ Each script corresponds to one MediaWiki page. There is no build step.
 
 The initial Git history comes from the five English Wikipedia pages above. Each imported commit links to its source revision in the `Wiki-Revision` trailer. The imported email addresses are synthetic. [`.mailmap`](.mailmap) associates known wiki accounts with their public Git identities.
 
-## Deployment
+## Development
 
-Use Node.js 22 or newer and a Git checkout. Run `npm ci` to install dependencies and `npm test` to run the offline deployment tests.
+Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or newer. Run `npm ci` in a Git checkout to install dependencies.
+
+- `npm run lint` checks the gadget, deployment script and tests with ESLint.
+- `npm run lint:fix` applies automatic fixes.
+- `npm test` runs the offline deployment tests.
+
+## Deployment
 
 ### Preview changes
 

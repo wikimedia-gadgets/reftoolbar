@@ -4,13 +4,17 @@
 	"description": "Citation tools for the Wikipedia wikitext editor",
 	"repository": "wikimedia-gadgets/reftoolbar",
 	"engines": {
-		"node": ">=22"
+		"node": "^22.13.0 || >=24"
 	},
 	"devDependencies": {
+		"eslint": "^9.39.5",
+		"eslint-config-wikimedia": "^0.33.1",
 		"mwn": "^3.0.3"
 	},
 	"scripts": {
 		"deploy": "node scripts/deploy.js",
-		"test": "node --test"
+		"test": "node --test",
+		"lint": "eslint . --max-warnings=0",
+		"lint:fix": "eslint . --fix"
 	}
 }
