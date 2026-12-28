@@ -19,3 +19,45 @@ Each script corresponds to one MediaWiki page. There is no build step.
 ## History
 
 The initial Git history comes from the five English Wikipedia pages above. Each imported commit links to its source revision in the `Wiki-Revision` trailer. The imported email addresses are synthetic. [`.mailmap`](.mailmap) associates known wiki accounts with their public Git identities.
+
+## Deployment
+
+Use Node.js 22 or newer and a Git checkout. Run `npm ci` to install dependencies and `npm test` to run the offline deployment tests.
+
+### Preview changes
+
+Dry runs compare the same five scripts on each wiki. They ignore credentials and make only anonymous read requests.
+
+```sh
+API_URL=https://test.wikipedia.org/w/api.php npm run deploy -- --dry-run
+API_URL=https://en.wikipedia.org/w/api.php npm run deploy -- --dry-run
+```
+
+### Publish with Gadget Deploy
+
+An interface administrator can deploy `main` through [Gadget Deploy](https://gadget-deploy.toolforge.org/) once the repository is registered. The service supplies `API_URL` and an OAuth 2 `ACCESS_TOKEN` and runs `npm ci` followed by `npm run deploy`.
+
+Deploy to Test Wikipedia first. Check that the Cite menu loads once and that citation preview and insertion work. Repeat on English Wikipedia. Neither deployment edits the legacy script or gadget definitions.
+
+### Publish locally
+
+Set `API_URL` to the target wiki’s trusted MediaWiki API endpoint and set either `ACCESS_TOKEN` or both `USERNAME` and `PASSWORD` in your environment and run `npm run deploy`. OAuth takes precedence. For username/password login, use a [bot password](https://www.mediawiki.org/wiki/Special:MyLanguage/Manual:Bot_passwords) with the appropriate permissions.
+
+Alternatively, put the following settings in a local `.env` file, which Git ignores. Replace the example values and keep the file private.
+
+```dotenv
+API_URL=https://test.wikipedia.org/w/api.php
+USERNAME=Example@RefToolbar
+PASSWORD=replace-with-bot-password
+```
+
+```sh
+node --env-file=.env scripts/deploy.js --dry-run
+node --env-file=.env scripts/deploy.js
+```
+
+### Overwrites and rollback
+
+Review on-wiki changes manually before the first deployment. The [deployment script](scripts/deploy.js) checks all five pages before writing, skips unchanged pages and saves the loader last. It uses `mwn.save()` to replace each changed page with the Git version. This can overwrite direct edits, including those made during deployment.
+
+If a deployment stops partway through, check the saved revision IDs and rerun the dry run before retrying. To roll back, revert the source change in Git and deploy the revert.

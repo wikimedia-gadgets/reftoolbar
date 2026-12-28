@@ -5,5 +5,12 @@
 	"repository": "wikimedia-gadgets/reftoolbar",
 	"engines": {
 		"node": ">=22"
+	},
+	"devDependencies": {
+		"mwn": "^3.0.3"
+	},
+	"scripts": {
+		"deploy": "node scripts/deploy.js",
+		"test": "node --test"
 	}
 }
