@@ -1,0 +1,9 @@
+{
+	"name": "reftoolbar",
+	"private": true,
+	"description": "Citation tools for the Wikipedia wikitext editor",
+	"repository": "wikimedia-gadgets/reftoolbar",
+	"engines": {
+		"node": ">=22"
+	}
+}
