@@ -1,9 +1,7 @@
 /* global CiteTB */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
-// Global object
-// TODO:
-// * Remove this once the page is moved to a module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
+// Other wikis may load this file directly without the base module.
 if (window.CiteTB === undefined) {
 	window.CiteTB = {
 		"Templates": {}, // All templates
@@ -14,7 +12,6 @@ if (window.CiteTB === undefined) {
 	};
 }
 
-// TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]] and add it to the definition of module 'ext.gadget.refToolbarDialogs'
 mw.util.addCSS(".cite-form-td {" +
 	"height: 0 !important;" +
 	"padding: 0.1em !important;" +
@@ -266,10 +263,12 @@ CiteTB.init = function () {
 	}
 };
 
-// Load local data - messages, cite templates, etc.
-$(function () {
-	mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
-});
+// Standalone imports on other wikis still need their local messages.
+if (!window.refToolbarUseResourceLoader) {
+	$(function () {
+		mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
+	});
+}
 
 // Setup the main object
 CiteTB.mainRefList = [];

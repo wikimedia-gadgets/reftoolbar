@@ -27,9 +27,9 @@ function mockWiki(t) {
 	const pages = [
 		page('Gadget-refToolbar.js', 'loader.js'),
 		page('Gadget-refToolbarBase.js', 'base.js'),
-		page('RefToolbar.js', 'main.js'),
-		page('RefToolbarConfig.js', 'config.js'),
-		page('RefToolbarMessages-en.js', 'messages-en.js')
+		page('Gadget-refToolbarMain.js', 'main.js'),
+		page('Gadget-refToolbarConfig.js', 'config.js'),
+		page('Gadget-refToolbarMessages-en.js', 'messages-en.js')
 	];
 	const calls = [];
 	const response = { query: { pages } };
