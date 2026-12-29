@@ -15,7 +15,6 @@
  * @author: [[User:Mr.Z-man]]
  * @author: [[User:Kaldari]]
  */
-/* jshint browser: true, camelcase: true, curly: true, eqeqeq: true */
 /* global $, mw */
 (function () {
 	'use strict';
