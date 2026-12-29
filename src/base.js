@@ -270,4 +270,5 @@ window.citeErrorCheck = function (obj) {
 		return row;
 	}
 }
+// Deprecated: use mw.hook('reftoolbar.ready') instead.
 $('head').trigger('reftoolbarbase');
