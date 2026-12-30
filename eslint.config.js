@@ -18,7 +18,6 @@ module.exports = defineConfig([
 			'block-scoped-var': 'off',
 			'comma-dangle': 'off',
 			'dot-notation': 'off',
-			'eol-last': 'off',
 			eqeqeq: 'off',
 			'jsdoc/check-tag-names': 'off',
 			'key-spacing': 'off',
