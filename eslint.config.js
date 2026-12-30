@@ -25,7 +25,6 @@ module.exports = defineConfig([
 			'no-jquery/no-sizzle': 'off',
 			'no-jquery/variable-pattern': 'off',
 			'no-new': 'off',
-			'no-trailing-spaces': 'off',
 			'no-use-before-define': 'off',
 			'no-useless-escape': 'off',
 			'no-var': 'off',
