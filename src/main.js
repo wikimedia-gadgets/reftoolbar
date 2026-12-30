@@ -681,7 +681,7 @@ CiteTB.autoFill = function (data, template, type) {
 		} else if ($('.' + cl + 'author-incr-1').length != 0) {
 			var classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
 			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/
+			var patt = /cite-[^-]*?-incr-(.*)/;
 			for (var c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];

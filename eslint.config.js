@@ -47,7 +47,6 @@ module.exports = defineConfig([
 			'prefer-arrow-callback': 'off',
 			'quote-props': 'off',
 			quotes: 'off',
-			semi: 'off',
 			'space-before-function-paren': 'off'
 		}
 	},
