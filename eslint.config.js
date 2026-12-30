@@ -30,7 +30,6 @@ module.exports = defineConfig([
 			'no-implicit-globals': 'off',
 			'no-jquery/no-global-selector': 'off',
 			'no-jquery/no-jquery-ui': 'off',
-			'no-jquery/no-parse-html-literal': 'off',
 			'no-jquery/no-ready-shorthand': 'off',
 			'no-jquery/no-sizzle': 'off',
 			'no-jquery/variable-pattern': 'off',
