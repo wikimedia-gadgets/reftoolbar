@@ -48,7 +48,6 @@ module.exports = defineConfig([
 			'quote-props': 'off',
 			quotes: 'off',
 			semi: 'off',
-			'space-before-function-paren': 'off',
 			'spaced-comment': 'off'
 		}
 	},
