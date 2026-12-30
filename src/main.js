@@ -51,11 +51,11 @@ CiteTB.init = function () {
 	 * 3. add the whole thing to the main toolbar
 	*/
 
-	if (typeof $('div[rel=cites]')[0] !== 'undefined') { // Mystery IE bug workaround
+	if (document.querySelector('div[rel=cites]')) { // Mystery IE bug workaround
 		return;
 	}
-	$('head').trigger('reftoolbarbase');
-	var $target = $('#wpTextbox1');
+	$(document.head).trigger('reftoolbarbase');
+	var $target = $(document.getElementById('wpTextbox1'));
 	var temlist = {};
 	for (var t in CiteTB.Templates) {
 		var tem = CiteTB.Templates[t];
@@ -77,7 +77,7 @@ CiteTB.init = function () {
 				open: function () {
 					$(this).html(CiteTB.getOpenTemplate().getForm());
 					/** @param {jQuery.Event} e */
-					$('.cite-prev-parse').on('click', function (e) {
+					$(this).find('.cite-prev-parse').on('click', function (e) {
 						e.preventDefault();
 						CiteTB.prevParseClick();
 					});
@@ -197,7 +197,7 @@ CiteTB.init = function () {
 				},
 				buttons: {
 					'cite-errorcheck-submit': function () {
-						var errorchecks = $("input[name='cite-err-test']:checked");
+						var errorchecks = $(this).find("input[name='cite-err-test']:checked");
 						var errors = [];
 						for (var i = 0; i < errorchecks.length; i++) {
 							errors = errors.concat(CiteTB.ErrorChecks[$(errorchecks[i]).val()].run());
@@ -227,7 +227,7 @@ CiteTB.init = function () {
 				},
 				buttons: {
 					'cite-form-submit': function () {
-						var refname = $("#cite-namedref-select").val();
+						var refname = $(this).find("#cite-namedref-select").val();
 						if (refname === '') {
 							return;
 						}
@@ -252,7 +252,7 @@ CiteTB.init = function () {
 	} catch (e) {
 		// error occurred setting up wikieditor.
 	}
-	$('#citetoolbar-namedrefs').off('dialogopen');
+	$(document.getElementById('citetoolbar-namedrefs')).off('dialogopen');
 	if (!CiteTB.getOption('modal')) {
 		//$('#citetoolbar-namedrefs').dialog('option', 'modal', false);
 		//$('#citetoolbar-errorcheck').dialog('option', 'modal', false);
@@ -326,7 +326,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 			content += field.trim();
 		}
 	}
-	if ($('#cite-form-status').val() !== 'closed') {
+	if ($(document.getElementById('cite-form-status')).val() !== 'closed') {
 		for (i = 0; i < template.extra.length; i++) {
 			if (template.extra[i].increment_group) {
 				continue;
@@ -437,7 +437,7 @@ CiteTB.expandtemplates = function (text, callback) {
 
 // Function to get the page text
 CiteTB.getPageText = function (callback) {
-	var section = $("input[name='wpSection']").val();
+	var section = $(document.querySelector("input[name='wpSection']")).val();
 	if (section !== '') {
 		var postdata = {
 			action: 'query',
@@ -458,10 +458,11 @@ CiteTB.getPageText = function (callback) {
 			'json'
 		);
 	} else {
+		const text = $(document.getElementById('wpTextbox1')).wikiEditor('getContents').text();
 		if (CiteTB.getOption('expandtemplates')) {
-			CiteTB.expandtemplates($('#wpTextbox1').wikiEditor('getContents').text(), callback);
+			CiteTB.expandtemplates(text, callback);
 		} else {
-			callback($('#wpTextbox1').wikiEditor('getContents').text());
+			callback(text);
 		}
 	}
 };
@@ -871,7 +872,8 @@ CiteTB.setupNamedRefs = function () {
 		}
 	}
 	var stuff = $('<div>');
-	$('#citetoolbar-namedrefs').html(stuff);
+	const $dialog = $(document.getElementById('citetoolbar-namedrefs'));
+	$dialog.html(stuff);
 	if (names.length === 0) {
 		stuff.html(mw.messages.get('cite-no-namedrefs'));
 	} else {
@@ -888,14 +890,14 @@ CiteTB.setupNamedRefs = function () {
 		prevlabel.before("<br /><br />");
 		prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
 		var parselabel = $('<span id="cite-parsed-label" style="display:none;" />').html(mw.messages.get('cite-parsed-label'));
-		$('#cite-namedref-preview').after(parselabel);
+		$dialog.find('#cite-namedref-preview').after(parselabel);
 		parselabel.after('<div id="cite-namedref-parsed" style="padding-bottom:0.5em; font-size:110%" />');
 		var link = $('<a href="#" id="cite-nref-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
 		link.html(mw.messages.get('cite-form-parse'));
-		$('#cite-namedref-parsed').after(link);
+		$dialog.find('#cite-namedref-parsed').after(link);
 
-		$("#cite-namedref-select").on('change', CiteTB.namedRefSelectClick);
-		$('#cite-nref-parse').on('click', CiteTB.nrefParseClick);
+		select.on('change', CiteTB.namedRefSelectClick);
+		link.on('click', CiteTB.nrefParseClick);
 	}
 };
 
@@ -909,24 +911,26 @@ CiteTB.setupErrorCheck = function () {
 		ul.append(test.getRow());
 	}
 	form.append(ul);
-	$('#citetoolbar-errorcheck').html(form);
+	$(document.getElementById('citetoolbar-errorcheck')).html(form);
 };
 
 // Callback function for parsed preview
 CiteTB.fillNrefPreview = function (parsed) {
-	$('#cite-parsed-label').show();
-	$('#cite-namedref-parsed').html(parsed);
+	const $dialog = $(document.getElementById('citetoolbar-namedrefs'));
+	$dialog.find('#cite-parsed-label').show();
+	$dialog.find('#cite-namedref-parsed').html(parsed);
 };
 
 // Click handler for the named-ref parsed preview
 CiteTB.nrefParseClick = function () {
-	var choice = $("#cite-namedref-select").val();
+	const $dialog = $(document.getElementById('citetoolbar-namedrefs'));
+	var choice = $dialog.find("#cite-namedref-select").val();
 	if (choice === '') {
-		$('#cite-parsed-label').hide();
-		$('#cite-namedref-parsed').text('');
+		$dialog.find('#cite-parsed-label').hide();
+		$dialog.find('#cite-namedref-parsed').text('');
 		return false;
 	}
-	$('#cite-nref-parse').hide();
+	$dialog.find('#cite-nref-parse').hide();
 	for (var i = 0; i < CiteTB.mainRefList.length; i++) {
 		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname == choice) {
 			CiteTB.parse(CiteTB.mainRefList[i].content, CiteTB.fillNrefPreview);
@@ -938,27 +942,28 @@ CiteTB.nrefParseClick = function () {
 // Click handler for the named-ref dropdown
 CiteTB.lastnamedrefchoice = '';
 CiteTB.namedRefSelectClick = function () {
-	var choice = $("#cite-namedref-select").val();
+	const $dialog = $(document.getElementById('citetoolbar-namedrefs'));
+	var choice = $dialog.find("#cite-namedref-select").val();
 	if (CiteTB.lastnamedrefchoice == choice) {
 		return;
 	}
 	CiteTB.lastnamedrefchoice = choice;
-	$('#cite-parsed-label').hide();
-	$('#cite-namedref-parsed').text('');
+	$dialog.find('#cite-parsed-label').hide();
+	$dialog.find('#cite-namedref-parsed').text('');
 	if (choice === '') {
-		$('#cite-nref-preview-label').hide();
-		$('#cite-namedref-preview').text('');
-		$('#cite-nref-parse').hide();
+		$dialog.find('#cite-nref-preview-label').hide();
+		$dialog.find('#cite-namedref-preview').text('');
+		$dialog.find('#cite-nref-parse').hide();
 		return;
 	}
 	for (var i = 0; i < CiteTB.mainRefList.length; i++) {
 		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname == choice) {
-			$('#cite-nref-preview-label').show();
-			$('#cite-namedref-preview').text(CiteTB.mainRefList[i].content);
+			$dialog.find('#cite-nref-preview-label').show();
+			$dialog.find('#cite-namedref-preview').text(CiteTB.mainRefList[i].content);
 			if (CiteTB.getOption('autoparse')) {
 				CiteTB.nrefParseClick();
 			} else {
-				$('#cite-nref-parse').show();
+				$dialog.find('#cite-nref-parse').show();
 			}
 		}
 	}
@@ -1037,16 +1042,16 @@ CiteTB.escStr = function (s) {
 // MISC FUNCTIONS
 // Determine which template form is open, and get the template object for it
 CiteTB.getOpenTemplate = function () {
-	var dialogs = $(".ui-dialog-content.ui-widget-content:visible");
+	var dialogs = $(document.body).find(".ui-dialog-content.ui-widget-content:visible");
 	var templatename = $(dialogs[0]).find(".cite-template").val();
 	return CiteTB.Templates[templatename];
 };
 
 // Display the report for the error checks
 CiteTB.displayErrors = function (errors) {
-	$('#cite-err-report').remove();
+	$(document.getElementById('cite-err-report')).remove();
 	var table = $('<table id="cite-err-report" style="width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em" />');
-	$('#editpage-copywarn').before(table);
+	$(document.getElementById('editpage-copywarn')).before(table);
 	var tr;
 	var tr1 = $('<tr style="width:100%" />');
 	var th1 = $('<th style="width:60%; font-size:110%" />').html(mw.messages.get('cite-err-report-heading'));
@@ -1058,8 +1063,8 @@ CiteTB.displayErrors = function (errors) {
 	th2.append(ad);
 	tr1.append(th1).append(th2);
 	table.append(tr1);
-	$('#cite-err-check-close').on('click', function () {
-		$('#cite-err-report').remove();
+	ad.on('click', function () {
+		table.remove();
 	});
 	if (errors.length === 0) {
 		tr = $('<tr style="width:100%;" />');

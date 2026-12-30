@@ -269,4 +269,4 @@ window.citeErrorCheck = function (obj) {
 		return row;
 	}
 }
-$('head').trigger('reftoolbarbase');
+$(document.head).trigger('reftoolbarbase');
