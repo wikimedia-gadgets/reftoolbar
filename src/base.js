@@ -1,4 +1,4 @@
-/* global mw, $, CiteTB, citeTemplate, citeErrorCheck */
+/* global mw, $, CiteTB */
 
 if (window.CiteTB === undefined) {
 	window.CiteTB = {
