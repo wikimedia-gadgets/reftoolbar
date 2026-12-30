@@ -30,7 +30,8 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 		var autofills = [];
 		for (i = 0; i < fields.length; i++) {
 			var fieldobj = fields[i];
-			var field = labelfield = fieldobj.field;
+			var field = fieldobj.field;
+			let labelfield = field;
 			var ad = false;
 			if (incrsetup && fieldobj.increment_group) {
 				field = fieldobj.field.replace('<N>', '1');
@@ -51,12 +52,12 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				}
 			} else if (fieldobj.increment_group) {
 				// Adding a new row
-				incrval = this.incrementables[fieldobj.increment_group].val;
+				const incrval = this.incrementables[fieldobj.increment_group].val;
 				field = fieldobj.field.replace('<N>', incrval.toString());
 				labelfield = fieldobj.field.replace('<N>', '');
 			}
 			if (CiteTB.getOption('autodate fields').includes(field)) {
-				im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
+				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
 				im.attr('alt', mw.messages.get('cite-insert-date')).attr('title', mw.messages.get('cite-insert-date'));
 				var ad = $('<a />').attr('href', '#');
 				ad.append(im);
@@ -66,7 +67,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 
 			if (fieldobj.autofillid) {
 				var autotype = fieldobj.autofillid;
-				im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
+				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
 				im.attr('alt', mw.messages.get('cite-autofill-alt')).attr('title', mw.messages.get('cite-autofill-alt'));
 				var ad = $('<a />').attr('href', '#');
 				ad.append(im);
@@ -76,7 +77,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 
 			if (fieldobj.increment_button) {
 				var incrtype = fieldobj.increment_group;
-				im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nuvola_action_edit_add.svg/20px-Nuvola_action_edit_add.svg.png');
+				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nuvola_action_edit_add.svg/20px-Nuvola_action_edit_add.svg.png');
 				im.attr('alt', mw.messages.get('cite-increment-alt')).attr('title', mw.messages.get('cite-increment-alt'));
 				var ad = $('<a />').attr('href', '#');
 				ad.append(im);
@@ -101,7 +102,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 			input.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-' + field);
 			if (fieldobj.autofillprop) {
-				classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
+				let classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
 					input.addClass('cite-' + CiteTB.escStr(this.shortform) + '-incr-' + fieldobj.increment_group);
 					classname += '-' + this.incrementables[fieldobj.increment_group].val.toString();
@@ -133,7 +134,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 		}
 		var needsetup = false;
-		for (g in this.incrementables) {
+		for (const g in this.incrementables) {
 			if (!this.incrementables[g].setup) {
 				needsetup = true;
 				$(document).on('click', '#cite-incr-' + CiteTB.escStr(this.shortform) + '-' + g, CiteTB.incrementFields);

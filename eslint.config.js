@@ -38,7 +38,6 @@ module.exports = defineConfig([
 			'no-new': 'off',
 			'no-redeclare': 'off',
 			'no-trailing-spaces': 'off',
-			'no-undef': 'off',
 			'no-use-before-define': 'off',
 			'no-useless-escape': 'off',
 			'no-var': 'off',

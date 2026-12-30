@@ -1,3 +1,5 @@
+/* global CiteTB, citeTemplate, citeErrorCheck */
+
 /* Sitewide options for the the Cite toolbar button:
 * All options should be specified
 *
@@ -205,7 +207,7 @@ new citeErrorCheck({
 					}
 				}
 			}
-			ret = [];
+			const ret = [];
 			for (var j = 0; j < errors.length; j++) {
 				ret.push({'msg': 'cite-samecontent-error', 'err': errors[j]});
 			}
@@ -230,7 +232,7 @@ new citeErrorCheck({
 					}
 				}
 			}
-			ret = [];
+			const ret = [];
 			for (var j = 0; j < errors.length; j++) {
 				ret.push({'msg': 'cite-repeated-error', 'err': errors[j]});
 			}
@@ -254,7 +256,7 @@ new citeErrorCheck({
 					errors.push(reflist[i].refname);
 				}
 			}
-			ret = [];
+			const ret = [];
 			for (var j = 0; j < errors.length; j++) {
 				ret.push({'msg': 'cite-undefined-error', 'err': errors[j]});
 			}

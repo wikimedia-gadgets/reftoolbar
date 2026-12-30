@@ -672,7 +672,7 @@ CiteTB.autoFill = function (data, template, type) {
 			}
 			$('.' + cl + 'last-incr-1').val(data.authors[0][0]);
 			$('.' + cl + 'first-incr-1').val(data.authors[0][1]);
-			elemid = '#cite-incr-' + template + '-' + group;
+			const elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
@@ -689,7 +689,7 @@ CiteTB.autoFill = function (data, template, type) {
 				}
 			}
 			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '));
-			elemid = '#cite-incr-' + template + '-' + group;
+			const elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
@@ -781,18 +781,15 @@ CiteTB.autoFill = function (data, template, type) {
 // FORM DIALOG FUNCTIONS
 // Add new incrementable fields
 CiteTB.incrementFields = function () {
-	template = CiteTB.getOpenTemplate();
+	const template = CiteTB.getOpenTemplate();
 	var currentrow = $(this).parents('tr')[0];
 	$(this).prev().css('width', '100%');
 	$(this).detach();
 	var elemid = $(this).attr('id');
 	var res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
-	group = res[2];
-	increments = template.incrementables[group];
-	fields = increments.fields;
-	incrval = increments.val + 1;
-	template.incrementables[group].val += 1;
-	trs = template.makeFormInner(fields, false);
+	const increments = template.incrementables[res[2]];
+	increments.val += 1;
+	const trs = template.makeFormInner(increments.fields, false);
 	trs.reverse();
 	for (var i = 0; i < trs.length; i++) {
 		$(currentrow).after(trs[i]);
