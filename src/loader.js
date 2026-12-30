@@ -43,7 +43,7 @@
 
 	if (/^(edit|submit)$/.test(mw.config.get('wgAction')) &&
 		mw.config.get('wgPageContentModel') === 'wikitext' &&
-		!$('#wpTextbox1[readonly]').length &&
+		!document.querySelector('#wpTextbox1[readonly]') &&
 		!window.refToolbarInstalled
 	) {
 		$(initializeRefTools);
