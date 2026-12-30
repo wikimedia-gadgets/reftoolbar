@@ -22,7 +22,6 @@ module.exports = defineConfig([
 			eqeqeq: 'off',
 			indent: 'off',
 			'jsdoc/check-tag-names': 'off',
-			'key-spacing': 'off',
 			'max-len': 'off',
 			'mediawiki/class-doc': 'off',
 			'mediawiki/msg-doc': 'off',
