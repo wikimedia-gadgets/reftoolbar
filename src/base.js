@@ -1,4 +1,3 @@
-/* jshint asi: true */
 /* global mw, $, CiteTB, citeTemplate, citeErrorCheck */
 
 if (window.CiteTB === undefined) {

@@ -1,4 +1,3 @@
-/* jshint smarttabs:true, loopfunc:true, forin:false */
 /* global mw, $ */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
