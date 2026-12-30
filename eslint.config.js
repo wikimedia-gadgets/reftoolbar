@@ -18,7 +18,6 @@ module.exports = defineConfig([
 			'comma-dangle': 'off',
 			'dot-notation': 'off',
 			eqeqeq: 'off',
-			'jsdoc/check-tag-names': 'off',
 			'key-spacing': 'off',
 			'max-len': 'off',
 			'mediawiki/class-doc': 'off',

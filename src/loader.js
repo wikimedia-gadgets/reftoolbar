@@ -5,13 +5,13 @@
  * See [[Wikipedia:RefToolbar]] for further documentation.
  * The citation toolbar for the 2006 wikitext editor is now loaded as part of the legacyToolbar gadget.
  *
- * @see: [[Wikipedia:RefToolbar]]
- * @see: [[MediaWiki:RefToolbar.js]]
- * @see: [[MediaWiki:RefToolbarConfig.js]]
- * @see: [[MediaWiki:RefToolbarMessages-en.js]]
- * @see: [[MediaWiki:Gadget-refToolbarBase.js]]
- * @author: [[User:Mr.Z-man]]
- * @author: [[User:Kaldari]]
+ * @see [[Wikipedia:RefToolbar]]
+ * @see [[MediaWiki:RefToolbar.js]]
+ * @see [[MediaWiki:RefToolbarConfig.js]]
+ * @see [[MediaWiki:RefToolbarMessages-en.js]]
+ * @see [[MediaWiki:Gadget-refToolbarBase.js]]
+ * @author [[User:Mr.Z-man]]
+ * @author [[User:Kaldari]]
  */
 (function () {
 	'use strict';
