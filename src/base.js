@@ -28,6 +28,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 		var i = 0;
 		var trs = [];
 		var autofills = [];
+		let tr;
 		for (i = 0; i < fields.length; i++) {
 			var fieldobj = fields[i];
 			var field = fieldobj.field;
@@ -118,7 +119,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			if (i % 2 == 1) {
 				style += ' padding-left:1em;';
 			} else {
-				var tr = $('<tr />');
+				tr = $('<tr />');
 			}
 			var td1 = $('<td class="cite-form-td" />').attr('style', style);
 			td1.append(label);

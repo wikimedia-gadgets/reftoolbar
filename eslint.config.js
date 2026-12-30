@@ -15,7 +15,6 @@ module.exports = defineConfig([
 		languageOptions: { sourceType: 'script' },
 		rules: {
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
-			'block-scoped-var': 'off',
 			'comma-dangle': 'off',
 			'dot-notation': 'off',
 			eqeqeq: 'off',

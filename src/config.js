@@ -246,12 +246,13 @@ new citeErrorCheck({
 	'func': function (reflist) {
 		var errors = [];
 		var longrefs = [];
-		for (var i = 0; i < reflist.length; i++) {
+		let i;
+		for (i = 0; i < reflist.length; i++) {
 			if (!reflist[i].shorttag && reflist[i].refname) {
 				longrefs.push(reflist[i].refname);
 			}
 		}
-		for (var j = 0; i < reflist.length; j++) {
+		for (let j = 0; i < reflist.length; j++) {
 			if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
 				errors.push(reflist[i].refname);
 			}

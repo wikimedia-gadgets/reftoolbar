@@ -1,10 +1,11 @@
+/* global CiteTB */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
 // Global object
 // TODO:
 // * Remove this once the page is moved to a module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
-if (typeof CiteTB === 'undefined') {
-	var CiteTB = {
+if (window.CiteTB === undefined) {
+	window.CiteTB = {
 		"Templates": {}, // All templates
 		"Options": {}, // Global options
 		"UserOptions": {}, // User options
