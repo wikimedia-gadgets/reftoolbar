@@ -10,7 +10,7 @@
 * zmonth - numeric month, zero padded to 2 digits
 * year - The full year (4 digits)
 *
-* "autodate fields" is a list of template fields that should have a button to insert the current date
+* "autodate fields" lists fields with a button to insert the current date.
 * 
 * "months" is a list of localized month names
 *
@@ -18,12 +18,12 @@
 * See https://en.wikipedia.org/wiki/Modal_window
 * All dialogs in the toolbar are modal by default
 *
-* "autoparse" - if true, previewing a ref will automatically trigger a preview of the parsed wikitext.
+* "autoparse" - if true, previewing a ref also previews its parsed wikitext.
 * It is not recommended to set this to true as a global setting as it may slow the script down for
 * people with slow connections.
 *
-* "expandtemplates" - if true, templates and parser functions will be expanded when getting page text
-* (templates inside of ref tags will not be expanded). This will allow references inside of templates or
+* "expandtemplates" expands templates and parser functions when getting page text,
+* except inside ref tags. This allows references in templates or
 * references using {{#tag:ref}} to be listed in the named refs dialog and searched by error checks.
 * This may slow loading the named refs and error check dialogs.
 */
@@ -250,7 +250,9 @@ new citeErrorCheck({
 				}
 			}
 			for (var j = 0; i < reflist.length; j++) {
-				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
+				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) &&
+					!longrefs.includes(reflist[i].refname)
+				) {
 					errors.push(reflist[i].refname);
 				}
 			}

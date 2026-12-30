@@ -16,7 +16,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	this.templatename = templatename; // The template name - "cite web", "cite book", etc.
 	this.shortform = shortform; // A short form, used for the dropdown box
 	this.basic = basicfields; // Basic fields - author, title, publisher...
-	// Less common - quote, archiveurl - should be everything the template supports minus the basic ones
+	// All supported fields outside the basic set, such as quote and archiveurl
 	this.extra = expandedfields;
 
 	this.incrementables = {};
@@ -35,19 +35,20 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			if (incrsetup && fieldobj.increment_group) {
 				field = fieldobj.field.replace('<N>', '1');
 				labelfield = fieldobj.field.replace('<N>', '');
-				if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
+				const increment = this.incrementables[fieldobj.increment_group];
+				if (increment && !increment.setup) {
 					// The object has been created, but not fully initialized
-					this.incrementables[fieldobj.increment_group]['fields'].push(fieldobj)
-				} else if (!this.incrementables[fieldobj.increment_group]) {
+					increment.fields.push(fieldobj);
+				} else if (!increment) {
 					// Object not yet created
 					this.incrementables[fieldobj.increment_group] = {
 						'fields': [fieldobj],
 						'val': 1,
 						'setup': false
 					};
-				} else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
-					// Fully initialized from a previous invocation of this function, just resetting the number
-					this.incrementables[fieldobj.increment_group].val = 1
+				} else {
+					// Reset the counter initialized on a previous call
+					increment.val = 1;
 				}
 			} else if (fieldobj.increment_group) {
 				// Adding a new row
