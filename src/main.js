@@ -97,15 +97,15 @@ CiteTB.init = function () {
 					'cite-refpreview': function () {
 						var ref = CiteTB.getRef(false, false);
 						var template = CiteTB.getOpenTemplate();
-						var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-						div.find('.cite-preview-label').show();
-						div.find('.cite-ref-preview').text(ref).show();
+						var $div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+						$div.find('.cite-preview-label').show();
+						$div.find('.cite-ref-preview').text(ref).show();
 						if (CiteTB.getOption('autoparse')) {
 							CiteTB.prevParseClick();
 						} else {
-							div.find('.cite-prev-parse').show();
-							div.find('.cite-prev-parsed-label').hide();
-							div.find('.cite-preview-parsed').html('');
+							$div.find('.cite-prev-parse').show();
+							$div.find('.cite-prev-parsed-label').hide();
+							$div.find('.cite-preview-parsed').html('');
 						}
 					},
 					'wikieditor-toolbar-tool-link-cancel': function () {
@@ -197,10 +197,10 @@ CiteTB.init = function () {
 				},
 				buttons: {
 					'cite-errorcheck-submit': function () {
-						var errorchecks = $("input[name='cite-err-test']:checked");
+						var $errorchecks = $("input[name='cite-err-test']:checked");
 						var errors = [];
-						for (var i = 0; i < errorchecks.length; i++) {
-							errors = errors.concat(CiteTB.ErrorChecks[$(errorchecks[i]).val()].run());
+						for (var i = 0; i < $errorchecks.length; i++) {
+							errors = errors.concat(CiteTB.ErrorChecks[$($errorchecks[i]).val()].run());
 						}
 						CiteTB.displayErrors(errors);
 						$(this).dialog('close');
@@ -870,29 +870,29 @@ CiteTB.setupNamedRefs = function () {
 			names.push(CiteTB.mainRefList[i]);
 		}
 	}
-	var stuff = $('<div>');
-	$('#citetoolbar-namedrefs').html(stuff);
+	var $stuff = $('<div>');
+	$('#citetoolbar-namedrefs').html($stuff);
 	if (names.length === 0) {
-		stuff.html(mw.messages.get('cite-no-namedrefs'));
+		$stuff.html(mw.messages.get('cite-no-namedrefs'));
 	} else {
-		stuff.html(mw.messages.get('cite-namedrefs-intro'));
-		var select = $('<select id="cite-namedref-select">');
-		select.append($('<option value="" />').text(mw.messages.get('cite-named-refs-dropdown')));
+		$stuff.html(mw.messages.get('cite-namedrefs-intro'));
+		var $select = $('<select id="cite-namedref-select">');
+		$select.append($('<option value="" />').text(mw.messages.get('cite-named-refs-dropdown')));
 		for (i = 0; i < names.length; i++) {
-			select.append($('<option />').text(names[i].refname));
+			$select.append($('<option />').text(names[i].refname));
 		}
-		stuff.after(select);
-		select.before('<br />');
-		var prevlabel = $('<div id="cite-nref-preview-label" style="display:none;" />').html(mw.messages.get('cite-raw-preview'));
-		select.after(prevlabel);
-		prevlabel.before("<br /><br />");
-		prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
-		var parselabel = $('<span id="cite-parsed-label" style="display:none;" />').html(mw.messages.get('cite-parsed-label'));
-		$('#cite-namedref-preview').after(parselabel);
-		parselabel.after('<div id="cite-namedref-parsed" style="padding-bottom:0.5em; font-size:110%" />');
-		var link = $('<a href="#" id="cite-nref-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
-		link.html(mw.messages.get('cite-form-parse'));
-		$('#cite-namedref-parsed').after(link);
+		$stuff.after($select);
+		$select.before('<br />');
+		var $prevlabel = $('<div id="cite-nref-preview-label" style="display:none;" />').html(mw.messages.get('cite-raw-preview'));
+		$select.after($prevlabel);
+		$prevlabel.before("<br /><br />");
+		$prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
+		var $parselabel = $('<span id="cite-parsed-label" style="display:none;" />').html(mw.messages.get('cite-parsed-label'));
+		$('#cite-namedref-preview').after($parselabel);
+		$parselabel.after('<div id="cite-namedref-parsed" style="padding-bottom:0.5em; font-size:110%" />');
+		var $link = $('<a href="#" id="cite-nref-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
+		$link.html(mw.messages.get('cite-form-parse'));
+		$('#cite-namedref-parsed').after($link);
 
 		$("#cite-namedref-select").on('change', CiteTB.namedRefSelectClick);
 		$('#cite-nref-parse').on('click', CiteTB.nrefParseClick);
@@ -901,15 +901,15 @@ CiteTB.setupNamedRefs = function () {
 
 // Function to get the errorcheck form HTML
 CiteTB.setupErrorCheck = function () {
-	var form = $('<div id="cite-errorcheck-heading" />').html(mw.messages.get('cite-errorcheck-heading'));
-	var ul = $("<ul id='cite-errcheck-list' />");
+	var $form = $('<div id="cite-errorcheck-heading" />').html(mw.messages.get('cite-errorcheck-heading'));
+	var $ul = $("<ul id='cite-errcheck-list' />");
 	var test;
 	for (var t in CiteTB.ErrorChecks) {
 		test = CiteTB.ErrorChecks[t];
-		ul.append(test.getRow());
+		$ul.append(test.getRow());
 	}
-	form.append(ul);
-	$('#citetoolbar-errorcheck').html(form);
+	$form.append($ul);
+	$('#citetoolbar-errorcheck').html($form);
 };
 
 // Callback function for parsed preview
@@ -967,42 +967,39 @@ CiteTB.namedRefSelectClick = function () {
 // callback function for parsed preview
 CiteTB.fillTemplatePreview = function (text) {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-	div.find('.cite-prev-parsed-label').show();
-	div.find('.cite-preview-parsed').html(text);
+	var $div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	$div.find('.cite-prev-parsed-label').show();
+	$div.find('.cite-preview-parsed').html(text);
 };
 
 // Click handler for template parsed preview
 CiteTB.prevParseClick = function () {
 	var ref = CiteTB.getRef(true, false);
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-	div.find('.cite-prev-parse').hide();
+	var $div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	$div.find('.cite-prev-parse').hide();
 	CiteTB.parse(ref, CiteTB.fillTemplatePreview);
 };
 
 // Show/hide the extra fields in the dialog box
 CiteTB.showHideExtra = function () {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-	var setting = div.find(".cite-form-status").val();
+	var $div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	var setting = $div.find(".cite-form-status").val();
 	if (setting === 'closed') {
-		div.find(".cite-form-status").val('open');
-		div.find('.cite-extra-fields').show(1, function () {
-			// jQuery adds "display:block", which screws things up
-			div.find('.cite-extra-fields').attr('style', 'width:100%; background-color:transparent;');
-		});
+		$div.find(".cite-form-status").val('open');
+		$div.find('.cite-extra-fields').css('display', 'table');
 	} else {
-		div.find(".cite-form-status").val('closed');
-		div.find('.cite-extra-fields').hide();
+		$div.find(".cite-form-status").val('closed');
+		$div.find('.cite-extra-fields').hide();
 	}
 };
 
 // Resets form fields and previews
 CiteTB.resetForm = function () {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-	div.html(template.getForm());
+	var $div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	$div.html(template.getForm());
 };
 
 // STRING UTILITY FUNCTIONS
@@ -1037,44 +1034,44 @@ CiteTB.escStr = function (s) {
 // MISC FUNCTIONS
 // Determine which template form is open, and get the template object for it
 CiteTB.getOpenTemplate = function () {
-	var dialogs = $(".ui-dialog-content.ui-widget-content:visible");
-	var templatename = $(dialogs[0]).find(".cite-template").val();
+	var $dialogs = $(".ui-dialog-content.ui-widget-content:visible");
+	var templatename = $($dialogs[0]).find(".cite-template").val();
 	return CiteTB.Templates[templatename];
 };
 
 // Display the report for the error checks
 CiteTB.displayErrors = function (errors) {
 	$('#cite-err-report').remove();
-	var table = $('<table id="cite-err-report" style="width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em" />');
-	$('#editpage-copywarn').before(table);
-	var tr;
-	var tr1 = $('<tr style="width:100%" />');
-	var th1 = $('<th style="width:60%; font-size:110%" />').html(mw.messages.get('cite-err-report-heading'));
-	var th2 = $('<th style="text-align:right; width:40%" />');
-	var im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
-	im.attr('alt', mw.messages.get('cite-err-report-close')).attr('title', mw.messages.get('cite-err-report-close'));
-	var ad = $('<a id="cite-err-check-close" />').attr('href', '#');
-	ad.append(im);
-	th2.append(ad);
-	tr1.append(th1).append(th2);
-	table.append(tr1);
+	var $table = $('<table id="cite-err-report" style="width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em" />');
+	$('#editpage-copywarn').before($table);
+	var $tr;
+	var $tr1 = $('<tr style="width:100%" />');
+	var $th1 = $('<th style="width:60%; font-size:110%" />').html(mw.messages.get('cite-err-report-heading'));
+	var $th2 = $('<th style="text-align:right; width:40%" />');
+	var $im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
+	$im.attr('alt', mw.messages.get('cite-err-report-close')).attr('title', mw.messages.get('cite-err-report-close'));
+	var $ad = $('<a id="cite-err-check-close" />').attr('href', '#');
+	$ad.append($im);
+	$th2.append($ad);
+	$tr1.append($th1).append($th2);
+	$table.append($tr1);
 	$('#cite-err-check-close').on('click', function () {
 		$('#cite-err-report').remove();
 	});
 	if (errors.length === 0) {
-		tr = $('<tr style="width:100%;" />');
-		var td = $('<td style="text-align:center; margin:1.5px;" />').html(mw.messages.get('cite-err-report-empty'));
-		tr.append(td);
-		table.append(tr);
+		$tr = $('<tr style="width:100%;" />');
+		var $td = $('<td style="text-align:center; margin:1.5px;" />').html(mw.messages.get('cite-err-report-empty'));
+		$tr.append($td);
+		$table.append($tr);
 
 		return;
 	}
 	for (var e in errors) {
 		var err = errors[e];
-		tr = $('<tr style="width:100%;" />');
-		var td1 = $('<td style="border: 1px solid black; margin:1.5px; width:60%" />').html(err.err);
-		var td2 = $('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(mw.messages.get(err.msg));
-		tr.append(td1).append(td2);
-		table.append(tr);
+		$tr = $('<tr style="width:100%;" />');
+		var $td1 = $('<td style="border: 1px solid black; margin:1.5px; width:60%" />').html(err.err);
+		var $td2 = $('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(mw.messages.get(err.msg));
+		$tr.append($td1).append($td2);
+		$table.append($tr);
 	}
 };
