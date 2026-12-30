@@ -39,7 +39,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				labelfield = fieldobj.field.replace('<N>', '');
 				if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
 					// The object has been created, but not fully initialized
-					this.incrementables[fieldobj.increment_group]['fields'].push(fieldobj);
+					this.incrementables[fieldobj.increment_group].fields.push(fieldobj);
 				} else if (!this.incrementables[fieldobj.increment_group]) {
 					// Object not yet created
 					this.incrementables[fieldobj.increment_group] = {
@@ -241,7 +241,7 @@ window.citeErrorCheck = function (obj) {
 
 	this.run = function () {
 		var errors = [];
-		switch (this.obj['type']) {
+		switch (this.obj.type) {
 			case "refcheck":
 				CiteTB.loadRefs();
 				for (var i = 0; i < CiteTB.mainRefList.length; i++) {
