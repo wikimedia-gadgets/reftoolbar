@@ -26,7 +26,7 @@
 			// TODO:
 			// * Explicitly declare global variables from [[MediaWiki:RefToolbar.js]] using window.*
 			// * Move [[MediaWiki:RefToolbar.js]] to [[MediaWiki:Gadget-refToolbarDialogs.js]]
-			// * Create the module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
+			// * Make 'ext.gadget.refToolbarDialogs' depend on 'ext.gadget.refToolbarBase'
 			// * Replace the code below by mw.loader.load( 'ext.gadget.refToolbarDialogs' );
 			mw.loader.using('ext.gadget.refToolbarBase', () => {
 				mw.loader.load('/w/index.php?title=MediaWiki:RefToolbar.js&action=raw&ctype=text/javascript');

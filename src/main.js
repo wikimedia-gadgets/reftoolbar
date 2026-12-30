@@ -3,7 +3,7 @@
 
 // Global object
 // TODO:
-// * Remove this once the page is moved to a module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
+// * Remove this once 'ext.gadget.refToolbarDialogs' depends on 'ext.gadget.refToolbarBase'
 if (typeof CiteTB === 'undefined') {
 	var CiteTB = {
 		"Templates": {}, // All templates
@@ -14,7 +14,8 @@ if (typeof CiteTB === 'undefined') {
 	};
 }
 
-// TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]] and add it to the definition of module 'ext.gadget.refToolbarDialogs'
+// TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]]
+// and add it to the 'ext.gadget.refToolbarDialogs' definition.
 mw.util.addCSS(".cite-form-td {" +
 	"height: 0 !important;" +
 	"padding: 0.1em !important;" +
@@ -200,7 +201,8 @@ CiteTB.init = function () {
 						var errorchecks = $("input[name='cite-err-test']:checked");
 						var errors = [];
 						for (var i = 0; i < errorchecks.length; i++) {
-							errors = errors.concat(CiteTB.ErrorChecks[$(errorchecks[i]).val()].run());
+							const check = CiteTB.ErrorChecks[$(errorchecks[i]).val()];
+							errors = errors.concat(check.run());
 						}
 						CiteTB.displayErrors(errors);
 						$(this).dialog('close');
@@ -369,9 +371,9 @@ CiteTB.loadRefs = function () {
 
 // Function that actually loads the list from the page text
 CiteTB.loadRefsInternal = function (text) {
-	// What this does:             extract first name/group                                     extract second name/group                                          shorttag   inner content
+	// Groups 1–4 and 5–8 capture the two attributes. Group 9 captures the ref content.
 	var refsregex = /< *ref(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"\/\>]*?)) *)? *(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"\/\>]*?)) *)? *(?:\/ *>|>((?:.|\n)*?)< *\/ *ref *>)/gim;
-	// This should work regardless of the quoting used for names/groups and for linebreaks in the inner content
+	// Allow different quoting styles and line breaks in the content.
 	while (true) {
 		var ref = refsregex.exec(text);
 		if (ref === null) {
@@ -861,7 +863,7 @@ CiteTB.formatDate = function (DT, useday, usemonth) {
 	return datestr.replace(/^[ \/\-\,\.]*(.*?)[ \/\-\,\.]*$/g, "$1"); // Cleanup any dangling spaces or connectors that might result from omitting date/month
 };
 
-// Function called after the ref list is loaded, to actually set the contents of the named ref dialog
+// Populate the named ref dialog once the ref list has loaded.
 // Until the list is loaded, its just a "Loading" placeholder
 CiteTB.setupNamedRefs = function () {
 	var names = [], i;
