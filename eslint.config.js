@@ -14,6 +14,8 @@ module.exports = defineConfig([
 		extends: [wikimedia('client', 'jquery', 'mediawiki')],
 		languageOptions: { sourceType: 'script' },
 		rules: {
+			// Existing field names in the public citeTemplate API.
+			camelcase: ['error', { allow: ['^increment_group$', '^increment_button$'] }],
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
 			eqeqeq: 'off',
 			'max-len': 'off',
@@ -29,7 +31,6 @@ module.exports = defineConfig([
 			'no-var': 'off',
 			'object-curly-spacing': 'off',
 			'prefer-arrow-callback': 'off',
-			'quote-props': 'off',
 			quotes: 'off',
 			'space-before-function-paren': 'off'
 		}

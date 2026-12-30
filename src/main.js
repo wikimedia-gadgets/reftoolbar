@@ -4,11 +4,11 @@
 // Other wikis may load this file directly without the base module.
 if (window.CiteTB === undefined) {
 	window.CiteTB = {
-		"Templates": {}, // All templates
-		"Options": {}, // Global options
-		"UserOptions": {}, // User options
-		"DefaultOptions": {}, // Script defaults
-		"ErrorChecks": {} // Error check functions
+		Templates: {}, // All templates
+		Options: {}, // Global options
+		UserOptions: {}, // User options
+		DefaultOptions: {}, // Script defaults
+		ErrorChecks: {} // Error check functions
 	};
 }
 
@@ -21,10 +21,10 @@ mw.util.addCSS(".cite-form-td {" +
 CiteTB.DefaultOptions = {
 	"date format": "<year>-<zmonth>-<zdate>",
 	"autodate fields": [],
-	"months": ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-	"modal": true,
-	"autoparse": false,
-	"expandtemplates": false
+	months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+	modal: true,
+	autoparse: false,
+	expandtemplates: false
 };
 
 // Get an option - user settings override global which override defaults
@@ -127,24 +127,24 @@ CiteTB.init = function () {
 	}
 
 	var refsection = {
-		'sections': {
-			'cites': {
+		sections: {
+			cites: {
 				type: 'toolbar',
 				label: mw.msg('cite-section-label'),
 				groups: {
-					'template': {
+					template: {
 						tools: {
-							'template': {
+							template: {
 								type: 'select',
 								label: mw.msg('cite-template-list'),
 								list: temlist
 							}
 						}
 					},
-					'namedrefs': {
+					namedrefs: {
 						label: mw.msg('cite-named-refs-label'),
 						tools: {
-							'nrefs': {
+							nrefs: {
 								type: 'button',
 								action: {
 									type: 'dialog',
@@ -157,10 +157,10 @@ CiteTB.init = function () {
 							}
 						}
 					},
-					'errorcheck': {
+					errorcheck: {
 						label: mw.msg('cite-errorcheck-label'),
 						tools: {
-							'echeck': {
+							echeck: {
 								type: 'button',
 								action: {
 									type: 'dialog',
@@ -281,7 +281,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 	var template = CiteTB.getOpenTemplate();
 	var templatename = template.templatename;
 	var res = '';
-	var refobj = {'shorttag': false};
+	var refobj = {shorttag: false};
 	if (!inneronly) {
 		group = $('#cite-' + CiteTB.escStr(template.shortform) + '-group').val();
 		var refname = $('#cite-' + CiteTB.escStr(template.shortform) + '-name').val();
@@ -352,7 +352,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 // Make a reference to a named ref
 CiteTB.getNamedRef = function (refname, forinsert) {
 	if (forinsert) {
-		CiteTB.mainRefList.push({'shorttag': true, 'refname': refname});
+		CiteTB.mainRefList.push({shorttag: true, refname: refname});
 	}
 	return '<ref name=' + CiteTB.getQuotedString(refname) + ' />';
 };
