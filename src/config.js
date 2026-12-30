@@ -194,9 +194,9 @@ new citeTemplate('cite journal', 'journal',
 new citeErrorCheck({
 	type: 'reflist', testname: 'samecontent', desc: 'cite-samecontent-desc',
 	func: function (reflist) {
-		var errors = [];
-		var refs2 = [];
-		for (var i = 0; i < reflist.length; i++) {
+		const errors = [];
+		const refs2 = [];
+		for (let i = 0; i < reflist.length; i++) {
 			if (!reflist[i].shorttag) {
 				if (refs2.includes(reflist[i].content)) {
 					if (!errors.includes(reflist[i].content)) {
@@ -208,7 +208,7 @@ new citeErrorCheck({
 			}
 		}
 		const ret = [];
-		for (var j = 0; j < errors.length; j++) {
+		for (let j = 0; j < errors.length; j++) {
 			ret.push({ msg: 'cite-samecontent-error', err: errors[j] });
 		}
 		return ret;
@@ -219,9 +219,9 @@ new citeErrorCheck({
 new citeErrorCheck({
 	type: 'reflist', testname: 'repeated', desc: 'cite-repeated-desc',
 	func: function (reflist) {
-		var errors = [];
-		var refs2 = [];
-		for (var i = 0; i < reflist.length; i++) {
+		const errors = [];
+		const refs2 = [];
+		for (let i = 0; i < reflist.length; i++) {
 			if (!reflist[i].shorttag && reflist[i].refname) {
 				if (refs2.includes(reflist[i].refname)) {
 					if (!errors.includes(reflist[i].refname)) {
@@ -233,7 +233,7 @@ new citeErrorCheck({
 			}
 		}
 		const ret = [];
-		for (var j = 0; j < errors.length; j++) {
+		for (let j = 0; j < errors.length; j++) {
 			ret.push({ msg: 'cite-repeated-error', err: errors[j] });
 		}
 		return ret;
@@ -244,8 +244,8 @@ new citeErrorCheck({
 new citeErrorCheck({
 	type: 'reflist', testname: 'undefined', desc: 'cite-undefined-desc',
 	func: function (reflist) {
-		var errors = [];
-		var longrefs = [];
+		const errors = [];
+		const longrefs = [];
 		let i;
 		for (i = 0; i < reflist.length; i++) {
 			if (!reflist[i].shorttag && reflist[i].refname) {
