@@ -27,7 +27,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	this.makeFormInner = function (fields, incrsetup) {
 		var i = 0;
 		var trs = [];
-		var autofills = []
+		var autofills = [];
 		for (i = 0; i < fields.length; i++) {
 			var fieldobj = fields[i];
 			var field = labelfield = fieldobj.field;
@@ -37,7 +37,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				labelfield = fieldobj.field.replace('<N>', '');
 				if (this.incrementables[fieldobj.increment_group] && !this.incrementables[fieldobj.increment_group].setup) {
 					// The object has been created, but not fully initialized
-					this.incrementables[fieldobj.increment_group]['fields'].push(fieldobj)
+					this.incrementables[fieldobj.increment_group]['fields'].push(fieldobj);
 				} else if (!this.incrementables[fieldobj.increment_group]) {
 					// Object not yet created
 					this.incrementables[fieldobj.increment_group] = {
@@ -47,7 +47,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 					};
 				} else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
 					// Fully initialized from a previous invocation of this function, just resetting the number
-					this.incrementables[fieldobj.increment_group].val = 1
+					this.incrementables[fieldobj.increment_group].val = 1;
 				}
 			} else if (fieldobj.increment_group) {
 				// Adding a new row
@@ -88,7 +88,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				if (fieldobj.label) {
 					display = CiteTB.fixStr(fieldobj.label);
 				} else {
-					display = CiteTB.fixStr(labelfield)
+					display = CiteTB.fixStr(labelfield);
 				}
 			}
 			var tooltip = fieldobj.tooltip ? $('<abbr />').attr('title', mw.messages.get(fieldobj.tooltip)).html('<sup>?</sup>') : false;
@@ -101,7 +101,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 			input.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-' + field);
 			if (fieldobj.autofillprop) {
-				classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop
+				classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
 					input.addClass('cite-' + CiteTB.escStr(this.shortform) + '-incr-' + fieldobj.increment_group);
 					classname += '-' + this.incrementables[fieldobj.increment_group].val.toString();
@@ -147,13 +147,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 		}
 		return trs;
 
-	}
+	};
 
 	// gives a little bit of HTML so the open form can be identified
 	this.getInitial = function () {
 		var hidden = '<input type="hidden" class="cite-template" value="' + this.templatename + '"/>';
 		return hidden;
-	}
+	};
 
 	// makes the form used in the dialog boxes
 	this.getForm = function () {
@@ -210,8 +210,8 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 		main.append(extras);
 
 		return main;
-	}
-}
+	};
+};
 
 /* Class for error checks
     FIXME: DOCS OUT OF DATE
@@ -230,7 +230,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 */
 
 window.citeErrorCheck = function (obj) {
-	this.obj = obj
+	this.obj = obj;
 	CiteTB.ErrorChecks[this.obj.testname] = this;
 
 	this.run = function () {
@@ -250,14 +250,14 @@ window.citeErrorCheck = function (obj) {
 				errors = this.obj.func(CiteTB.mainRefList);
 				break;
 			case "search":
-				var func = this.obj.func
+				var func = this.obj.func;
 				CiteTB.getPageText(function (text) {
 					errors = func(text);
 				});
 				break;
 		}
 		return errors;
-	}
+	};
 
 	this.getRow = function () {
 		var row = $("<li />");
@@ -267,6 +267,6 @@ window.citeErrorCheck = function (obj) {
 		label.attr('for', this.obj.testname);
 		row.append(check).append(' &ndash; ').append(label);
 		return row;
-	}
-}
+	};
+};
 $('head').trigger('reftoolbarbase');
