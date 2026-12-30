@@ -1,4 +1,3 @@
-/* global mw, $ */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
 // Global object
@@ -300,9 +299,9 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		group = template.incrementables[g];
 		for (i = 1; i <= group.val; i++) {
 			for (j = 0; j < group.fields.length; j++) {
-				var fieldname = group.fields[j].field;
+				const fieldname = group.fields[j].field;
 				var fieldid = fieldname.replace('<N>', i.toString());
-				var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldid).val();
+				const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldid).val();
 				if (field) {
 					content += ' |' + fieldid + '=';
 					content += field.trim();
@@ -314,8 +313,8 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		if (template.basic[i].increment_group) {
 			continue;
 		}
-		var fieldname = template.basic[i].field;
-		var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
+		const fieldname = template.basic[i].field;
+		const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 		if (field) {
 			content += ' |' + fieldname + '=';
 			content += field.trim();
@@ -326,8 +325,8 @@ CiteTB.getRef = function (inneronly, forinsert) {
 			if (template.extra[i].increment_group) {
 				continue;
 			}
-			var fieldname = template.extra[i].field;
-			var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
+			const fieldname = template.extra[i].field;
+			const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 			if (field) {
 				content += ' |' + fieldname + '=';
 				content += field.trim();
@@ -656,15 +655,14 @@ CiteTB.initAutofill = function () {
 // TODO: Autofill the URL, at least for DOI
 CiteTB.autoFill = function (data, template, type) {
 	var cl = 'cite-' + template + '-';
-	var i, j, coauthors;
 	$('.' + cl + 'title').val(data.title);
 	// Fill in authors
 	if (data.authors && data.authors.length > 0) {
 		if ($('.' + cl + 'last-incr-1').length != 0) {
-			var classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
-			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/;
-			for (var c = 0; c < classes.length; c++) {
+			const classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
+			let group = false;
+			const patt = /cite-[^-]*?-incr-(.*)/;
+			for (let c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];
 					break;
@@ -673,16 +671,16 @@ CiteTB.autoFill = function (data, template, type) {
 			$('.' + cl + 'last-incr-1').val(data.authors[0][0]);
 			$('.' + cl + 'first-incr-1').val(data.authors[0][1]);
 			const elemid = '#cite-incr-' + template + '-' + group;
-			for (var i = 2; i < data.authors.length + 1; i++) {
+			for (let i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
 				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1]);
 			}
 		} else if ($('.' + cl + 'author-incr-1').length != 0) {
-			var classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
-			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/;
-			for (var c = 0; c < classes.length; c++) {
+			const classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
+			let group = false;
+			const patt = /cite-[^-]*?-incr-(.*)/;
+			for (let c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];
 					break;
@@ -690,18 +688,18 @@ CiteTB.autoFill = function (data, template, type) {
 			}
 			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '));
 			const elemid = '#cite-incr-' + template + '-' + group;
-			for (var i = 2; i < data.authors.length + 1; i++) {
+			for (let i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
 			}
 		} else if ($('.' + cl + 'last1').length != 0) {
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				if ($('.' + cl + 'last' + (i + 1)).length) {
 					$('.' + cl + 'last' + (i + 1)).val(data.authors[i][0]);
 					$('.' + cl + 'first' + (i + 1)).val(data.authors[i][1]);
 				} else {
-					coauthors = [];
-					for (j = i; j < data.authors.length; j++) {
+					const coauthors = [];
+					for (let j = i; j < data.authors.length; j++) {
 						coauthors.push(data.authors[j].join(', '));
 					}
 					$('.' + cl + 'coauthors').val(coauthors.join('; '));
@@ -709,12 +707,12 @@ CiteTB.autoFill = function (data, template, type) {
 				}
 			}
 		} else if ($('.' + cl + 'author1').length !== 0) {
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				if ($('.' + cl + 'author' + (i + 1)).length) {
 					$('.' + cl + 'author' + (i + 1)).val(data.authors[i].join(', '));
 				} else {
-					coauthors = [];
-					for (j = i; j < data.authors.length; j++) {
+					const coauthors = [];
+					for (let j = i; j < data.authors.length; j++) {
 						coauthors.push(data.authors[j].join(', '));
 					}
 					$('.' + cl + 'coauthors').val(coauthors.join('; '));
@@ -723,7 +721,7 @@ CiteTB.autoFill = function (data, template, type) {
 			}
 		} else {
 			var authors = [];
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				authors.push(data.authors[i].join(', '));
 			}
 			$('.' + cl + 'authors').val(authors.join('; '));

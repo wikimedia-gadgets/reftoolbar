@@ -15,7 +15,6 @@
  * @author: [[User:Mr.Z-man]]
  * @author: [[User:Kaldari]]
  */
-/* global $, mw */
 (function () {
 	'use strict';
 

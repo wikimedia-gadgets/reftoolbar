@@ -257,8 +257,8 @@ new citeErrorCheck({
 				}
 			}
 			const ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-undefined-error', 'err': errors[j]});
+			for (const err of errors) {
+				ret.push({'msg': 'cite-undefined-error', 'err': err});
 			}
 			return ret;
 		}
