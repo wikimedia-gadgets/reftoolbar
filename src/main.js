@@ -586,7 +586,7 @@ CiteTB.transformCitoidResponse = function (entry, tem) {
 				value.forEach(function (author) {
 					// Reject name parts that start with a digit. These are
 					// dates from bad metadata.
-					var firstName = /^\d/.test(author[0]) ?  '' : escapePipes(author[0]);
+					var firstName = /^\d/.test(author[0]) ? '' : escapePipes(author[0]);
 					var lastName = /^\d/.test(author[1]) ? '' : escapePipes(author[1]);
 					// Accept an institutional author, which has no first name.
 					if (lastName) {
