@@ -1,4 +1,4 @@
-/* global mw, $, CiteTB */
+/* global CiteTB */
 
 if (window.CiteTB === undefined) {
 	window.CiteTB = {
@@ -32,7 +32,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			var fieldobj = fields[i];
 			var field = fieldobj.field;
 			let labelfield = field;
-			var ad = false;
+			let ad = false;
 			if (incrsetup && fieldobj.increment_group) {
 				field = fieldobj.field.replace('<N>', '1');
 				labelfield = fieldobj.field.replace('<N>', '');
@@ -59,7 +59,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			if (CiteTB.getOption('autodate fields').includes(field)) {
 				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
 				im.attr('alt', mw.messages.get('cite-insert-date')).attr('title', mw.messages.get('cite-insert-date'));
-				var ad = $('<a />').attr('href', '#');
+				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-date-' + CiteTB.escStr(this.shortform) + '-' + field);
 				$(document).on('click', '#cite-date-' + CiteTB.escStr(this.shortform) + '-' + field, CiteTB.fillAccessdate);
@@ -69,7 +69,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				var autotype = fieldobj.autofillid;
 				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/1/17/System-search.svg/20px-System-search.svg.png');
 				im.attr('alt', mw.messages.get('cite-autofill-alt')).attr('title', mw.messages.get('cite-autofill-alt'));
-				var ad = $('<a />').attr('href', '#');
+				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-auto-' + CiteTB.escStr(this.shortform) + '-' + field + '-' + autotype);
 				autofills.push('#cite-auto-' + CiteTB.escStr(this.shortform) + '-' + field + '-' + autotype);
@@ -79,7 +79,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				var incrtype = fieldobj.increment_group;
 				const im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Nuvola_action_edit_add.svg/20px-Nuvola_action_edit_add.svg.png');
 				im.attr('alt', mw.messages.get('cite-increment-alt')).attr('title', mw.messages.get('cite-increment-alt'));
-				var ad = $('<a />').attr('href', '#');
+				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-incr-' + CiteTB.escStr(this.shortform) + '-' + incrtype);
 			}
@@ -160,15 +160,14 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	this.getForm = function () {
 		var main = $("<div class='cite-form-container' />");
 		var form1 = $('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
-		var i = 0;
 		var trs = this.makeFormInner(this.basic, true);
-		for (var i = 0; i < trs.length; i++) {
+		for (let i = 0; i < trs.length; i++) {
 			form1.append(trs[i]);
 		}
 
 		var form2 = $('<table style="width:100%; background-color:transparent; display:none" class="cite-extra-fields">');
 		trs = this.makeFormInner(this.extra, true);
-		for (var i = 0; i < trs.length; i++) {
+		for (let i = 0; i < trs.length; i++) {
 			form2.append(trs[i]);
 		}
 		main.append(form1).append(form2);
