@@ -122,9 +122,6 @@ CiteTB.init = function () {
 		} catch (e) {
 			// TypeError: range is null
 		}
-		//if (!CiteTB.getOption('modal')) {
-		//$('#citetoolbar-'+sform).dialog('option', 'modal', false);
-		//}
 		temlist[sform] = {label: tem.templatename, action: actionobj};
 	}
 
@@ -254,8 +251,6 @@ CiteTB.init = function () {
 	}
 	$('#citetoolbar-namedrefs').off('dialogopen');
 	if (!CiteTB.getOption('modal')) {
-		//$('#citetoolbar-namedrefs').dialog('option', 'modal', false);
-		//$('#citetoolbar-errorcheck').dialog('option', 'modal', false);
 		mw.util.addCSS(".ui-widget-overlay {" +
 			"display:none !important;" +
 			"}");
@@ -379,7 +374,6 @@ CiteTB.loadRefsInternal = function (text) {
 		}
 		var refobj = {};
 		if (ref[9]) { // Content + short tag check
-			//alert('"'+ref[9]+'"');
 			refobj.content = ref[9];
 			refobj.shorttag = false;
 		} else {
