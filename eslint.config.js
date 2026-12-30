@@ -28,8 +28,7 @@ module.exports = defineConfig([
 			'no-use-before-define': 'off',
 			'no-useless-escape': 'off',
 			'no-var': 'off',
-			'prefer-arrow-callback': 'off',
-			quotes: 'off'
+			'prefer-arrow-callback': 'off'
 		}
 	},
 	{

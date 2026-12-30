@@ -182,7 +182,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 		var tr = $('<tr />');
 		var td1 = $('<td class="cite-form-td" style="text-align:right; width:20%" />');
 		var label1 = $('<label />');
-		label1.attr('for', "cite-" + CiteTB.escStr(this.shortform) + '-name').text(mw.messages.get('cite-name-label'));
+		label1.attr('for', 'cite-' + CiteTB.escStr(this.shortform) + '-name').text(mw.messages.get('cite-name-label'));
 		td1.append(label1);
 		var td2 = $('<td class="cite-form-td" style="width:30%" />');
 		var input1 = $('<input tabindex="1" style="width:100%" type="text" />');
@@ -242,7 +242,7 @@ window.citeErrorCheck = function (obj) {
 	this.run = function () {
 		var errors = [];
 		switch (this.obj.type) {
-			case "refcheck":
+			case 'refcheck':
 				CiteTB.loadRefs();
 				for (var i = 0; i < CiteTB.mainRefList.length; i++) {
 					var e = this.obj.func(CiteTB.mainRefList[i]);
@@ -251,11 +251,11 @@ window.citeErrorCheck = function (obj) {
 					}
 				}
 				break;
-			case "reflist":
+			case 'reflist':
 				CiteTB.loadRefs();
 				errors = this.obj.func(CiteTB.mainRefList);
 				break;
-			case "search":
+			case 'search':
 				var func = this.obj.func;
 				CiteTB.getPageText(function (text) {
 					errors = func(text);
@@ -266,10 +266,10 @@ window.citeErrorCheck = function (obj) {
 	};
 
 	this.getRow = function () {
-		var row = $("<li />");
+		var row = $('<li />');
 		var check = $("<input type='checkbox' name='cite-err-test' />");
 		check.attr('value', this.obj.testname);
-		var label = $("<label />").html(mw.messages.get(this.obj.desc));
+		var label = $('<label />').html(mw.messages.get(this.obj.desc));
 		label.attr('for', this.obj.testname);
 		row.append(check).append(' &ndash; ').append(label);
 		return row;
