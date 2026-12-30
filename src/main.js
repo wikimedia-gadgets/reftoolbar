@@ -60,12 +60,13 @@ CiteTB.init = function () {
 	for (var t in CiteTB.Templates) {
 		var tem = CiteTB.Templates[t];
 		var sform = CiteTB.escStr(tem.shortform);
+		const dialogName = 'cite-dialog-' + sform;
 		var actionobj = {
 			type: 'dialog',
-			module: 'cite-dialog-' + sform
+			module: dialogName
 		};
 		var dialogobj = {};
-		dialogobj['cite-dialog-' + sform] = {
+		dialogobj[dialogName] = {
 			resizeme: false,
 			title: mw.message('cite-dialog-' + sform),
 			id: 'citetoolbar-' + sform,
@@ -85,7 +86,7 @@ CiteTB.init = function () {
 				buttons: {
 					'cite-form-submit': function () {
 						var ref = CiteTB.getRef(false, true);
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', dialogName);
 						$.wikiEditor.modules.toolbar.fn.doAction($(this).data('context'), {
 							type: 'encapsulate',
 							options: {
@@ -109,7 +110,7 @@ CiteTB.init = function () {
 						}
 					},
 					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', dialogName);
 					},
 					'cite-form-reset': function () {
 						CiteTB.resetForm();
@@ -203,10 +204,10 @@ CiteTB.init = function () {
 							errors = errors.concat(CiteTB.ErrorChecks[$(errorchecks[i]).val()].run());
 						}
 						CiteTB.displayErrors(errors);
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', 'cite-toolbar-errorcheck');
 					},
 					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', 'cite-toolbar-errorcheck');
 					}
 				}
 			}
@@ -231,7 +232,7 @@ CiteTB.init = function () {
 						if (refname === '') {
 							return;
 						}
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', 'cite-toolbar-namedrefs');
 						$.wikiEditor.modules.toolbar.fn.doAction($(this).data('context'), {
 							type: 'encapsulate',
 							options: {
@@ -240,7 +241,7 @@ CiteTB.init = function () {
 						}, $(this));
 					},
 					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
+						$target.wikiEditor('closeDialog', 'cite-toolbar-namedrefs');
 					}
 				}
 			}

@@ -29,7 +29,6 @@ module.exports = defineConfig([
 			'new-cap': 'off',
 			'no-implicit-globals': 'off',
 			'no-jquery/no-global-selector': 'off',
-			'no-jquery/no-jquery-ui': 'off',
 			'no-jquery/no-parse-html-literal': 'off',
 			'no-jquery/no-ready-shorthand': 'off',
 			'no-jquery/no-sizzle': 'off',
