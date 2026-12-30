@@ -1037,8 +1037,9 @@ CiteTB.escStr = function (s) {
 // MISC FUNCTIONS
 // Determine which template form is open, and get the template object for it
 CiteTB.getOpenTemplate = function () {
-	var dialogs = $(".ui-dialog-content.ui-widget-content:visible");
-	var templatename = $(dialogs[0]).find(".cite-template").val();
+	const dialogs = document.querySelectorAll('.ui-dialog-content.ui-widget-content');
+	const dialog = Array.from(dialogs).find((node) => node.getClientRects().length);
+	var templatename = $(dialog).find(".cite-template").val();
 	return CiteTB.Templates[templatename];
 };
 
