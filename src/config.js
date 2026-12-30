@@ -196,8 +196,8 @@ new citeErrorCheck({
 			var refs2 = [];
 			for (var i = 0; i < reflist.length; i++) {
 				if (!reflist[i].shorttag) {
-					if ($.inArray(reflist[i].content, refs2) != -1) {
-						if ($.inArray(reflist[i].content, errors) == -1) {
+					if (refs2.includes(reflist[i].content)) {
+						if (!errors.includes(reflist[i].content)) {
 							errors.push(reflist[i].content);
 						}
 					} else {
@@ -221,8 +221,8 @@ new citeErrorCheck({
 			var refs2 = [];
 			for (var i = 0; i < reflist.length; i++) {
 				if (!reflist[i].shorttag && reflist[i].refname) {
-					if ($.inArray(reflist[i].refname, refs2) != -1) {
-						if ($.inArray(reflist[i].refname, errors) == -1) {
+					if (refs2.includes(reflist[i].refname)) {
+						if (!errors.includes(reflist[i].refname)) {
 							errors.push(reflist[i].refname);
 						}
 					} else {
@@ -250,7 +250,7 @@ new citeErrorCheck({
 				}
 			}
 			for (var j = 0; i < reflist.length; j++) {
-				if (reflist[i].shorttag && $.inArray(reflist[i].refname, errors) == -1 && $.inArray(reflist[i].refname, longrefs) == -1) {
+				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
 					errors.push(reflist[i].refname);
 				}
 			}

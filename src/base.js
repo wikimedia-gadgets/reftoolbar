@@ -55,7 +55,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				field = fieldobj.field.replace('<N>', incrval.toString());
 				labelfield = fieldobj.field.replace('<N>', '');
 			}
-			if ($.inArray(field, CiteTB.getOption('autodate fields')) != -1) {
+			if (CiteTB.getOption('autodate fields').includes(field)) {
 				im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Nuvola_apps_date.svg/20px-Nuvola_apps_date.svg.png');
 				im.attr('alt', mw.messages.get('cite-insert-date')).attr('title', mw.messages.get('cite-insert-date'));
 				var ad = $('<a />').attr('href', '#');
@@ -140,7 +140,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				this.incrementables[g].setup = true;
 			}
 		}
-		if (needsetup || $.isEmptyObject(this.incrementables)) {
+		if (needsetup || Object.keys(this.incrementables).length === 0) {
 			for (i = 0; i < autofills.length; i++) {
 				$(document).on('click', autofills[i], CiteTB.initAutofill);
 			}

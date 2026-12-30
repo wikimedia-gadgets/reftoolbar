@@ -289,12 +289,12 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		var refname = $('#cite-' + CiteTB.escStr(template.shortform) + '-name').val();
 		res += '<ref';
 		if (refname) {
-			refname = $.trim(refname);
+			refname = refname.trim();
 			res += ' name=' + CiteTB.getQuotedString(refname);
 			refobj.refname = refname;
 		}
 		if (group) {
-			group = $.trim(group);
+			group = group.trim();
 			res += ' group=' + CiteTB.getQuotedString(group);
 			refobj.refgroup = group;
 		}
@@ -310,7 +310,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 				var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldid).val();
 				if (field) {
 					content += ' |' + fieldid + '=';
-					content += $.trim(field);
+					content += field.trim();
 				}
 			}
 		}
@@ -323,7 +323,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 		if (field) {
 			content += ' |' + fieldname + '=';
-			content += $.trim(field);
+			content += field.trim();
 		}
 	}
 	if ($('#cite-form-status').val() !== 'closed') {
@@ -335,7 +335,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 			var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 			if (field) {
 				content += ' |' + fieldname + '=';
-				content += $.trim(field);
+				content += field.trim();
 			}
 		}
 	}
@@ -680,7 +680,7 @@ CiteTB.autoFill = function (data, template, type) {
 			$('.' + cl + 'first-incr-1').val(data.authors[0][1]);
 			elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
-				$(elemid).click();
+				$(elemid).trigger('click');
 				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
 				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1]);
 			}
@@ -697,7 +697,7 @@ CiteTB.autoFill = function (data, template, type) {
 			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '));
 			elemid = '#cite-incr-' + template + '-' + group;
 			for (var i = 2; i < data.authors.length + 1; i++) {
-				$(elemid).click();
+				$(elemid).trigger('click');
 				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
 			}
 		} else if ($('.' + cl + 'last1').length != 0) {
