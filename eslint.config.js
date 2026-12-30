@@ -20,7 +20,6 @@ module.exports = defineConfig([
 			eqeqeq: 'off',
 			'key-spacing': 'off',
 			'max-len': 'off',
-			'mediawiki/class-doc': 'off',
 			'new-cap': 'off',
 			'no-implicit-globals': 'off',
 			'no-jquery/no-global-selector': 'off',
