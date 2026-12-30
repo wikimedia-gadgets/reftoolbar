@@ -242,23 +242,25 @@ new citeErrorCheck({
 new citeErrorCheck({
 		'type': 'reflist', 'testname': 'undefined', 'desc': 'cite-undefined-desc',
 		'func': function (reflist) {
-			var errors = [];
-			var longrefs = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag && reflist[i].refname) {
-					longrefs.push(reflist[i].refname);
+			// Keep one entry per group and name. A definition wins even if it comes later.
+			const refs = new Map();
+			for (const ref of reflist) {
+				if (!ref.refname) {
+					continue;
+				}
+				const key = JSON.stringify([ref.refgroup || '', ref.refname]);
+				if (!ref.shorttag || !refs.has(key)) {
+					refs.set(key, ref);
 				}
 			}
-			for (var j = 0; i < reflist.length; j++) {
-				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
-					errors.push(reflist[i].refname);
+			const errors = [];
+			for (const ref of refs.values()) {
+				if (ref.shorttag) {
+					const name = ref.refgroup ? ref.refname + ' (' + ref.refgroup + ')' : ref.refname;
+					errors.push({ msg: 'cite-undefined-error', err: name });
 				}
 			}
-			ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-undefined-error', 'err': errors[j]});
-			}
-			return ret;
+			return errors;
 		}
 	}
 );
