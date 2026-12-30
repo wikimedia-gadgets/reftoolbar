@@ -192,77 +192,77 @@ new citeTemplate('cite journal', 'journal',
 	]);
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'samecontent', 'desc': 'cite-samecontent-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var refs2 = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag) {
-					if (refs2.includes(reflist[i].content)) {
-						if (!errors.includes(reflist[i].content)) {
-							errors.push(reflist[i].content);
-						}
-					} else {
-						refs2.push(reflist[i].content);
+	'type': 'reflist', 'testname': 'samecontent', 'desc': 'cite-samecontent-desc',
+	'func': function (reflist) {
+		var errors = [];
+		var refs2 = [];
+		for (var i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag) {
+				if (refs2.includes(reflist[i].content)) {
+					if (!errors.includes(reflist[i].content)) {
+						errors.push(reflist[i].content);
 					}
+				} else {
+					refs2.push(reflist[i].content);
 				}
 			}
-			const ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-samecontent-error', 'err': errors[j]});
-			}
-			return ret;
 		}
+		const ret = [];
+		for (var j = 0; j < errors.length; j++) {
+			ret.push({'msg': 'cite-samecontent-error', 'err': errors[j]});
+		}
+		return ret;
 	}
+}
 );
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'repeated', 'desc': 'cite-repeated-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var refs2 = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag && reflist[i].refname) {
-					if (refs2.includes(reflist[i].refname)) {
-						if (!errors.includes(reflist[i].refname)) {
-							errors.push(reflist[i].refname);
-						}
-					} else {
-						refs2.push(reflist[i].refname);
+	'type': 'reflist', 'testname': 'repeated', 'desc': 'cite-repeated-desc',
+	'func': function (reflist) {
+		var errors = [];
+		var refs2 = [];
+		for (var i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag && reflist[i].refname) {
+				if (refs2.includes(reflist[i].refname)) {
+					if (!errors.includes(reflist[i].refname)) {
+						errors.push(reflist[i].refname);
 					}
+				} else {
+					refs2.push(reflist[i].refname);
 				}
 			}
-			const ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-repeated-error', 'err': errors[j]});
-			}
-			return ret;
 		}
+		const ret = [];
+		for (var j = 0; j < errors.length; j++) {
+			ret.push({'msg': 'cite-repeated-error', 'err': errors[j]});
+		}
+		return ret;
 	}
+}
 );
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'undefined', 'desc': 'cite-undefined-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var longrefs = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag && reflist[i].refname) {
-					longrefs.push(reflist[i].refname);
-				}
+	'type': 'reflist', 'testname': 'undefined', 'desc': 'cite-undefined-desc',
+	'func': function (reflist) {
+		var errors = [];
+		var longrefs = [];
+		for (var i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag && reflist[i].refname) {
+				longrefs.push(reflist[i].refname);
 			}
-			for (var j = 0; i < reflist.length; j++) {
-				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
-					errors.push(reflist[i].refname);
-				}
-			}
-			const ret = [];
-			for (const err of errors) {
-				ret.push({'msg': 'cite-undefined-error', 'err': err});
-			}
-			return ret;
 		}
+		for (var j = 0; i < reflist.length; j++) {
+			if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
+				errors.push(reflist[i].refname);
+			}
+		}
+		const ret = [];
+		for (const err of errors) {
+			ret.push({'msg': 'cite-undefined-error', 'err': err});
+		}
+		return ret;
 	}
+}
 );
 
 CiteTB.init();
