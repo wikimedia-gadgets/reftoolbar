@@ -41,7 +41,6 @@ module.exports = defineConfig([
 			'no-undef': 'off',
 			'no-unused-vars': 'off',
 			'no-use-before-define': 'off',
-			'no-useless-escape': 'off',
 			'no-var': 'off',
 			'object-curly-spacing': 'off',
 			'prefer-arrow-callback': 'off',

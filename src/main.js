@@ -370,7 +370,7 @@ CiteTB.loadRefs = function () {
 // Function that actually loads the list from the page text
 CiteTB.loadRefsInternal = function (text) {
 	// What this does:             extract first name/group                                     extract second name/group                                          shorttag   inner content
-	var refsregex = /< *ref(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"\/\>]*?)) *)? *(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"\/\>]*?)) *)? *(?:\/ *>|>((?:.|\n)*?)< *\/ *ref *>)/gim;
+	var refsregex = /< *ref(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"/>]*?)) *)? *(?: +(name|group) *= *(?:"([^"]*?)"|'([^']*?)'|([^ '"/>]*?)) *)? *(?:\/ *>|>((?:.|\n)*?)< *\/ *ref *>)/gim;
 	// This should work regardless of the quoting used for names/groups and for linebreaks in the inner content
 	while (true) {
 		var ref = refsregex.exec(text);
@@ -611,7 +611,7 @@ CiteTB.initAutofill = function () {
 		return false;
 	}
 	var elemid = $lookup.attr('id');
-	var res = /^cite\-auto\-(.*?)\-(.*)\-(.*)$/.exec(elemid);
+	var res = /^cite-auto-(.*?)-(.*)-(.*)$/.exec(elemid);
 	var tem = res[1];
 	var field = res[2];
 	var autotype = res[3];
@@ -792,7 +792,7 @@ CiteTB.incrementFields = function () {
 	$(this).prev().css('width', '100%');
 	$(this).detach();
 	var elemid = $(this).attr('id');
-	var res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
+	var res = /^cite-incr-(.*?)-(.*)$/.exec(elemid);
 	group = res[2];
 	increments = template.incrementables[group];
 	fields = increments.fields;
@@ -808,7 +808,7 @@ CiteTB.incrementFields = function () {
 // fill the accessdate param with the current date
 CiteTB.fillAccessdate = function () {
 	var elemid = $(this).attr('id');
-	var res = /^cite\-date\-(.*?)\-(.*)$/.exec(elemid);
+	var res = /^cite-date-(.*?)-(.*)$/.exec(elemid);
 	var id = res[1];
 	var field = res[2];
 	var DT = new Date();
@@ -858,7 +858,7 @@ CiteTB.formatDate = function (DT, useday, usemonth) {
 		datestr = datestr.replace('<monthname>', '');
 	}
 	datestr = datestr.replace('<year>', DT.getUTCFullYear().toString());
-	return datestr.replace(/^[ \/\-\,\.]*(.*?)[ \/\-\,\.]*$/g, "$1"); // Cleanup any dangling spaces or connectors that might result from omitting date/month
+	return datestr.replace(/^[ /\-,.]*(.*?)[ /\-,.]*$/g, "$1"); // Cleanup any dangling spaces or connectors that might result from omitting date/month
 };
 
 // Function called after the ref list is loaded, to actually set the contents of the named ref dialog
@@ -1008,8 +1008,8 @@ CiteTB.resetForm = function () {
 // STRING UTILITY FUNCTIONS
 // Returns a string quoted as necessary for name/group attributes
 CiteTB.getQuotedString = function (s) {
-	var sq = /\'/.test(s); // single quotes
-	var dq = /\"/.test(s); // double quotes
+	var sq = /'/.test(s); // single quotes
+	var dq = /"/.test(s); // double quotes
 	if (!sq && !dq) { // Always quotes for non-latin alphabet
 		return '"' + s + '"';
 	} else if (!dq) { // Can use double quotes
@@ -1017,7 +1017,7 @@ CiteTB.getQuotedString = function (s) {
 	} else if (!sq) { // Can use single quotes
 		return "'" + s + "'";
 	} else { // Has double and single quotes
-		s = s.replace(/\"/g, '\'');
+		s = s.replace(/"/g, '\'');
 		return '"' + s + '"';
 	}
 };
@@ -1031,7 +1031,7 @@ CiteTB.fixStr = function (s) {
 
 // Escape spaces and quotes for use in HTML classes/ids
 CiteTB.escStr = function (s) {
-	return s.replace(' ', '-').replace("'", "\'").replace('"', '\"');
+	return s.replace(' ', '-');
 };
 
 // MISC FUNCTIONS
