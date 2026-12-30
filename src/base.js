@@ -121,7 +121,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				label.append(tooltip);
 			}
 			var style = 'text-align:right; width:20%;';
-			if (i % 2 == 1) {
+			if (i % 2 === 1) {
 				style += ' padding-left:1em;';
 			} else {
 				tr = $('<tr />');
@@ -135,7 +135,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				td2.append(ad);
 			}
 			tr.append(td2);
-			if (i % 2 == 0) {
+			if (i % 2 === 0) {
 				trs.push(tr);
 			}
 		}

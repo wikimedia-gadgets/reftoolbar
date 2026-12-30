@@ -662,7 +662,7 @@ CiteTB.autoFill = function (data, template, type) {
 	$('.' + cl + 'title').val(data.title);
 	// Fill in authors
 	if (data.authors && data.authors.length > 0) {
-		if ($('.' + cl + 'last-incr-1').length != 0) {
+		if ($('.' + cl + 'last-incr-1').length !== 0) {
 			const classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
 			let group = false;
 			const patt = /cite-[^-]*?-incr-(.*)/;
@@ -680,7 +680,7 @@ CiteTB.autoFill = function (data, template, type) {
 				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
 				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1]);
 			}
-		} else if ($('.' + cl + 'author-incr-1').length != 0) {
+		} else if ($('.' + cl + 'author-incr-1').length !== 0) {
 			const classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
 			let group = false;
 			const patt = /cite-[^-]*?-incr-(.*)/;
@@ -696,7 +696,7 @@ CiteTB.autoFill = function (data, template, type) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
 			}
-		} else if ($('.' + cl + 'last1').length != 0) {
+		} else if ($('.' + cl + 'last1').length !== 0) {
 			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				if ($('.' + cl + 'last' + (i + 1)).length) {
 					$('.' + cl + 'last' + (i + 1)).val(data.authors[i][0]);
@@ -811,10 +811,10 @@ CiteTB.fillAccessdate = function () {
 };
 
 CiteTB.formatDate = function (DT, useday, usemonth) {
-	if (typeof useday == "undefined") {
+	if (typeof useday === "undefined") {
 		useday = true;
 	}
-	if (typeof usemonth == "undefined") {
+	if (typeof usemonth === "undefined") {
 		usemonth = true;
 	}
 	var datestr = CiteTB.getOption('date format');
@@ -921,7 +921,7 @@ CiteTB.nrefParseClick = function () {
 	}
 	$('#cite-nref-parse').hide();
 	for (var i = 0; i < CiteTB.mainRefList.length; i++) {
-		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname == choice) {
+		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname === choice) {
 			CiteTB.parse(CiteTB.mainRefList[i].content, CiteTB.fillNrefPreview);
 			return false;
 		}
@@ -932,7 +932,7 @@ CiteTB.nrefParseClick = function () {
 CiteTB.lastnamedrefchoice = '';
 CiteTB.namedRefSelectClick = function () {
 	var choice = $("#cite-namedref-select").val();
-	if (CiteTB.lastnamedrefchoice == choice) {
+	if (CiteTB.lastnamedrefchoice === choice) {
 		return;
 	}
 	CiteTB.lastnamedrefchoice = choice;
@@ -945,7 +945,7 @@ CiteTB.namedRefSelectClick = function () {
 		return;
 	}
 	for (var i = 0; i < CiteTB.mainRefList.length; i++) {
-		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname == choice) {
+		if (!CiteTB.mainRefList[i].shorttag && CiteTB.mainRefList[i].refname === choice) {
 			$('#cite-nref-preview-label').show();
 			$('#cite-namedref-preview').text(CiteTB.mainRefList[i].content);
 			if (CiteTB.getOption('autoparse')) {
