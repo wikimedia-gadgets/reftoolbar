@@ -1,7 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { execFileSync } = require('node:child_process');
+const { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const { Mwn } = require('mwn');
@@ -77,6 +79,7 @@ for (const site of [enwiki, testwiki]) {
 		assert.equal(request.method, 'get');
 		assert.equal(request.headers.Authorization, undefined);
 		assert.equal(params.meta, undefined);
+		assert.equal(params.rvprop, 'content|comment');
 		assert.deepEqual(params.titles.split('|').sort(), pages.map((p) => p.title).sort());
 	});
 }
@@ -102,9 +105,60 @@ test('saves only changed pages with OAuth and the loader last', async (t) => {
 		assert.equal(params.assert, 'user');
 		if (params.action === 'edit') {
 			assert.equal(params.nocreate, '1');
-			assert.match(params.summary, /^Deploying from commit [a-f0-9]{40}$/);
+			assert.match(params.summary, /^Repo at [a-f0-9]+: .+/);
 		}
 	}
+});
+
+test('summaries list only new commits for each page in chronological order', async (t) => {
+	const { calls, pages } = mockWiki(t);
+	const dir = mkdtempSync(path.join(tmpdir(), 'reftoolbar-'));
+	const env = process.env;
+	t.after(() => {
+		process.env = env;
+		rmSync(dir, { recursive: true, force: true });
+	});
+	// Give the deployment script a known history even in a shallow CI checkout.
+	function git(...args) {
+		return execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+	}
+	git('init', '--quiet');
+	process.env = { ...env, GIT_DIR: path.join(dir, '.git'), GIT_WORK_TREE: dir };
+	// eslint-disable-next-line security/detect-non-literal-fs-filename -- Private temporary repository.
+	mkdirSync(path.join(dir, 'src'));
+	function commit(file, message) {
+		// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed fixture files.
+		writeFileSync(path.join(dir, 'src', file), message);
+		git('add', 'src');
+		git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+			'-c', 'commit.gpgSign=false', 'commit', '-qm', message);
+		return git('rev-parse', '--short', 'HEAD');
+	}
+	const initial = commit('loader.js', 'Already deployed');
+	const base = commit('base.js', 'Original base');
+	const imported = 'Imported configuration\n\nWiki-Revision: https://example.org/?oldid=123';
+	commit('config.js', imported);
+	commit('config.js', 'Add a field');
+	commit('loader.js', 'loader: Load earlier.');
+	commit('base.js', 'Update base');
+	commit('config.js', 'Fix a label');
+	commit('loader.js', 'Check the editor');
+	commit('main.js', '📝'.repeat(510));
+	const head = git('rev-parse', '--short', 'HEAD');
+	pages[0].revisions[0].comment = `Repo at ${initial}: Already deployed`;
+	pages[1].revisions[0].comment = `Repo at ${base}: Original base`;
+	pages[2].revisions[0].comment = 'Repo at deadbeef: Unavailable commit';
+	pages[3].revisions[0].slots.main.content = imported;
+	for (const p of pages.slice(0, 3)) {
+		p.revisions[0].slots.main.content = '// old version';
+	}
+	await deploy(options);
+	const summaries = calls.filter((c) => c.params.action === 'edit').map((c) => c.params.summary);
+	assert.equal(summaries[0], `Repo at ${head}: Update base`);
+	assert.equal(summaries[1], `Repo at ${head}: Add a field; Fix a label`);
+	assert.match(summaries[2], /^Repo at [a-f0-9]+: 📝+…$/u);
+	assert.equal(Array.from(summaries[2]).length, 500);
+	assert.equal(summaries[3], `Repo at ${head}: Load earlier; Check the editor`);
 });
 
 test('local bot password login permits a loader update on testwiki', async (t) => {
@@ -127,6 +181,8 @@ test('overwrites direct edits on a custom wiki', async (t) => {
 	const site = 'http://localhost:4000/api.php';
 	const revision = pages[0].revisions[0];
 	const loader = revision.slots.main.content;
+	const head = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
+	revision.comment = `Repo at ${head}: Previous deployment`;
 	revision.slots.main.content = '// manual change';
 	await deploy({ ...options, site });
 	assert.ok(calls.every((c) => c.request.url === site));
@@ -134,6 +190,7 @@ test('overwrites direct edits on a custom wiki', async (t) => {
 	assert.equal(edits.length, 1);
 	assert.equal(edits[0].params.title, pages[0].title);
 	assert.equal(edits[0].params.text, loader.trimEnd());
+	assert.equal(edits[0].params.summary, `Repo at ${head}: sync with GitHub`);
 });
 
 test('warnings and missing pages abort before writes', async (t) => {
