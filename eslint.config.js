@@ -20,7 +20,6 @@ module.exports = defineConfig([
 			'dot-notation': 'off',
 			'eol-last': 'off',
 			eqeqeq: 'off',
-			indent: 'off',
 			'jsdoc/check-tag-names': 'off',
 			'key-spacing': 'off',
 			'max-len': 'off',
