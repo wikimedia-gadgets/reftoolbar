@@ -11,26 +11,30 @@ if (window.CiteTB === undefined) {
 }
 
 // Object for cite templates
-window.citeTemplate = function (templatename, shortform, basicfields, expandedfields) {
-	// Properties
-	this.templatename = templatename; // The template name - "cite web", "cite book", etc.
-	this.shortform = shortform; // A short form, used for the dropdown box
-	this.basic = basicfields; // Basic fields - author, title, publisher...
-	// Less common - quote, archiveurl - should be everything the template supports minus the basic ones
-	this.extra = expandedfields;
+window.citeTemplate = class CiteTemplate {
+	constructor(templatename, shortform, basicfields, expandedfields) {
+		// Properties
+		this.templatename = templatename; // The template name - "cite web", "cite book", etc.
+		this.shortform = shortform; // A short form, used for the dropdown box
+		this.basic = basicfields; // Basic fields - author, title, publisher...
+		// Less common - quote, archiveurl - should be everything the template supports minus the basic ones
+		this.extra = expandedfields;
 
-	this.incrementables = {};
+		this.incrementables = {};
 
-	// Add it to the list
-	CiteTB.Templates[this.templatename] = this;
-	// Methods
-	this.makeFormInner = function (fields, incrsetup) {
+		// Add it to the list
+		CiteTB.Templates[this.templatename] = this;
+	}
+
+	makeFormInner(fields, incrsetup) {
 		var i = 0;
 		var trs = [];
-		var autofills = []
+		var autofills = [];
+		let im;
 		for (i = 0; i < fields.length; i++) {
 			var fieldobj = fields[i];
-			var field = labelfield = fieldobj.field;
+			var field = fieldobj.field;
+			let labelfield = field;
 			var ad = false;
 			if (incrsetup && fieldobj.increment_group) {
 				field = fieldobj.field.replace('<N>', '1');
@@ -51,7 +55,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				}
 			} else if (fieldobj.increment_group) {
 				// Adding a new row
-				incrval = this.incrementables[fieldobj.increment_group].val;
+				const incrval = this.incrementables[fieldobj.increment_group].val;
 				field = fieldobj.field.replace('<N>', incrval.toString());
 				labelfield = fieldobj.field.replace('<N>', '');
 			}
@@ -101,7 +105,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 			input.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-' + field);
 			if (fieldobj.autofillprop) {
-				classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop
+				let classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
 					input.addClass('cite-' + CiteTB.escStr(this.shortform) + '-incr-' + fieldobj.increment_group);
 					classname += '-' + this.incrementables[fieldobj.increment_group].val.toString();
@@ -133,7 +137,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 		}
 		var needsetup = false;
-		for (g in this.incrementables) {
+		for (const g in this.incrementables) {
 			if (!this.incrementables[g].setup) {
 				needsetup = true;
 				$(document).on('click', '#cite-incr-' + CiteTB.escStr(this.shortform) + '-' + g, CiteTB.incrementFields);
@@ -150,13 +154,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	}
 
 	// gives a little bit of HTML so the open form can be identified
-	this.getInitial = function () {
+	getInitial() {
 		var hidden = '<input type="hidden" class="cite-template" value="' + this.templatename + '"/>';
 		return hidden;
 	}
 
 	// makes the form used in the dialog boxes
-	this.getForm = function () {
+	getForm() {
 		var main = $("<div class='cite-form-container' />");
 		var form1 = $('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
 		var i = 0;
@@ -211,7 +215,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 
 		return main;
 	}
-}
+};
 
 /* Class for error checks
     FIXME: DOCS OUT OF DATE
@@ -229,11 +233,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
    desc - A short description of the test
 */
 
-window.citeErrorCheck = function (obj) {
-	this.obj = obj
-	CiteTB.ErrorChecks[this.obj.testname] = this;
+window.citeErrorCheck = class CiteErrorCheck {
+	constructor(obj) {
+		this.obj = obj;
+		CiteTB.ErrorChecks[obj.testname] = this;
+	}
 
-	this.run = function () {
+	run() {
 		var errors = [];
 		switch (this.obj['type']) {
 			case "refcheck":
@@ -259,7 +265,7 @@ window.citeErrorCheck = function (obj) {
 		return errors;
 	}
 
-	this.getRow = function () {
+	getRow() {
 		var row = $("<li />");
 		var check = $("<input type='checkbox' name='cite-err-test' />");
 		check.attr('value', this.obj.testname);
