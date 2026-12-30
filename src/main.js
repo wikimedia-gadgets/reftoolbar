@@ -268,7 +268,7 @@ CiteTB.init = function () {
 };
 
 // Load local data - messages, cite templates, etc.
-$(document).ready(function () {
+$(function () {
 	mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
 });
 
