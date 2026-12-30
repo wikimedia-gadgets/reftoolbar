@@ -1072,7 +1072,7 @@ CiteTB.displayErrors = function (errors) {
 	for (var e in errors) {
 		var err = errors[e];
 		tr = $('<tr style="width:100%;" />');
-		var td1 = $('<td style="border: 1px solid black; margin:1.5px; width:60%" />').html(err.err);
+		var td1 = $('<td style="border: 1px solid black; margin:1.5px; width:60%" />').text(err.err);
 		var td2 = $('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(mw.messages.get(err.msg));
 		tr.append(td1).append(td2);
 		table.append(tr);
