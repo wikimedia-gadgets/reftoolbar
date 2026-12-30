@@ -37,8 +37,12 @@ CiteTB.Options = {
 	"expandtemplates": false
 };
 
+// The constructors register each instance on CiteTB.
+const addTemplate = (...args) => new citeTemplate(...args);
+const addErrorCheck = (options) => new citeErrorCheck(options);
+
 // Cite template definitions
-new citeTemplate('cite web', 'web',
+addTemplate('cite web', 'web',
 	[ // Basic fields
 		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
 		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
@@ -71,7 +75,7 @@ new citeTemplate('cite web', 'web',
 		{"field": "trans-title"},
 	]);
 
-new citeTemplate('cite news', 'news',
+addTemplate('cite news', 'news',
 	[ // Basic fields
 		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
 		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
@@ -107,7 +111,7 @@ new citeTemplate('cite news', 'news',
 		{"field": "trans-title"}
 	]);
 
-new citeTemplate('cite book', 'book',
+addTemplate('cite book', 'book',
 	[ // Basic fields
 		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
 		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
@@ -144,7 +148,7 @@ new citeTemplate('cite book', 'book',
 		{"field": "trans-title"}
 	]);
 
-new citeTemplate('cite journal', 'journal',
+addTemplate('cite journal', 'journal',
 	[ // Basic fields
 		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
 		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
@@ -189,7 +193,7 @@ new citeTemplate('cite journal', 'journal',
 		{"field": "url-status", "tooltip": "cite-urlstatus-tooltip"}
 	]);
 
-new citeErrorCheck({
+addErrorCheck({
 		'type': 'reflist', 'testname': 'samecontent', 'desc': 'cite-samecontent-desc',
 		'func': function (reflist) {
 			var errors = [];
@@ -214,7 +218,7 @@ new citeErrorCheck({
 	}
 );
 
-new citeErrorCheck({
+addErrorCheck({
 		'type': 'reflist', 'testname': 'repeated', 'desc': 'cite-repeated-desc',
 		'func': function (reflist) {
 			var errors = [];
@@ -239,7 +243,7 @@ new citeErrorCheck({
 	}
 );
 
-new citeErrorCheck({
+addErrorCheck({
 		'type': 'reflist', 'testname': 'undefined', 'desc': 'cite-undefined-desc',
 		'func': function (reflist) {
 			var errors = [];
