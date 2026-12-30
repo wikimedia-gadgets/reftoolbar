@@ -54,7 +54,9 @@ CiteTB.init = function () {
 	if (typeof $('div[rel=cites]')[0] !== 'undefined') { // Mystery IE bug workaround
 		return;
 	}
+	// Deprecated: use mw.hook('reftoolbar.ready') instead.
 	$('head').trigger('reftoolbarbase');
+	mw.hook('reftoolbar.ready').fire(CiteTB);
 	var $target = $('#wpTextbox1');
 	var temlist = {};
 	for (var t in CiteTB.Templates) {

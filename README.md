@@ -16,6 +16,16 @@ Each script corresponds to one MediaWiki page. There is no build step.
 
 [RefToolbar 1.0](https://en.wikipedia.org/wiki/MediaWiki:RefToolbarLegacy.js) is maintained separately on-wiki.
 
+## Customization
+
+The `reftoolbar.ready` hook fires after site configuration and before the toolbar is built. It replaces the deprecated jQuery `reftoolbarbase` event.
+
+```js
+mw.hook('reftoolbar.ready').add((CiteTB) => {
+	CiteTB.UserOptions.autoparse = false;
+});
+```
+
 ## History
 
 The initial Git history comes from the five English Wikipedia pages above. Each imported commit links to its source revision in the `Wiki-Revision` trailer. The imported email addresses are synthetic. [`.mailmap`](.mailmap) associates known wiki accounts with their public Git identities.
