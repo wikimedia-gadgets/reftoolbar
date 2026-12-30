@@ -626,7 +626,7 @@ CiteTB.initAutofill = function () {
 	// Citoid expects minimally encoded input, so do some speculative decoding here to avoid
 	// 404 fetches. https://phabricator.wikimedia.org/T146539
 	id = CiteTB.safeDecodeURIComponent(id);
-	var $loading = $('<img />').attr({
+	var $loading = $("<img>").attr({
 		src: 'https://upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif',
 		alt: mw.messages.get('cite-loading'),
 		title: mw.messages.get('cite-loading'),
@@ -876,21 +876,21 @@ CiteTB.setupNamedRefs = function () {
 		stuff.html(mw.messages.get('cite-no-namedrefs'));
 	} else {
 		stuff.html(mw.messages.get('cite-namedrefs-intro'));
-		var select = $('<select id="cite-namedref-select">');
-		select.append($('<option value="" />').text(mw.messages.get('cite-named-refs-dropdown')));
+		var select = $('<select>').attr({ id: 'cite-namedref-select' });
+		select.append($('<option>').attr({ value: '' }).text(mw.messages.get('cite-named-refs-dropdown')));
 		for (i = 0; i < names.length; i++) {
-			select.append($('<option />').text(names[i].refname));
+			select.append($("<option>").text(names[i].refname));
 		}
 		stuff.after(select);
 		select.before('<br />');
-		var prevlabel = $('<div id="cite-nref-preview-label" style="display:none;" />').html(mw.messages.get('cite-raw-preview'));
+		var prevlabel = $('<div>').attr({ id: 'cite-nref-preview-label', style: 'display:none;' }).html(mw.messages.get('cite-raw-preview'));
 		select.after(prevlabel);
 		prevlabel.before("<br /><br />");
 		prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
-		var parselabel = $('<span id="cite-parsed-label" style="display:none;" />').html(mw.messages.get('cite-parsed-label'));
+		var parselabel = $('<span>').attr({ id: 'cite-parsed-label', style: 'display:none;' }).html(mw.messages.get('cite-parsed-label'));
 		$('#cite-namedref-preview').after(parselabel);
 		parselabel.after('<div id="cite-namedref-parsed" style="padding-bottom:0.5em; font-size:110%" />');
-		var link = $('<a href="#" id="cite-nref-parse" style="margin:0 1em 0 1em; display:none; color:darkblue" />');
+		var link = $('<a>').attr({ href: '#', id: 'cite-nref-parse', style: 'margin:0 1em 0 1em; display:none; color:darkblue' });
 		link.html(mw.messages.get('cite-form-parse'));
 		$('#cite-namedref-parsed').after(link);
 
@@ -901,8 +901,8 @@ CiteTB.setupNamedRefs = function () {
 
 // Function to get the errorcheck form HTML
 CiteTB.setupErrorCheck = function () {
-	var form = $('<div id="cite-errorcheck-heading" />').html(mw.messages.get('cite-errorcheck-heading'));
-	var ul = $("<ul id='cite-errcheck-list' />");
+	var form = $('<div>').attr({ id: 'cite-errorcheck-heading' }).html(mw.messages.get('cite-errorcheck-heading'));
+	var ul = $('<ul>').attr({ id: 'cite-errcheck-list' });
 	var test;
 	for (var t in CiteTB.ErrorChecks) {
 		test = CiteTB.ErrorChecks[t];
@@ -1045,15 +1045,15 @@ CiteTB.getOpenTemplate = function () {
 // Display the report for the error checks
 CiteTB.displayErrors = function (errors) {
 	$('#cite-err-report').remove();
-	var table = $('<table id="cite-err-report" style="width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em" />');
+	var table = $('<table>').attr({ id: 'cite-err-report', style: 'width:100%; border:1px solid #A9A9A9; background-color:#FFEFD5; padding:0.25em; margin-top:0.5em' });
 	$('#editpage-copywarn').before(table);
 	var tr;
-	var tr1 = $('<tr style="width:100%" />');
-	var th1 = $('<th style="width:60%; font-size:110%" />').html(mw.messages.get('cite-err-report-heading'));
-	var th2 = $('<th style="text-align:right; width:40%" />');
-	var im = $('<img />').attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
+	var tr1 = $('<tr>').attr({ style: 'width:100%' });
+	var th1 = $('<th>').attr({ style: 'width:60%; font-size:110%' }).html(mw.messages.get('cite-err-report-heading'));
+	var th2 = $('<th>').attr({ style: 'text-align:right; width:40%' });
+	var im = $("<img>").attr('src', '//thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gtk-stop.svg/20px-Gtk-stop.svg.png');
 	im.attr('alt', mw.messages.get('cite-err-report-close')).attr('title', mw.messages.get('cite-err-report-close'));
-	var ad = $('<a id="cite-err-check-close" />').attr('href', '#');
+	var ad = $('<a>').attr({ id: 'cite-err-check-close' }).attr('href', '#');
 	ad.append(im);
 	th2.append(ad);
 	tr1.append(th1).append(th2);
@@ -1062,8 +1062,8 @@ CiteTB.displayErrors = function (errors) {
 		$('#cite-err-report').remove();
 	});
 	if (errors.length === 0) {
-		tr = $('<tr style="width:100%;" />');
-		var td = $('<td style="text-align:center; margin:1.5px;" />').html(mw.messages.get('cite-err-report-empty'));
+		tr = $('<tr>').attr({ style: 'width:100%;' });
+		var td = $('<td>').attr({ style: 'text-align:center; margin:1.5px;' }).html(mw.messages.get('cite-err-report-empty'));
 		tr.append(td);
 		table.append(tr);
 
@@ -1071,9 +1071,9 @@ CiteTB.displayErrors = function (errors) {
 	}
 	for (var e in errors) {
 		var err = errors[e];
-		tr = $('<tr style="width:100%;" />');
-		var td1 = $('<td style="border: 1px solid black; margin:1.5px; width:60%" />').html(err.err);
-		var td2 = $('<td style="border: 1px solid black; margin:1.5px; width:40%" />').html(mw.messages.get(err.msg));
+		tr = $('<tr>').attr({ style: 'width:100%;' });
+		var td1 = $('<td>').attr({ style: 'border: 1px solid black; margin:1.5px; width:60%' }).html(err.err);
+		var td2 = $('<td>').attr({ style: 'border: 1px solid black; margin:1.5px; width:40%' }).html(mw.messages.get(err.msg));
 		tr.append(td1).append(td2);
 		table.append(tr);
 	}
