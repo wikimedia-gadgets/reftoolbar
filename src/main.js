@@ -178,12 +178,16 @@ CiteTB.init = function () {
 		}
 	};
 
+	// WikiEditor creates dialogs on first use, possibly after the other dialog loaded the refs.
 	const defaultdialogs = {
 		'cite-toolbar-errorcheck': {
 			title: mw.message('cite-errorcheck-label'),
 			id: 'citetoolbar-errorcheck',
 			resizeme: false,
 			init: function () {
+				if (CiteTB.refsLoaded) {
+					CiteTB.setupErrorCheck();
+				}
 			},
 			html: '<div id="cite-namedref-loading">' +
 				'<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />' +
@@ -217,6 +221,9 @@ CiteTB.init = function () {
 				'<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />' +
 				'&nbsp;' + mw.messages.get('cite-loading') + '</div>',
 			init: function () {
+				if (CiteTB.refsLoaded) {
+					CiteTB.setupNamedRefs();
+				}
 			},
 			dialog: {
 				width: 550,
@@ -359,10 +366,16 @@ CiteTB.getNamedRef = function (refname, forinsert) {
 
 // Function to load the ref list
 CiteTB.loadRefs = function () {
-	if (CiteTB.refsLoaded) {
+	if (CiteTB.refsLoaded || CiteTB.refsRequest) {
 		return;
 	}
-	CiteTB.getPageText(CiteTB.loadRefsInternal);
+	CiteTB.refsRequest = CiteTB.getPageText(CiteTB.loadRefsInternal);
+	// Section edits and template expansion fetch the text asynchronously.
+	if (CiteTB.refsRequest) {
+		CiteTB.refsRequest.always(() => {
+			CiteTB.refsRequest = null;
+		});
+	}
 };
 
 // Function that actually loads the list from the page text
@@ -422,7 +435,7 @@ CiteTB.parse = function (text, callback) {
 
 // Use the API to expand templates on some text
 CiteTB.expandtemplates = function (text, callback) {
-	$.post(mw.util.wikiScript('api'),
+	return $.post(mw.util.wikiScript('api'),
 		{ action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json' },
 		function (data) {
 			const restext = data.expandtemplates['*'];
@@ -446,7 +459,7 @@ CiteTB.getPageText = function (callback) {
 		if (CiteTB.getOption('expandtemplates')) {
 			postdata.rvexpandtemplates = '1';
 		}
-		$.get(mw.util.wikiScript('api'),
+		return $.get(mw.util.wikiScript('api'),
 			postdata,
 			function (data) {
 				const pagetext = data.query.pages[mw.config.get('wgArticleId').toString()].revisions[0]['*'];
@@ -456,7 +469,7 @@ CiteTB.getPageText = function (callback) {
 		);
 	} else {
 		if (CiteTB.getOption('expandtemplates')) {
-			CiteTB.expandtemplates($('#wpTextbox1').wikiEditor('getContents').text(), callback);
+			return CiteTB.expandtemplates($('#wpTextbox1').wikiEditor('getContents').text(), callback);
 		} else {
 			callback($('#wpTextbox1').wikiEditor('getContents').text());
 		}
