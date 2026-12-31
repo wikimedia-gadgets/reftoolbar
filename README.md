@@ -28,7 +28,19 @@ Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or newer. Run `npm 
 
 - `npm run lint` checks the gadget, deployment script and tests with ESLint.
 - `npm run lint:fix` applies automatic fixes.
-- `npm test` runs the offline deployment tests.
+- `npm test` runs the offline deployment and dev server tests.
+
+### Test on a wiki
+
+Temporarily add this to your `Special:MyPage/common.js` on the test wiki of your choice.
+
+```js
+mw.loader.load('http://localhost:5511');
+```
+
+Run `npm start` and refresh a wikitext edit page to test changes. The server combines all five local scripts on each request. Set `PORT` to change the port and update the URL above to match.
+
+For automatic switching, use the [local deployment settings](#publish-locally) for the same wiki and account, with permission to change preferences. `npm start` reads `.env` automatically. It disables RefToolbar on startup and enables it on Ctrl+C or SIGTERM, even if it was previously disabled. Without credentials, switch the gadget manually in `Special:Preferences`. Check there too if the server stops unexpectedly.
 
 ## Deployment
 
