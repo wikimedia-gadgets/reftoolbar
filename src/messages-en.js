@@ -113,5 +113,7 @@ mw.messages.set({
 	'cite-increment-alt': 'Add another', // Alt text for field increment button, not specific to a particular field
 });
 
-// Load configuration for site
-mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
+// Standalone imports on other wikis still need their local configuration.
+if (!window.refToolbarUseResourceLoader) {
+	mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
+}

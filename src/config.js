@@ -266,4 +266,6 @@ new citeErrorCheck({
 }
 );
 
-CiteTB.init();
+if (!window.refToolbarUseResourceLoader) {
+	CiteTB.init();
+}

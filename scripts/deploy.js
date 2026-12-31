@@ -12,9 +12,9 @@ const ENWIKI = 'https://en.wikipedia.org/w/api.php';
 // Publish the entry point last.
 const TARGETS = [
 	{ file: 'src/base.js', title: 'MediaWiki:Gadget-refToolbarBase.js' },
-	{ file: 'src/config.js', title: 'MediaWiki:RefToolbarConfig.js' },
-	{ file: 'src/messages-en.js', title: 'MediaWiki:RefToolbarMessages-en.js' },
-	{ file: 'src/main.js', title: 'MediaWiki:RefToolbar.js' },
+	{ file: 'src/config.js', title: 'MediaWiki:Gadget-refToolbarConfig.js' },
+	{ file: 'src/messages-en.js', title: 'MediaWiki:Gadget-refToolbarMessages-en.js' },
+	{ file: 'src/main.js', title: 'MediaWiki:Gadget-refToolbarMain.js' },
 	{ file: 'src/loader.js', title: 'MediaWiki:Gadget-refToolbar.js' }
 ];
 
