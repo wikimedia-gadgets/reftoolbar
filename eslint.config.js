@@ -18,7 +18,6 @@ module.exports = defineConfig([
 			'comma-dangle': 'off',
 			'dot-notation': 'off',
 			eqeqeq: 'off',
-			'key-spacing': 'off',
 			'max-len': 'off',
 			'new-cap': 'off',
 			'no-implicit-globals': 'off',
