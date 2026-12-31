@@ -105,6 +105,11 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			if (fieldobj.autofillprop) {
 				let classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
+					// Increment groups used by the built-in templates:
+					// * cite-web-incr-author
+					// * cite-news-incr-author
+					// * cite-book-incr-author
+					// * cite-journal-incr-author
 					input.addClass('cite-' + CiteTB.escStr(this.shortform) + '-incr-' + fieldobj.increment_group);
 					classname += '-' + this.incrementables[fieldobj.increment_group].val.toString();
 				}
