@@ -32,12 +32,14 @@ Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or newer. Run `npm 
 
 ### Preview changes
 
-Dry runs compare the same five scripts on each wiki. They ignore credentials and make only anonymous read requests.
+Dry runs compare the same five scripts on each wiki and show the proposed edit summaries. They ignore credentials and make only anonymous read requests.
 
 ```sh
 API_URL=https://test.wikipedia.org/w/api.php npm run deploy -- --dry-run
 API_URL=https://en.wikipedia.org/w/api.php npm run deploy -- --dry-run
 ```
+
+Each edit summary starts with `Repo at <short hash>:` and lists the non-merge commits that changed that file since the page’s last deployment. On the first deployment, the script uses the imported revision if it matches the page. If it cannot identify a starting point, it uses the latest commit for that file.
 
 ### Publish with Gadget Deploy
 

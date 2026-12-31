@@ -7,7 +7,6 @@ const { Mwn } = require('mwn');
 
 const ROOT = path.resolve(__dirname, '..');
 const REPO = 'https://github.com/wikimedia-gadgets/reftoolbar';
-const SUMMARY = 'Deploying from commit $1';
 const ENWIKI = 'https://en.wikipedia.org/w/api.php';
 
 // Publish the entry point last.
@@ -20,7 +19,36 @@ const TARGETS = [
 ];
 
 function git(...args) {
-	return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trimEnd();
+	return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: 'pipe' }).trimEnd();
+}
+
+function buildEditSummary(file, commit, { comment = '', slots }) {
+	const previous = comment.match(/^Repo at ([a-f0-9]{4,40}):/)?.[1];
+	// Fall back to the latest change to this file when we have no usable deployment marker.
+	let range = ['-1', commit];
+	if (previous) {
+		try {
+			git('merge-base', '--is-ancestor', previous, commit);
+			range = ['--reverse', previous + '..' + commit];
+		} catch {
+			// The previous commit may be missing or on a different branch.
+		}
+	} else {
+		// Before the first deployment the wiki may still have the imported version.
+		const imported = git('log', '-1', '--format=%H', '--grep=^Wiki-Revision:', commit, '--', file);
+		if (imported && git('show', imported + ':' + file) === slots.main.content.trimEnd()) {
+			range = ['--reverse', imported + '..' + commit];
+		}
+	}
+	const log = git('log', '--no-merges', '--format=%s', ...range, '--', file);
+	const messages = log.split('\n')
+		.map((subject) => subject.replace(/^\S+(?::| -) /, '').replace(/\.$/, ''))
+		.filter(Boolean);
+	const summary = `Repo at ${commit}: ${messages.join('; ') || 'sync with GitHub'}`;
+
+	// MediaWiki counts Unicode code points. String.slice() could split a surrogate pair.
+	const chars = Array.from(summary);
+	return chars.length > 500 ? chars.slice(0, 499).join('') + '…' : summary;
 }
 
 async function deploy({ site, accessToken, username, password, dryRun = false }) {
@@ -28,7 +56,7 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 		site ||= ENWIKI;
 	}
 
-	const commit = git('rev-parse', 'HEAD');
+	const commit = git('rev-parse', '--short', 'HEAD');
 	const targets = TARGETS.map((target) => {
 		// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed TARGETS list.
 		const text = readFileSync(path.join(ROOT, target.file), 'utf8').trimEnd();
@@ -55,7 +83,7 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 	const response = await bot.query({
 		prop: 'revisions',
 		titles: targets.map((target) => target.title),
-		rvprop: 'content',
+		rvprop: 'content|comment',
 		rvslots: 'main'
 	});
 
@@ -67,7 +95,8 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 	for (const target of targets) {
 		const { file, title, text } = target;
 		const page = response.query.pages.find((p) => p.title === title);
-		const slot = page?.revisions?.[0]?.slots?.main;
+		const revision = page?.revisions?.[0];
+		const slot = revision?.slots?.main;
 		if (slot?.contentmodel !== 'javascript' || typeof slot.content !== 'string') {
 			throw new Error('Missing or unreadable JavaScript page: ' + title);
 		}
@@ -75,8 +104,9 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 			console.log(`${title}: unchanged`);
 			continue;
 		}
-		console.log(`${file} -> ${title}`);
-		changes.push(target);
+		const summary = buildEditSummary(file, commit, revision);
+		console.log(`${file} -> ${title}: ${summary}`);
+		changes.push({ ...target, summary });
 	}
 
 	console.log(`${changes.length} page${changes.length === 1 ? '' : 's'} to update.`);
@@ -84,9 +114,9 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 		return;
 	}
 
-	for (const { title, text } of changes) {
+	for (const { title, text, summary } of changes) {
 		console.log(`Saving ${title} ...`);
-		const edit = await bot.save(title, text, SUMMARY.replace('$1', commit), { nocreate: true, bot: false });
+		const edit = await bot.save(title, text, summary, { nocreate: true, bot: false });
 		if (edit?.result !== 'Success') {
 			throw new Error('Could not confirm save of ' + title);
 		}

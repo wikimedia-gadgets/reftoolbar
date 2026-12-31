@@ -15,30 +15,19 @@ module.exports = defineConfig([
 		languageOptions: { sourceType: 'script' },
 		rules: {
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
-			'block-scoped-var': 'off',
 			'comma-dangle': 'off',
 			'dot-notation': 'off',
-			'eol-last': 'off',
 			eqeqeq: 'off',
-			indent: 'off',
-			'jsdoc/check-tag-names': 'off',
 			'max-len': 'off',
-			'mediawiki/class-doc': 'off',
-			'mediawiki/msg-doc': 'off',
 			'new-cap': 'off',
 			'no-implicit-globals': 'off',
 			'no-jquery/no-global-selector': 'off',
 			'no-jquery/no-jquery-ui': 'off',
 			'no-jquery/no-parse-html-literal': 'off',
-			'no-jquery/no-ready-shorthand': 'off',
 			'no-jquery/no-sizzle': 'off',
 			'no-jquery/variable-pattern': 'off',
-			'no-multi-spaces': 'off',
 			'no-new': 'off',
-			'no-redeclare': 'off',
 			'no-trailing-spaces': 'off',
-			'no-undef': 'off',
-			'no-unused-vars': 'off',
 			'no-use-before-define': 'off',
 			'no-useless-escape': 'off',
 			'no-var': 'off',
@@ -46,9 +35,7 @@ module.exports = defineConfig([
 			'prefer-arrow-callback': 'off',
 			'quote-props': 'off',
 			quotes: 'off',
-			semi: 'off',
-			'space-before-function-paren': 'off',
-			'spaced-comment': 'off'
+			'space-before-function-paren': 'off'
 		}
 	},
 	{
