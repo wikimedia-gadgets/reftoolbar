@@ -150,7 +150,10 @@ test('both dialogs share the pending request for the whole page during a section
 	});
 	const dialog = openDialog('namedrefs');
 	expect(dialog.find('select')).toHaveLength(0);
-	const check = openDialog('errorcheck').siblings('.cite-dialog-buttons').find('button').first();
+	const check = openDialog('errorcheck')
+		.siblings('.cite-dialog-buttons')
+		.find('button')
+		.first();
 	expect(check.prop('disabled')).toBe(true);
 	expect(get).toHaveBeenCalledTimes(1);
 	const revisions = [{ '*': '<ref name="source">From another section</ref>' }];

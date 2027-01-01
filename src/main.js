@@ -40,42 +40,101 @@ CiteTB.getOption = function (opt) {
 // Keep the styles with the script for wikis that import it directly.
 mw.util.addCSS(`
 .cite-dialog-overlay {
-	position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-	background: rgba(170, 170, 170, 0.3); z-index: 1001;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(170, 170, 170, 0.3);
+	z-index: 1001;
 }
+
 .cite-dialog {
-	position: fixed; z-index: 1002; left: 50%; top: 50%; transform: translate(-50%, -50%);
-	display: flex; flex-direction: column; overflow: auto;
-	box-sizing: border-box; max-width: 100vw; max-height: 100vh;
-	padding: 0.2em; border: 1px solid var(--border-color-base, #aaa); border-radius: 5px;
-	background: var(--background-color-base, #fff); color: var(--color-base, #222);
+	position: fixed;
+	z-index: 1002;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+	box-sizing: border-box;
+	max-width: 100vw;
+	max-height: 100vh;
+	padding: 0.2em;
+	border: 1px solid var(--border-color-base, #aaa);
+	border-radius: 5px;
+	background: var(--background-color-base, #fff);
+	color: var(--color-base, #222);
 	font: 0.8em sans-serif;
 }
+
 .cite-dialog-titlebar {
-	display: flex; align-items: center; justify-content: space-between;
-	padding: 0.4em 0.6em 0.4em 1em; border-radius: 4px; font-weight: bold;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.4em 0.6em 0.4em 1em;
+	border-radius: 4px;
+	font-weight: bold;
 	border: 1px solid var(--border-color-base, #aaa);
 	background: var(--background-color-interactive, #e6e6e6);
-	cursor: move; touch-action: none; user-select: none;
+	cursor: move;
+	touch-action: none;
+	user-select: none;
 }
+
 .cite-dialog-close {
-	background: transparent; border: 0; color: inherit; font: bold 20px/1 sans-serif; cursor: pointer;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	font: bold 20px/1 sans-serif;
+	cursor: pointer;
 }
-.cite-dialog-content { overflow: auto; padding: 0.5em 1em; flex: 1 1 auto; min-height: 0; }
-.cite-dialog input, .cite-dialog select { box-sizing: border-box; font: inherit; }
+
+.cite-dialog-content {
+	overflow: auto;
+	padding: 0.5em 1em;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.cite-dialog input,
+.cite-dialog select {
+	box-sizing: border-box;
+	font: inherit;
+}
+
 .cite-dialog-buttons {
-	display: flex; flex-wrap: wrap; justify-content: flex-end;
-	border-top: 1px solid var(--border-color-subtle, #aaa); padding: 0.5em 1em;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	border-top: 1px solid var(--border-color-subtle, #aaa);
+	padding: 0.5em 1em;
 }
+
 .cite-dialog-buttons button {
-	margin: 0.25em 0.2em; padding: 0.35em 0.8em; font: inherit; color: inherit;
+	margin: 0.25em 0.2em;
+	padding: 0.35em 0.8em;
+	font: inherit;
+	color: inherit;
 	background: var(--background-color-interactive-subtle, #f2f2f2);
-	border: 1px solid var(--border-color-base, #ccc); border-radius: 4px; cursor: pointer;
+	border: 1px solid var(--border-color-base, #ccc);
+	border-radius: 4px;
+	cursor: pointer;
 }
-.cite-dialog button:hover { background: var(--background-color-interactive, #ddd); }
+
+.cite-dialog button:hover {
+	background: var(--background-color-interactive, #ddd);
+}
+
 .cite-dialog-resize {
-	position: absolute; bottom: 3px; right: 3px; width: 14px; height: 14px;
-	cursor: se-resize; touch-action: none;
+	position: absolute;
+	bottom: 3px;
+	right: 3px;
+	width: 14px;
+	height: 14px;
+	cursor: se-resize;
+	touch-action: none;
 	background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px);
 	clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
@@ -99,25 +158,44 @@ CiteTB.Dialog = class {
 	constructor({ name, title, template, setup, buttons }) {
 		this.template = template;
 		const id = 'citetoolbar-' + name;
-		const $title = $('<div>').addClass('cite-dialog-titlebar').append(
-			$('<span>').attr('id', id + '-title').text(mw.msg(title)),
-			$('<button>').attr('type', 'button').addClass('cite-dialog-close').text('×')
-				.attr('aria-label', mw.msg('cite-err-report-close')).on('click', () => this.close())
-		);
+
+		const $title = $('<div>')
+			.addClass('cite-dialog-titlebar')
+			.append(
+				$('<span>').attr('id', id + '-title').text(mw.msg(title)),
+				$('<button>').attr('type', 'button')
+					.addClass('cite-dialog-close')
+					.text('×')
+					.attr('aria-label', mw.msg('cite-err-report-close'))
+					.on('click', () => this.close())
+			);
 		this.$content = $('<div>').addClass('cite-dialog-content').attr('id', id);
+
 		const $buttons = $('<div>').addClass('cite-dialog-buttons');
 		for (const message in buttons) {
-			$('<button>').attr('type', 'button').text(mw.msg(message))
-				.on('click', () => buttons[message](this)).appendTo($buttons);
+			$('<button>')
+				.attr('type', 'button')
+				.text(mw.msg(message))
+				.on('click', () => buttons[message](this))
+				.appendTo($buttons);
 		}
+
 		const $resize = $('<div>').addClass('cite-dialog-resize');
 		this.$dialog = $('<div>').addClass('cite-dialog')
-			.attr({ role: 'dialog', tabindex: -1, 'aria-labelledby': id + '-title' })
+			.attr({
+				role: 'dialog',
+				tabindex: -1,
+				'aria-labelledby': id + '-title'
+			})
 			.css('width', template ? 720 : 550)
-			.append($title, this.$content, $buttons, $resize).hide().appendTo(document.body);
+			.append($title, this.$content, $buttons, $resize)
+			.hide()
+			.appendTo(document.body);
+
 		$title.on('mousedown touchstart', e => this.startDrag(e, false));
 		$resize.on('mousedown touchstart', e => this.startDrag(e, true));
 		this.$dialog.on('keydown', e => this.onKeyDown(e));
+
 		if (template) {
 			this.$content.on('click', '.cite-prev-parse', e => {
 				e.preventDefault();
@@ -129,8 +207,11 @@ CiteTB.Dialog = class {
 				src: '//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif'
 			});
 			this.$content.append($loading, document.createTextNode(' ' + mw.msg('cite-loading')));
+
 			// Set up each reference dialog once, even if the other dialog loaded the data first.
-			const $submit = $buttons.find('button').first().prop('disabled', true);
+			const $submit = $buttons.find('button')
+				.first()
+				.prop('disabled', true);
 			CiteTB.refsReady.add(() => {
 				setup();
 				$submit.prop('disabled', false);
@@ -145,17 +226,25 @@ CiteTB.Dialog = class {
 		CiteTB.activeDialog = this;
 		this.context = context;
 		context.fn.saveSelection();
+
 		if (this.template) {
 			this.$content.empty().append(this.template.getForm());
 		} else {
 			CiteTB.loadRefs();
 		}
+
 		this.modal = CiteTB.getOption('modal');
 		if (this.modal) {
-			this.$overlay = $('<div>').addClass('cite-dialog-overlay').insertBefore(this.$dialog);
+			this.$overlay = $('<div>')
+				.addClass('cite-dialog-overlay')
+				.insertBefore(this.$dialog);
 			this.$dialog.attr('aria-modal', 'true');
-			this.$background = $('body').children().not(this.$dialog).not(this.$overlay)
-				.not('script, style, link, [inert]').attr('inert', '');
+			this.$background = $('body').children()
+				.not(this.$dialog)
+				.not(this.$overlay)
+				.not('script, style, link, [inert]')
+				.attr('inert', '');
+
 			// Older Safari lacks inert. Keep keyboard focus inside the dialog there too.
 			$(document).on('focusin.citeDialog', e => {
 				if (!this.$dialog[0].contains(e.target)) {
@@ -163,7 +252,9 @@ CiteTB.Dialog = class {
 				}
 			});
 		}
-		this.$dialog.css({ left: '', top: '', transform: '', maxHeight: '' }).show();
+
+		this.$dialog.css({ left: '', top: '', transform: '', maxHeight: '' })
+			.show();
 		$(window).on('resize.citeDialog', () => {
 			if (!this.$dialog[0].style.top) {
 				return;
@@ -171,6 +262,7 @@ CiteTB.Dialog = class {
 			const rect = this.$dialog[0].getBoundingClientRect();
 			this.position(rect.left, rect.top);
 		});
+
 		const field = this.$content.find('input:enabled, select:enabled').first()[0];
 		(field || this.$dialog[0]).focus();
 	}
@@ -181,6 +273,7 @@ CiteTB.Dialog = class {
 			// Discard the form and detach any outstanding lookups from the next one.
 			this.$content.empty();
 		}
+
 		$(document).off('.citeDialog .citeDrag');
 		$(window).off('.citeDialog .citeDrag');
 		if (this.modal) {
@@ -188,6 +281,7 @@ CiteTB.Dialog = class {
 			this.$background.removeAttr('inert');
 			this.$background = null;
 		}
+
 		CiteTB.activeDialog = null;
 		this.context.fn.restoreSelection();
 	}
@@ -231,15 +325,18 @@ CiteTB.Dialog = class {
 			return;
 		}
 		e.preventDefault();
+
 		const start = e.touches ? e.touches[0] : e;
 		const rect = this.$dialog[0].getBoundingClientRect();
 		if (resize) {
 			this.position(rect.left, rect.top);
 		}
+
 		const stop = () => {
 			$(document).off('.citeDrag');
 			$(window).off('.citeDrag');
 		};
+
 		$(window).on('blur.citeDrag', stop);
 		$(document).on('mousemove.citeDrag touchmove.citeDrag', event => {
 			const point = event.touches ? event.touches[0] : event;
@@ -1069,7 +1166,10 @@ CiteTB.namedRefSelectClick = function () {
 CiteTB.preview = function (dialog) {
 	const div = dialog.$content;
 	div.find('.cite-preview-label').show();
-	div.find('.cite-ref-preview').text(CiteTB.getRef(false, false)).show();
+	div.find('.cite-ref-preview')
+		.text(CiteTB.getRef(false, false))
+		.show();
+
 	if (CiteTB.getOption('autoparse')) {
 		CiteTB.prevParseClick();
 	} else {

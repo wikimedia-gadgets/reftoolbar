@@ -95,11 +95,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 			const tooltip = fieldobj.tooltip ? $('<abbr />').attr('title', mw.messages.get(fieldobj.tooltip)).html('<sup>?</sup>') : false;
 
-			const input = $('<input>').attr({
-				id: 'cite-' + CiteTB.escStr(this.shortform) + '-' + field,
-				tabindex: 1,
-				type: 'text'
-			}).css('width', ad ? 'calc(100% - 24px)' : '100%');
+			const input = $('<input>')
+				.attr({
+					id: 'cite-' + CiteTB.escStr(this.shortform) + '-' + field,
+					tabindex: 1,
+					type: 'text'
+				})
+				.css('width', ad ? 'calc(100% - 24px)' : '100%');
 			if (fieldobj.autofillprop) {
 				let classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
