@@ -1,8 +1,3 @@
-.cite-form-td {
-	height: 0 !important;
-	padding: 0.1em !important;
-}
-
 .cite-dialog-overlay {
 	position: fixed;
 	top: 0;
@@ -64,12 +59,7 @@
 	font: inherit;
 }
 
-/* Override the inline 85% width only while an icon follows the input. */
-.cite-dialog .cite-form-td > input:not(:last-child) {
-	width: calc(100% - 24px) !important;
-}
-
-.cite-dialog .cite-form-td img {
+.cite-form-field img {
 	width: 20px;
 	height: 20px;
 }

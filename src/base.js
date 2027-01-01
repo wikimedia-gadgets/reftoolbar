@@ -25,10 +25,12 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	CiteTB.Templates[this.templatename] = this;
 	// Methods
 	this.makeFormInner = function (fields, incrsetup) {
-		let i = 0;
-		const trs = [];
-		let tr;
-		for (i = 0; i < fields.length; i++) {
+		const rows = [];
+		for (let i = 0; i < fields.length; i++) {
+			if (i % 2 === 0) {
+				rows.push($('<div>').css('display', 'flex'));
+			}
+			const row = rows[rows.length - 1];
 			const fieldobj = fields[i];
 			let field = fieldobj.field;
 			let labelfield = field;
@@ -82,7 +84,13 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-incr-' + CiteTB.escStr(this.shortform) + '-' + incrtype);
-				ad.on('click', CiteTB.incrementFields);
+				ad.on('click', e => {
+					e.preventDefault();
+					ad.remove();
+					const group = this.incrementables[incrtype];
+					group.val++;
+					row.after(...this.makeFormInner(group.fields, false));
+				});
 			}
 
 			let display = mw.messages.get('cite-' + labelfield + '-label');
@@ -95,13 +103,11 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 			}
 			const tooltip = fieldobj.tooltip ? $('<abbr />').attr('title', mw.messages.get(fieldobj.tooltip)).html('<sup>?</sup>') : false;
 
-			let input = '';
-			if (ad) {
-				input = $('<input tabindex="1" style="width:85%" type="text" />');
-			} else {
-				input = $('<input tabindex="1" style="width:100%" type="text" />');
-			}
-			input.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-' + field);
+			const input = $('<input>').attr({
+				type: 'text',
+				tabindex: 1,
+				id: 'cite-' + CiteTB.escStr(this.shortform) + '-' + field
+			}).css({ flex: 1, minWidth: 0 });
 			if (fieldobj.autofillprop) {
 				let classname = 'cite-' + CiteTB.escStr(this.shortform) + '-' + fieldobj.autofillprop;
 				if (fieldobj.increment_group) {
@@ -115,34 +121,32 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				}
 				input.addClass(classname);
 			}
-			const label = $('<label />');
-			label.attr('for', 'cite-' + CiteTB.escStr(this.shortform) + '-' + field).text(display);
+			const label = $('<label>').attr('for', input.attr('id')).text(display);
+			label.css({
+				width: '40%',
+				textAlign: 'right',
+				paddingRight: '0.3em',
+				boxSizing: 'border-box'
+			});
 			if (tooltip) {
 				label.append(tooltip);
 			}
-			let style = 'text-align:right; width:20%;';
-			if (i % 2 === 1) {
-				style += ' padding-left:1em;';
-			} else {
-				tr = $('<tr />');
-			}
-			const td1 = $('<td class="cite-form-td" />').attr('style', style);
-			td1.append(label);
-			tr.append(td1);
-			const td2 = $('<td class="cite-form-td" style="width:30%" />');
-			td2.append(input);
+			const fieldContainer = $('<div>').addClass('cite-form-field').css({
+				display: 'flex',
+				alignItems: 'center',
+				width: '50%',
+				padding: '0.15em 0'
+			});
+			fieldContainer.append(label, input);
 			if (ad) {
-				td2.append(ad);
+				fieldContainer.append(ad);
 			}
-			tr.append(td2);
-			if (i % 2 === 0) {
-				trs.push(tr);
-			}
+			row.append(fieldContainer);
 		}
 		for (const group of Object.values(this.incrementables)) {
 			group.setup = true;
 		}
-		return trs;
+		return rows;
 
 	};
 
@@ -154,41 +158,14 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 
 	// makes the form used in the dialog boxes
 	this.getForm = function () {
-		const main = $("<div class='cite-form-container' />");
-		const form1 = $('<table style="width:100%; background-color:transparent;" class="cite-basic-fields" />');
-		let trs = this.makeFormInner(this.basic, true);
-		for (let i = 0; i < trs.length; i++) {
-			form1.append(trs[i]);
-		}
+		const main = $('<div>').addClass('cite-form-container');
+		const other = [{ field: 'name' }, { field: 'group' }];
+		main.append(
+			$('<div>').addClass('cite-basic-fields').append(...this.makeFormInner(this.basic, true)),
+			$('<div>').addClass('cite-extra-fields').hide().append(...this.makeFormInner(this.extra, true)),
+			$('<div>').addClass('cite-other-fields').css('padding-top', '1em').append(...this.makeFormInner(other, true))
+		);
 
-		const form2 = $('<table style="width:100%; background-color:transparent; display:none" class="cite-extra-fields">');
-		trs = this.makeFormInner(this.extra, true);
-		for (let i = 0; i < trs.length; i++) {
-			form2.append(trs[i]);
-		}
-		main.append(form1).append(form2);
-
-		const form3 = $('<table style="width:100%; background-color:transparent;padding-top:1em" class="cite-other-fields">');
-		const tr = $('<tr />');
-		const td1 = $('<td class="cite-form-td" style="text-align:right; width:20%" />');
-		const label1 = $('<label />');
-		label1.attr('for', 'cite-' + CiteTB.escStr(this.shortform) + '-name').text(mw.messages.get('cite-name-label'));
-		td1.append(label1);
-		const td2 = $('<td class="cite-form-td" style="width:30%" />');
-		const input1 = $('<input tabindex="1" style="width:100%" type="text" />');
-		input1.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-name');
-		td2.append(input1);
-		const td3 = $('<td class="cite-form-td" style="text-align:right; padding-left:1em; width:20%">');
-		const label2 = $('<label />');
-		label2.attr('for', 'cite-' + CiteTB.escStr(this.shortform) + '-group').text(mw.messages.get('cite-group-label'));
-		td3.append(label2);
-		const td4 = $('<td class="cite-form-td" style="width:30%" />');
-		const input2 = $('<input tabindex="1" style="width:100%" type="text" />');
-		input2.attr('id', 'cite-' + CiteTB.escStr(this.shortform) + '-group');
-		td4.append(input2);
-		tr.append(td1).append(td2).append(td3).append(td4);
-		form3.append(tr);
-		main.append(form3);
 		const extras = $('<div />');
 		extras.append('<input type="hidden" class="cite-form-status" value="closed" />');
 		const hidden = $('<input type="hidden" class="cite-template" />');

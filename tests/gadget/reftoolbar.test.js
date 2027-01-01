@@ -59,6 +59,18 @@ test('standalone imports request local messages and configuration', async () => 
 	expect(mw.loader.load).toHaveBeenCalledTimes(2);
 });
 
+test('citation fields have associated labels without layout tables', async () => {
+	const { openDialog } = await startEditor();
+	const dialog = openDialog('web');
+	window.CiteTB.showHideExtra();
+	$('#cite-incr-web-author').trigger('click');
+	expect(dialog.find('table')).toHaveLength(0);
+	expect(dialog.find('#cite-web-first2')).toHaveLength(1);
+	for (const input of dialog.find('input[type="text"]')) {
+		expect(input.labels).toHaveLength(1);
+	}
+});
+
 test('rebuilding a citation form does not duplicate access date handlers', async () => {
 	await startEditor();
 	const { CiteTB } = window;
