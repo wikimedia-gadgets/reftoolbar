@@ -104,9 +104,10 @@ for (const autoparse of [true, false]) {
 		const { openDialog } = await startEditor();
 		window.CiteTB.UserOptions.autoparse = autoparse;
 		$('#wpTextbox1').val('<ref name="001">First</ref><ref name="1">Second</ref><ref name="1" />');
-		const parse = jest.spyOn($, 'post').mockImplementation((url, params, callback) => {
-			expect(params.action).toBe('parse');
-			callback({ parse: { text: { '*': '<b>' + params.text + '</b>' } } });
+		const parse = jest.spyOn(window.CiteTB, 'parse');
+		jest.spyOn(mw.Api.prototype, 'post').mockImplementation(({ action, text }) => {
+			expect(action).toBe('parse');
+			return $.Deferred().resolve({ parse: { text: '<b>' + text + '</b>' } });
 		});
 		openDialog('cite-toolbar-namedrefs');
 		const select = $('#cite-namedref-select');
@@ -114,10 +115,11 @@ for (const autoparse of [true, false]) {
 		for (const [name, text] of [['001', 'First'], ['1', 'Second']]) {
 			select.val(name).trigger('change');
 			expect($('#cite-namedref-preview').text()).toBe(text);
-			expect($('#cite-namedref-parsed').text()).toBe(autoparse ? text : '');
+			expect($('#cite-namedref-parsed').text()).toBe('');
 			if (!autoparse) {
 				$('#cite-nref-parse').trigger('click');
 			}
+			await parse.mock.results.at(-1).value;
 			expect($('#cite-namedref-parsed b').text()).toBe(text);
 			select.trigger('change');
 		}
@@ -155,16 +157,15 @@ test('both dialogs share the pending request for the whole page during a section
 	$('input[name="wpSection"]').val('2');
 	$('#wpTextbox1').val('<ref name="source" />');
 	const request = $.Deferred();
-	const get = jest.spyOn($, 'get').mockImplementation((url, params, callback) => {
-		expect(params.pageids).toBe(123);
-		return request.done(callback);
-	});
+	const get = jest.spyOn(mw.Api.prototype, 'get').mockReturnValue(request);
 	const dialog = openDialog('cite-toolbar-namedrefs');
 	expect(dialog.find('select')).toHaveLength(0);
 	openDialog('cite-toolbar-errorcheck');
 	expect(get).toHaveBeenCalledTimes(1);
+	expect(get).toHaveBeenCalledWith(expect.objectContaining({ pageids: 123, rvprop: 'content' }));
 	const revisions = [{ '*': '<ref name="source">From another section</ref>' }];
 	request.resolve({ query: { pages: { 123: { revisions } } } });
+	await window.CiteTB.refsRequest;
 	expect(dialog.find('option').last().val()).toBe('source');
 	expect($('#cite-errcheck-list input')).toHaveLength(3);
 });
@@ -173,9 +174,9 @@ test('a failed template expansion can be retried when the dialog reopens', async
 	const { openDialog } = await startEditor();
 	window.CiteTB.UserOptions.expandtemplates = true;
 	const requests = [];
-	jest.spyOn($, 'post').mockImplementation((url, params, callback) => {
-		expect(params.action).toBe('expandtemplates');
-		const request = $.Deferred().done(callback);
+	$.ajax.mockImplementation(({ data }) => {
+		expect(new URLSearchParams(data).get('action')).toBe('expandtemplates');
+		const request = $.Deferred();
 		requests.push(request);
 		return request;
 	});
@@ -183,13 +184,16 @@ test('a failed template expansion can be retried when the dialog reopens', async
 	openDialog('cite-toolbar-errorcheck');
 	expect(requests).toHaveLength(1);
 	requests[0].reject();
+	await expect(window.CiteTB.refsRequest).rejects.toBe('http');
 	openDialog('cite-toolbar-namedrefs');
 	expect(requests).toHaveLength(2);
-	// An HTTP 200 API error currently throws in the success callback. Reopening must still retry.
-	expect(() => requests[1].resolve({ error: { code: 'maxlag' } })).toThrow(TypeError);
+	// mw.Api rejects API errors even when the HTTP request succeeded.
+	requests[1].resolve({ error: { code: 'maxlag' } });
+	await expect(window.CiteTB.refsRequest).rejects.toBe('maxlag');
 	openDialog('cite-toolbar-namedrefs');
 	expect(requests).toHaveLength(3);
 	requests[2].resolve({ expandtemplates: { '*': '<ref name="expanded">Example</ref>' } });
+	await window.CiteTB.refsRequest;
 	expect($('#cite-namedref-select option').last().val()).toBe('expanded');
 });
 
