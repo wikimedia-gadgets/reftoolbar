@@ -1,29 +1,49 @@
 'use strict';
 
-const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
-const { test } = require('node:test');
 const { Mwn } = require('mwn');
-const { deploy } = require('../scripts/deploy.js');
+const { deploy } = require('../../scripts/deploy.js');
 
 const enwiki = 'https://en.wikipedia.org/w/api.php';
 const testwiki = 'https://test.wikipedia.org/w/api.php';
 const options = { site: enwiki, accessToken: 'mock-access-token' };
 
+// Run the deployment script's Git commands in the fixture for the history test.
+let mockGitDir;
+jest.mock('node:child_process', () => {
+	const childProcess = jest.requireActual('node:child_process');
+	return {
+		...childProcess,
+		execFileSync(file, args, opts) {
+			if (file === 'git' && mockGitDir) {
+				opts = { ...opts, cwd: mockGitDir };
+			}
+			return childProcess.execFileSync(file, args, opts);
+		}
+	};
+});
+
+afterEach(() => {
+	if (mockGitDir) {
+		rmSync(mockGitDir, { recursive: true, force: true });
+		mockGitDir = undefined;
+	}
+});
+
 function page(title, file) {
 	// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed test filenames.
-	const content = readFileSync(path.join(__dirname, '..', 'src', file), 'utf8');
+	const content = readFileSync(path.join(__dirname, '../../src', file), 'utf8');
 	return {
 		title: 'MediaWiki:' + title,
 		revisions: [{ slots: { main: { contentmodel: 'javascript', content } } }]
 	};
 }
 
-function mockWiki(t) {
-	t.mock.method(console, 'log', () => {});
+function mockWiki() {
+	jest.spyOn(console, 'log').mockImplementation(() => {});
 	const pages = [
 		page('Gadget-refToolbar.js', 'loader.js'),
 		page('Gadget-refToolbarBase.js', 'base.js'),
@@ -39,7 +59,7 @@ function mockWiki(t) {
 	};
 	const results = [];
 	// Exercise mwn's login, OAuth headers, request encoding and error handling offline.
-	t.mock.method(Mwn.prototype, 'rawRequest', async (request) => {
+	jest.spyOn(Mwn.prototype, 'rawRequest').mockImplementation(async (request) => {
 		let params = request.params;
 		if (typeof request.data === 'string') {
 			params = Object.fromEntries(new URLSearchParams(request.data));
@@ -63,72 +83,66 @@ function mockWiki(t) {
 		if (params.action === 'query') {
 			return { data: response };
 		}
-		assert.equal(params.action, 'edit');
+		expect(params.action).toBe('edit');
 		return { data: results.shift() || { edit: { result: 'Success', newrevid: 123 } } };
 	});
 	return { pages, calls, response, results };
 }
 
 for (const site of [enwiki, testwiki]) {
-	test('dry run checks all five pages anonymously on ' + site, async (t) => {
-		const { calls, pages } = mockWiki(t);
+	test('dry run checks all five pages anonymously on ' + site, async () => {
+		const { calls, pages } = mockWiki();
 		await deploy({ ...options, site, dryRun: true, username: 'Test', password: 'mock' });
-		assert.equal(calls.length, 1);
+		expect(calls).toHaveLength(1);
 		const { request, params } = calls[0];
-		assert.equal(request.url, site);
-		assert.equal(request.method, 'get');
-		assert.equal(request.headers.Authorization, undefined);
-		assert.equal(params.meta, undefined);
-		assert.equal(params.rvprop, 'content|comment');
-		assert.deepEqual(params.titles.split('|').sort(), pages.map((p) => p.title).sort());
+		expect(request.url).toBe(site);
+		expect(request.method).toBe('get');
+		expect(request.headers.Authorization).toBeUndefined();
+		expect(params.meta).toBeUndefined();
+		expect(params.rvprop).toBe('content|comment');
+		expect(params.titles.split('|').sort()).toEqual(pages.map((p) => p.title).sort());
 	});
 }
 
-test('unchanged pages are skipped', async (t) => {
-	const { calls } = mockWiki(t);
+test('unchanged pages are skipped', async () => {
+	const { calls } = mockWiki();
 	await deploy(options);
-	assert.deepEqual(calls.map((c) => c.params.action), ['query', 'query']);
+	expect(calls.map((c) => c.params.action)).toEqual(['query', 'query']);
 });
 
-test('saves only changed pages with OAuth and the loader last', async (t) => {
-	const { calls, pages } = mockWiki(t);
+test('saves only changed pages with OAuth and the loader last', async () => {
+	const { calls, pages } = mockWiki();
 	const loader = pages[0].revisions[0].slots.main.content;
 	pages[0].revisions[0].slots.main.content = '// old loader';
 	pages[1].revisions[0].slots.main.content = '// old base';
 	await deploy({ ...options, username: 'Ignored', password: 'ignored' });
 	const edits = calls.filter((c) => c.params.action === 'edit');
-	assert.deepEqual(edits.map((c) => c.params.title), [pages[1].title, pages[0].title]);
-	assert.equal(edits[1].params.text, loader.trimEnd());
+	expect(edits.map((c) => c.params.title)).toEqual([pages[1].title, pages[0].title]);
+	expect(edits[1].params.text).toBe(loader.trimEnd());
 	for (const { request, params } of calls) {
-		assert.equal(request.url, enwiki);
-		assert.equal(request.headers.Authorization, 'Bearer mock-access-token');
-		assert.equal(params.assert, 'user');
-		if (params.action === 'edit') {
-			assert.equal(params.nocreate, '1');
-			assert.match(params.summary, /^Repo at [a-f0-9]+: .+/);
-		}
+		expect(request.url).toBe(enwiki);
+		expect(request.headers.Authorization).toBe('Bearer mock-access-token');
+		expect(params.assert).toBe('user');
+	}
+	for (const { params } of edits) {
+		expect(params.nocreate).toBe('1');
+		expect(params.summary).toMatch(/^Repo at [a-f0-9]+: .+/);
 	}
 });
 
-test('summaries list only new commits for each page in chronological order', async (t) => {
-	const { calls, pages } = mockWiki(t);
-	const dir = mkdtempSync(path.join(tmpdir(), 'reftoolbar-'));
-	const env = process.env;
-	t.after(() => {
-		process.env = env;
-		rmSync(dir, { recursive: true, force: true });
-	});
+test('summaries list only new commits for each page in chronological order', async () => {
+	const { calls, pages } = mockWiki();
 	// Give the deployment script a known history even in a shallow CI checkout.
+	mockGitDir = mkdtempSync(path.join(tmpdir(), 'reftoolbar-'));
 	function git(...args) {
-		return execFileSync('git', args, { cwd: dir, encoding: 'utf8' }).trim();
+		return execFileSync('git', args, { cwd: mockGitDir, encoding: 'utf8' }).trim();
 	}
 	git('init', '--quiet');
-	process.env = { ...env, GIT_DIR: path.join(dir, '.git'), GIT_WORK_TREE: dir };
 	// eslint-disable-next-line security/detect-non-literal-fs-filename -- Private temporary repository.
-	mkdirSync(path.join(dir, 'src'));
+	mkdirSync(path.join(mockGitDir, 'src'));
 	function commit(file, message) {
 		// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed fixture files.
-		writeFileSync(path.join(dir, 'src', file), message);
+		writeFileSync(path.join(mockGitDir, 'src', file), message);
 		git('add', 'src');
 		git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
 			'-c', 'commit.gpgSign=false', 'commit', '-qm', message);
@@ -154,30 +168,33 @@ test('summaries list only new commits for each page in chronological order', asy
 	}
 	await deploy(options);
 	const summaries = calls.filter((c) => c.params.action === 'edit').map((c) => c.params.summary);
-	assert.equal(summaries[0], `Repo at ${head}: Update base`);
-	assert.equal(summaries[1], `Repo at ${head}: Add a field; Fix a label`);
-	assert.match(summaries[2], /^Repo at [a-f0-9]+: 📝+…$/u);
-	assert.equal(Array.from(summaries[2]).length, 500);
-	assert.equal(summaries[3], `Repo at ${head}: Load earlier; Check the editor`);
+	expect(summaries[0]).toBe(`Repo at ${head}: Update base`);
+	expect(summaries[1]).toBe(`Repo at ${head}: Add a field; Fix a label`);
+	expect(summaries[2]).toMatch(/^Repo at [a-f0-9]+: 📝+…$/u);
+	expect(Array.from(summaries[2]).length).toBe(500);
+	expect(summaries[3]).toBe(`Repo at ${head}: Load earlier; Check the editor`);
 });
 
-test('local bot password login permits a loader update on testwiki', async (t) => {
-	const { calls, pages } = mockWiki(t);
+test('local bot password login permits a loader update on testwiki', async () => {
+	const { calls, pages } = mockWiki();
 	pages[0].revisions[0].slots.main.content = '// old loader';
 	await deploy({ site: testwiki, username: 'Example@RefToolbar', password: 'mock' });
 	const login = calls.find((c) => c.params.action === 'login');
-	assert.equal(login.params.lgname, 'Example@RefToolbar');
-	assert.equal(login.params.lgpassword, 'mock');
-	assert.equal(login.params.lgtoken, 'mock-login-token');
-	assert.ok(calls.every((c) => !c.request.headers.Authorization && c.request.url === testwiki));
+	expect(login.params.lgname).toBe('Example@RefToolbar');
+	expect(login.params.lgpassword).toBe('mock');
+	expect(login.params.lgtoken).toBe('mock-login-token');
+	for (const { request } of calls) {
+		expect(request.headers.Authorization).toBeUndefined();
+		expect(request.url).toBe(testwiki);
+	}
 	const edit = calls.at(-1).params;
-	assert.equal(edit.action, 'edit');
-	assert.equal(edit.title, pages[0].title);
-	assert.equal(edit.assert, 'user');
+	expect(edit.action).toBe('edit');
+	expect(edit.title).toBe(pages[0].title);
+	expect(edit.assert).toBe('user');
 });
 
-test('overwrites direct edits on a custom wiki', async (t) => {
-	const { calls, pages } = mockWiki(t);
+test('overwrites direct edits on a custom wiki', async () => {
+	const { calls, pages } = mockWiki();
 	const site = 'http://localhost:4000/api.php';
 	const revision = pages[0].revisions[0];
 	const loader = revision.slots.main.content;
@@ -185,38 +202,38 @@ test('overwrites direct edits on a custom wiki', async (t) => {
 	revision.comment = `Repo at ${head}: Previous deployment`;
 	revision.slots.main.content = '// manual change';
 	await deploy({ ...options, site });
-	assert.ok(calls.every((c) => c.request.url === site));
+	expect(calls.every((c) => c.request.url === site)).toBe(true);
 	const edits = calls.filter((c) => c.params.action === 'edit');
-	assert.equal(edits.length, 1);
-	assert.equal(edits[0].params.title, pages[0].title);
-	assert.equal(edits[0].params.text, loader.trimEnd());
-	assert.equal(edits[0].params.summary, `Repo at ${head}: sync with GitHub`);
+	expect(edits).toHaveLength(1);
+	expect(edits[0].params.title).toBe(pages[0].title);
+	expect(edits[0].params.text).toBe(loader.trimEnd());
+	expect(edits[0].params.summary).toBe(`Repo at ${head}: sync with GitHub`);
 });
 
-test('warnings and missing pages abort before writes', async (t) => {
-	const { calls, response, pages } = mockWiki(t);
+test('warnings and missing pages abort before writes', async () => {
+	const { calls, response, pages } = mockWiki();
 	pages[1].revisions[0].slots.main.content = '// old base';
 	response.warnings = { main: { warnings: 'Simulated truncated response' } };
-	await assert.rejects(deploy(options), /warning/);
+	await expect(deploy(options)).rejects.toThrow(/warning/);
 	delete response.warnings;
 	pages.shift();
-	await assert.rejects(deploy(options), /unreadable/);
-	assert.ok(calls.every((c) => c.params.action === 'query'));
+	await expect(deploy(options)).rejects.toThrow(/unreadable/);
+	expect(calls.every((c) => c.params.action === 'query')).toBe(true);
 });
 
-test('a rejected edit stops the deployment before later pages', async (t) => {
-	const { calls, pages, results } = mockWiki(t);
+test('a rejected edit stops the deployment before later pages', async () => {
+	const { calls, pages, results } = mockWiki();
 	for (const p of pages) {
 		p.revisions[0].slots.main.content = '// old version';
 	}
 	results.push({ edit: { result: 'Success', newrevid: 123 } }, { error: { code: 'protectedpage' } });
-	await assert.rejects(deploy(options), /protectedpage/);
-	assert.equal(calls.filter((c) => c.params.action === 'edit').length, 2);
+	await expect(deploy(options)).rejects.toThrow(/protectedpage/);
+	expect(calls.filter((c) => c.params.action === 'edit')).toHaveLength(2);
 });
 
-test('mwn rejects incomplete local credentials before making a request', async (t) => {
-	const { calls } = mockWiki(t);
-	await assert.rejects(deploy({ site: testwiki, username: 'Example' }),
-		{ code: 'mwn_nologincredentials' });
-	assert.equal(calls.length, 0);
+test('mwn rejects incomplete local credentials before making a request', async () => {
+	const { calls } = mockWiki();
+	await expect(deploy({ site: testwiki, username: 'Example' }))
+		.rejects.toMatchObject({ code: 'mwn_nologincredentials' });
+	expect(calls).toHaveLength(0);
 });

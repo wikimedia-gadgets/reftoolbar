@@ -28,7 +28,9 @@ Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or newer. Run `npm 
 
 - `npm run lint` checks the gadget, deployment script and tests with ESLint.
 - `npm run lint:fix` applies automatic fixes.
-- `npm test` runs the offline deployment and dev server tests.
+- `npm test` runs all offline tests with Jest.
+- `npm test -- --selectProjects gadget` runs the gadget tests with jsdom, mock-mediawiki and a small WikiEditor stub.
+- `npm test -- --selectProjects scripts` runs the deployment and dev server tests in Node.js.
 
 ### Test on a wiki
 
