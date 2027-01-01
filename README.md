@@ -13,6 +13,7 @@ There is no build step.
 | `src/loader.js` | [MediaWiki:Gadget-refToolbar.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbar.js) | Start RefToolbar when the editor is ready |
 | `src/base.js` | [MediaWiki:Gadget-refToolbarBase.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarBase.js) | Define citation templates and error checks |
 | `src/main.js` | [MediaWiki:Gadget-refToolbarMain.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarMain.js) | Handle dialogs, autofill and citation insertion |
+| `src/main.css` | [MediaWiki:Gadget-refToolbar.css](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbar.css) | Style the citation forms and dialogs |
 | `src/messages-en.js` | [MediaWiki:Gadget-refToolbarMessages-en.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarMessages-en.js) | Supply English interface messages |
 | `src/config.js` | [MediaWiki:Gadget-refToolbarConfig.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarConfig.js) | Configure template fields, defaults and error checks |
 
@@ -40,7 +41,7 @@ Temporarily add this to your `Special:MyPage/common.js` on the test wiki of your
 mw.loader.load('http://localhost:5511');
 ```
 
-Run `npm start` and refresh a wikitext edit page to test changes. The server combines all five local scripts on each request. Set `PORT` to change the port and update the URL above to match.
+Run `npm start` and refresh a wikitext edit page to test changes. The server combines the five gadget scripts and stylesheet into one response on each request. Set `PORT` to change the port and update the URL above to match.
 
 For automatic switching, use the [local deployment settings](#publish-locally) for the same wiki and account, with permission to change preferences. `npm start` reads `.env` automatically. It disables RefToolbar on startup and enables it on Ctrl+C or SIGTERM, even if it was previously disabled. Without credentials, switch the gadget manually in `Special:Preferences`. Check there too if the server stops unexpectedly.
 
@@ -48,7 +49,7 @@ For automatic switching, use the [local deployment settings](#publish-locally) f
 
 ### Preview changes
 
-Dry runs compare the same five scripts on each wiki and show the proposed edit summaries. They ignore credentials and make only anonymous read requests.
+Dry runs compare the gadget files on each wiki and show the proposed edit summaries. They ignore credentials and make only anonymous read requests.
 
 ```sh
 API_URL=https://test.wikipedia.org/w/api.php npm run deploy -- --dry-run
@@ -62,6 +63,8 @@ Each edit summary starts with `Repo at <short hash>:` and lists the non-merge co
 An interface administrator can deploy `main` through [Gadget Deploy](https://gadget-deploy.toolforge.org/) once the repository is registered. The service supplies `API_URL` and an OAuth 2 `ACCESS_TOKEN` and runs `npm ci` followed by `npm run deploy`.
 
 Deploy to Test Wikipedia first. Check that the Cite menu loads once and that citation preview and insertion work. Repeat on English Wikipedia. Neither deployment edits the legacy script or gadget definitions.
+
+The old cross-wiki entry point `MediaWiki:RefToolbar.js` is maintained manually on-wiki.
 
 ### Publish locally
 
@@ -82,6 +85,6 @@ node --env-file=.env scripts/deploy.js
 
 ### Overwrites and rollback
 
-Review on-wiki changes manually before the first deployment. The [deployment script](scripts/deploy.js) checks all five pages before writing, skips unchanged pages and saves the loader last. It uses `mwn.save()` to replace each changed page with the Git version. This can overwrite direct edits, including those made during deployment.
+Review on-wiki changes manually before the first deployment. The [deployment script](scripts/deploy.js) checks all pages before writing, skips unchanged pages and saves the gadget loader last. It uses `mwn.save()` to replace each changed page with the Git version. This can overwrite direct edits, including those made during deployment.
 
 If a deployment stops partway through, check the saved revision IDs and rerun the dry run before retrying. To roll back, revert the source change in Git and deploy the revert.

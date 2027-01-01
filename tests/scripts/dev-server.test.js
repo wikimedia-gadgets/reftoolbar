@@ -26,6 +26,8 @@ test('serves one uncached script in dependency order', async () => {
 	expect(response.headers.get('cache-control')).toBe('no-store');
 	const bundle = await response.text();
 	expect(bundle).toMatch(/^mw\.loader\.using\('mediawiki\.util'\)/);
+	const css = readFileSync(path.join(__dirname, '../../src/main.css'), 'utf8');
+	expect(bundle).toContain(`mw.util.addCSS(${JSON.stringify(css)})`);
 	let index = -1;
 	for (const name of ['loader', 'base', 'main', 'messages-en', 'config']) {
 		// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed list of local scripts.

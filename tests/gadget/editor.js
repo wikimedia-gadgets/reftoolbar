@@ -1,5 +1,8 @@
 'use strict';
 
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+
 afterEach(() => {
 	if (window.CiteTB && window.CiteTB.activeDialog) {
 		window.CiteTB.activeDialog.close();
@@ -64,6 +67,7 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 
 // Same order as the refToolbar gadget in gadget-definition.txt.
 async function loadGadget() {
+	mw.util.addCSS(readFileSync(path.join(__dirname, '../../src/main.css'), 'utf8'));
 	require('../../src/loader.js');
 	require('../../src/base.js');
 	require('../../src/main.js');

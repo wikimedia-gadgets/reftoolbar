@@ -12,11 +12,6 @@ if (window.CiteTB === undefined) {
 	};
 }
 
-mw.util.addCSS('.cite-form-td {' +
-	'height: 0 !important;' +
-	'padding: 0.1em !important;' +
-	'}');
-
 // Default options, these mainly exist so the script won't break if a new option is added
 CiteTB.DefaultOptions = {
 	'date format': '<year>-<zmonth>-<zdate>',
@@ -36,109 +31,6 @@ CiteTB.getOption = function (opt) {
 	}
 	return CiteTB.DefaultOptions[opt];
 };
-
-// Keep the styles with the script for wikis that import it directly.
-mw.util.addCSS(`
-.cite-dialog-overlay {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(170, 170, 170, 0.3);
-	z-index: 1001;
-}
-
-.cite-dialog {
-	position: fixed;
-	z-index: 1002;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
-	display: flex;
-	flex-direction: column;
-	overflow: auto;
-	box-sizing: border-box;
-	max-width: 100vw;
-	max-height: 100vh;
-	padding: 0.2em;
-	border: 1px solid var(--border-color-base, #aaa);
-	border-radius: 5px;
-	background: var(--background-color-base, #fff);
-	color: var(--color-base, #222);
-	font: 0.8em sans-serif;
-}
-
-.cite-dialog-titlebar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0.4em 0.6em 0.4em 1em;
-	border-radius: 4px;
-	font-weight: bold;
-	border: 1px solid var(--border-color-base, #aaa);
-	background: var(--background-color-interactive, #e6e6e6);
-	cursor: move;
-	touch-action: none;
-	user-select: none;
-}
-
-.cite-dialog-close {
-	background: transparent;
-	border: 0;
-	color: inherit;
-	font: bold 20px/1 sans-serif;
-	cursor: pointer;
-}
-
-.cite-dialog-content {
-	overflow: auto;
-	padding: 0.5em 1em;
-	flex: 1 1 auto;
-	min-height: 0;
-}
-
-.cite-dialog input,
-.cite-dialog select {
-	box-sizing: border-box;
-	font: inherit;
-}
-
-.cite-dialog-buttons {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: flex-end;
-	border-top: 1px solid var(--border-color-subtle, #aaa);
-	padding: 0.5em 1em;
-}
-
-.cite-dialog-buttons button {
-	margin: 0.25em 0.2em;
-	padding: 0.35em 0.8em;
-	font: inherit;
-	color: inherit;
-	background: var(--background-color-interactive-subtle, #f2f2f2);
-	border: 1px solid var(--border-color-base, #ccc);
-	border-radius: 4px;
-	cursor: pointer;
-}
-
-.cite-dialog button:hover {
-	background: var(--background-color-interactive, #ddd);
-}
-
-.cite-dialog-resize {
-	position: absolute;
-	bottom: 3px;
-	right: 3px;
-	width: 14px;
-	height: 14px;
-	cursor: se-resize;
-	touch-action: none;
-	background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px);
-	clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
-`);
 
 CiteTB.Dialog = class {
 	// WikiEditor passes the editor context to callback actions. Build each dialog on first use.

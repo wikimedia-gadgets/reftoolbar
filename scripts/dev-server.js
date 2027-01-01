@@ -23,13 +23,20 @@ const server = http.createServer((req, res) => {
 	}
 
 	try {
+		const css = readFileSync(path.join(__dirname, '../src/main.css'), 'utf8');
 		const bundle = scripts.map((name) => {
 			const file = path.join(__dirname, '../src', name + '.js');
 			// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed script list above.
 			return readFileSync(file, 'utf8');
 		}).join('\n;\n');
+
+		const code = `mw.loader.using('mediawiki.util').then(function () {
+mw.util.addCSS(${JSON.stringify(css)});
+${bundle}
+});
+`;
 		res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
-		res.end(`mw.loader.using('mediawiki.util').then(function () {\n${bundle}\n});\n`);
+		res.end(code);
 	} catch (err) {
 		console.error(err.message);
 		res.writeHead(500).end();
