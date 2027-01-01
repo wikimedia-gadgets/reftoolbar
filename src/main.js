@@ -12,15 +12,15 @@ if (window.CiteTB === undefined) {
 	};
 }
 
-mw.util.addCSS(".cite-form-td {" +
-	"height: 0 !important;" +
-	"padding: 0.1em !important;" +
-	"}");
+mw.util.addCSS('.cite-form-td {' +
+	'height: 0 !important;' +
+	'padding: 0.1em !important;' +
+	'}');
 
 // Default options, these mainly exist so the script won't break if a new option is added
 CiteTB.DefaultOptions = {
-	"date format": "<year>-<zmonth>-<zdate>",
-	"autodate fields": [],
+	'date format': '<year>-<zmonth>-<zdate>',
+	'autodate fields': [],
 	months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 	modal: true,
 	autoparse: false,
@@ -98,7 +98,7 @@ CiteTB.init = function () {
 					'cite-refpreview': function () {
 						var ref = CiteTB.getRef(false, false);
 						var template = CiteTB.getOpenTemplate();
-						var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+						var div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
 						div.find('.cite-preview-label').show();
 						div.find('.cite-ref-preview').text(ref).show();
 						if (CiteTB.getOption('autoparse')) {
@@ -225,7 +225,7 @@ CiteTB.init = function () {
 				},
 				buttons: {
 					'cite-form-submit': function () {
-						var refname = $("#cite-namedref-select").val();
+						var refname = $('#cite-namedref-select').val();
 						if (refname === '') {
 							return;
 						}
@@ -252,9 +252,9 @@ CiteTB.init = function () {
 	}
 	$('#citetoolbar-namedrefs').off('dialogopen');
 	if (!CiteTB.getOption('modal')) {
-		mw.util.addCSS(".ui-widget-overlay {" +
-			"display:none !important;" +
-			"}");
+		mw.util.addCSS('.ui-widget-overlay {' +
+			'display:none !important;' +
+			'}');
 	}
 	try {
 		$target.wikiEditor('addToToolbar', refsection);
@@ -811,17 +811,17 @@ CiteTB.fillAccessdate = function () {
 };
 
 CiteTB.formatDate = function (DT, useday, usemonth) {
-	if (typeof useday === "undefined") {
+	if (typeof useday === 'undefined') {
 		useday = true;
 	}
-	if (typeof usemonth === "undefined") {
+	if (typeof usemonth === 'undefined') {
 		usemonth = true;
 	}
 	var datestr = CiteTB.getOption('date format');
 	var zmonth = '';
 	var month = DT.getUTCMonth() + 1;
 	if (month < 10) {
-		zmonth = "0" + month.toString();
+		zmonth = '0' + month.toString();
 	} else {
 		zmonth = month.toString();
 	}
@@ -829,7 +829,7 @@ CiteTB.formatDate = function (DT, useday, usemonth) {
 	var zdate = '';
 	var date = DT.getUTCDate();
 	if (date < 10) {
-		zdate = "0" + date.toString();
+		zdate = '0' + date.toString();
 	} else {
 		zdate = date.toString();
 	}
@@ -851,7 +851,7 @@ CiteTB.formatDate = function (DT, useday, usemonth) {
 		datestr = datestr.replace('<monthname>', '');
 	}
 	datestr = datestr.replace('<year>', DT.getUTCFullYear().toString());
-	return datestr.replace(/^[ \/\-\,\.]*(.*?)[ \/\-\,\.]*$/g, "$1"); // Cleanup any dangling spaces or connectors that might result from omitting date/month
+	return datestr.replace(/^[ \/\-\,\.]*(.*?)[ \/\-\,\.]*$/g, '$1'); // Cleanup any dangling spaces or connectors that might result from omitting date/month
 };
 
 // Function called after the ref list is loaded, to actually set the contents of the named ref dialog
@@ -878,7 +878,7 @@ CiteTB.setupNamedRefs = function () {
 		select.before('<br />');
 		var prevlabel = $('<div id="cite-nref-preview-label" style="display:none;" />').html(mw.messages.get('cite-raw-preview'));
 		select.after(prevlabel);
-		prevlabel.before("<br /><br />");
+		prevlabel.before('<br /><br />');
 		prevlabel.after('<div id="cite-namedref-preview" style="padding:0.5em; font-size:110%" />');
 		var parselabel = $('<span id="cite-parsed-label" style="display:none;" />').html(mw.messages.get('cite-parsed-label'));
 		$('#cite-namedref-preview').after(parselabel);
@@ -887,7 +887,7 @@ CiteTB.setupNamedRefs = function () {
 		link.html(mw.messages.get('cite-form-parse'));
 		$('#cite-namedref-parsed').after(link);
 
-		$("#cite-namedref-select").on('change', CiteTB.namedRefSelectClick);
+		$('#cite-namedref-select').on('change', CiteTB.namedRefSelectClick);
 		$('#cite-nref-parse').on('click', CiteTB.nrefParseClick);
 	}
 };
@@ -913,7 +913,7 @@ CiteTB.fillNrefPreview = function (parsed) {
 
 // Click handler for the named-ref parsed preview
 CiteTB.nrefParseClick = function () {
-	var choice = $("#cite-namedref-select").val();
+	var choice = $('#cite-namedref-select').val();
 	if (choice === '') {
 		$('#cite-parsed-label').hide();
 		$('#cite-namedref-parsed').text('');
@@ -931,7 +931,7 @@ CiteTB.nrefParseClick = function () {
 // Click handler for the named-ref dropdown
 CiteTB.lastnamedrefchoice = '';
 CiteTB.namedRefSelectClick = function () {
-	var choice = $("#cite-namedref-select").val();
+	var choice = $('#cite-namedref-select').val();
 	if (CiteTB.lastnamedrefchoice === choice) {
 		return;
 	}
@@ -960,7 +960,7 @@ CiteTB.namedRefSelectClick = function () {
 // callback function for parsed preview
 CiteTB.fillTemplatePreview = function (text) {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	var div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
 	div.find('.cite-prev-parsed-label').show();
 	div.find('.cite-preview-parsed').html(text);
 };
@@ -969,7 +969,7 @@ CiteTB.fillTemplatePreview = function (text) {
 CiteTB.prevParseClick = function () {
 	var ref = CiteTB.getRef(true, false);
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	var div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
 	div.find('.cite-prev-parse').hide();
 	CiteTB.parse(ref, CiteTB.fillTemplatePreview);
 };
@@ -977,16 +977,16 @@ CiteTB.prevParseClick = function () {
 // Show/hide the extra fields in the dialog box
 CiteTB.showHideExtra = function () {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
-	var setting = div.find(".cite-form-status").val();
+	var div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
+	var setting = div.find('.cite-form-status').val();
 	if (setting === 'closed') {
-		div.find(".cite-form-status").val('open');
+		div.find('.cite-form-status').val('open');
 		div.find('.cite-extra-fields').show(1, function () {
 			// jQuery adds "display:block", which screws things up
 			div.find('.cite-extra-fields').attr('style', 'width:100%; background-color:transparent;');
 		});
 	} else {
-		div.find(".cite-form-status").val('closed');
+		div.find('.cite-form-status').val('closed');
 		div.find('.cite-extra-fields').hide();
 	}
 };
@@ -994,7 +994,7 @@ CiteTB.showHideExtra = function () {
 // Resets form fields and previews
 CiteTB.resetForm = function () {
 	var template = CiteTB.getOpenTemplate();
-	var div = $("#citetoolbar-" + CiteTB.escStr(template.shortform));
+	var div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
 	div.html(template.getForm());
 };
 
@@ -1030,8 +1030,8 @@ CiteTB.escStr = function (s) {
 // MISC FUNCTIONS
 // Determine which template form is open, and get the template object for it
 CiteTB.getOpenTemplate = function () {
-	var dialogs = $(".ui-dialog-content.ui-widget-content:visible");
-	var templatename = $(dialogs[0]).find(".cite-template").val();
+	var dialogs = $('.ui-dialog-content.ui-widget-content:visible');
+	var templatename = $(dialogs[0]).find('.cite-template').val();
 	return CiteTB.Templates[templatename];
 };
 
