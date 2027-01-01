@@ -68,6 +68,11 @@
 	font: inherit;
 }
 
+/* Override the inline 85% width only while an icon follows the input. */
+.cite-dialog .cite-form-td > input:not(:last-child) {
+	width: calc(100% - 24px) !important;
+}
+
 .cite-dialog-buttons {
 	display: flex;
 	flex-wrap: wrap;
