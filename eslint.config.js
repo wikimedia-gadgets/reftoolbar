@@ -30,8 +30,7 @@ module.exports = defineConfig([
 			'no-useless-escape': 'off',
 			'no-var': 'off',
 			'prefer-arrow-callback': 'off',
-			quotes: 'off',
-			'space-before-function-paren': 'off'
+			quotes: 'off'
 		}
 	},
 	{
