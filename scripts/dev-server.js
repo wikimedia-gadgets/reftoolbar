@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
 			return readFileSync(file, 'utf8');
 		}).join('\n;\n');
 		res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
-		res.end(`mw.loader.using('mediawiki.util').then(function () {\n${bundle}\n});\n`);
+		res.end(`mw.loader.using(['mediawiki.util', 'mediawiki.api']).then(function () {\n${bundle}\n});\n`);
 	} catch (err) {
 		console.error(err.message);
 		res.writeHead(500).end();

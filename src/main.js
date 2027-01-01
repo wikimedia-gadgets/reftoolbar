@@ -418,50 +418,34 @@ CiteTB.loadRefsInternal = function (text) {
 // AJAX FUNCTIONS
 // Parse some wikitext and hand it off to a callback function
 CiteTB.parse = function (text, callback) {
-	$.post(mw.util.wikiScript('api'),
-		{ action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json' },
-		(data) => {
-			const html = data.parse.text['*'];
-			callback(html);
-		},
-		'json'
-	);
+	return new mw.Api().parse(text, { title: mw.config.get('wgPageName') }).then(callback);
 };
 
 // Use the API to expand templates on some text
 CiteTB.expandtemplates = function (text, callback) {
-	return $.post(mw.util.wikiScript('api'),
-		{ action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json' },
-		(data) => {
-			const restext = data.expandtemplates['*'];
-			callback(restext);
-		},
-		'json'
-	);
+	return new mw.Api().post({
+		action: 'expandtemplates',
+		title: mw.config.get('wgPageName'),
+		text
+	}).then(data => callback(data.expandtemplates['*']));
 };
 
 // Function to get the page text
 CiteTB.getPageText = function (callback) {
 	const section = $("input[name='wpSection']").val();
 	if (section !== '') {
-		const postdata = {
+		const params = {
 			action: 'query',
 			prop: 'revisions',
 			rvprop: 'content',
-			pageids: mw.config.get('wgArticleId'),
-			format: 'json'
+			pageids: mw.config.get('wgArticleId')
 		};
 		if (CiteTB.getOption('expandtemplates')) {
-			postdata.rvexpandtemplates = '1';
+			params.rvexpandtemplates = '1';
 		}
-		return $.get(mw.util.wikiScript('api'),
-			postdata,
-			(data) => {
-				const pagetext = data.query.pages[mw.config.get('wgArticleId').toString()].revisions[0]['*'];
-				callback(pagetext);
-			},
-			'json'
-		);
+		return new mw.Api().get(params).then(data => {
+			callback(data.query.pages[params.pageids].revisions[0]['*']);
+		});
 	} else {
 		if (CiteTB.getOption('expandtemplates')) {
 			return CiteTB.expandtemplates($('#wpTextbox1').wikiEditor('getContents').text(), callback);
