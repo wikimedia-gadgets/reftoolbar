@@ -202,9 +202,10 @@ CiteTB.Dialog = class {
 	}
 
 	position(left, top) {
-		top = Math.max(0, Math.min(top, window.innerHeight - this.$dialog.outerHeight()));
-		left = Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth()));
-		this.$dialog.css({ left: window.scrollX + left, top: window.scrollY + top });
+		this.$dialog.css({
+			left: window.scrollX + Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth())),
+			top: window.scrollY + Math.max(0, top)
+		});
 	}
 
 	startDrag(e, isResizing) {

@@ -121,6 +121,19 @@ test('Check runs the selected tests and closes the dialog', async () => {
 	expect(content.parent().css('display')).toBe('none');
 });
 
+test('dragging a tall dialog horizontally preserves its vertical position', async () => {
+	const { openDialog } = await startEditor();
+	const dialog = openDialog('web').parent();
+	dialog.css('height', window.innerHeight);
+	dialog[0].getBoundingClientRect = () => ({ left: 0, top: 100 });
+
+	dialog.find('.cite-dialog-titlebar').trigger($.Event('mousedown', { clientX: 10, clientY: 110 }));
+	$(document).trigger($.Event('mousemove', { clientX: 50, clientY: 110 }));
+	$(document).trigger('mouseup');
+	expect(dialog[0].style.left).toBe('40px');
+	expect(dialog[0].style.top).toBe('100px');
+});
+
 test('moving the mouse after release or close no longer moves the dialog', async () => {
 	const { openDialog } = await startEditor();
 	const dialog = openDialog('web').parent();
