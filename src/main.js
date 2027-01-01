@@ -790,12 +790,13 @@ CiteTB.autoFill = function (data, template, type) {
 
 // FORM DIALOG FUNCTIONS
 // Add new incrementable fields
-CiteTB.incrementFields = function () {
+CiteTB.incrementFields = function (e) {
+	e.preventDefault();
 	const template = CiteTB.getOpenTemplate();
 	const currentrow = $(this).parents('tr')[0];
-	$(this).prev().css('width', '100%');
-	$(this).detach();
 	const elemid = $(this).attr('id');
+	$(this).prev().css('width', '100%');
+	$(this).remove();
 	const res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
 	const increments = template.incrementables[res[2]];
 	increments.val += 1;
