@@ -49,7 +49,7 @@ mw.util.addCSS(`
 	box-sizing: border-box; max-width: 100vw; max-height: 100vh;
 	padding: 0.2em; border: 1px solid var(--border-color-base, #aaa); border-radius: 5px;
 	background: var(--background-color-base, #fff); color: var(--color-base, #222);
-	font: 14px/1.5 Verdana, Arial, sans-serif;
+	font: 0.8em sans-serif;
 }
 .cite-dialog-titlebar {
 	display: flex; align-items: center; justify-content: space-between;
@@ -112,7 +112,7 @@ CiteTB.Dialog = class {
 		}
 		const $resize = $('<div class="cite-dialog-resize">');
 		this.$dialog = $('<div class="cite-dialog" role="dialog" tabindex="-1">')
-			.attr('aria-labelledby', id + '-title').css('width', template ? 680 : 550)
+			.attr('aria-labelledby', id + '-title').css('width', template ? 720 : 550)
 			.append($title, this.$content, $buttons, $resize).hide().appendTo(document.body);
 		$title.on('mousedown touchstart', e => this.startDrag(e, false));
 		$resize.on('mousedown touchstart', e => this.startDrag(e, true));
