@@ -2,11 +2,11 @@
 
 if (window.CiteTB === undefined) {
 	window.CiteTB = {
-		"Templates": {}, // All templates
-		"Options": {}, // Global options
-		"UserOptions": {}, // User options
-		"DefaultOptions": {}, // Script defaults
-		"ErrorChecks": {} // Error check functions
+		Templates: {}, // All templates
+		Options: {}, // Global options
+		UserOptions: {}, // User options
+		DefaultOptions: {}, // Script defaults
+		ErrorChecks: {} // Error check functions
 	};
 }
 
@@ -43,9 +43,9 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				} else if (!this.incrementables[fieldobj.increment_group]) {
 					// Object not yet created
 					this.incrementables[fieldobj.increment_group] = {
-						'fields': [fieldobj],
-						'val': 1,
-						'setup': false
+						fields: [fieldobj],
+						val: 1,
+						setup: false
 					};
 				} else if (this.incrementables[fieldobj.increment_group] && this.incrementables[fieldobj.increment_group].setup) {
 					// Fully initialized from a previous invocation of this function, just resetting the number
