@@ -99,20 +99,21 @@ CiteTB.Dialog = class {
 	constructor({ name, title, template, setup, buttons }) {
 		this.template = template;
 		const id = 'citetoolbar-' + name;
-		const $title = $('<div class="cite-dialog-titlebar">').append(
+		const $title = $('<div>').addClass('cite-dialog-titlebar').append(
 			$('<span>').attr('id', id + '-title').text(mw.msg(title)),
-			$('<button type="button" class="cite-dialog-close">').text('×')
+			$('<button>').attr('type', 'button').addClass('cite-dialog-close').text('×')
 				.attr('aria-label', mw.msg('cite-err-report-close')).on('click', () => this.close())
 		);
-		this.$content = $('<div class="cite-dialog-content">').attr('id', id);
-		const $buttons = $('<div class="cite-dialog-buttons">');
+		this.$content = $('<div>').addClass('cite-dialog-content').attr('id', id);
+		const $buttons = $('<div>').addClass('cite-dialog-buttons');
 		for (const message in buttons) {
-			$('<button type="button">').text(mw.msg(message))
+			$('<button>').attr('type', 'button').text(mw.msg(message))
 				.on('click', () => buttons[message](this)).appendTo($buttons);
 		}
-		const $resize = $('<div class="cite-dialog-resize">');
-		this.$dialog = $('<div class="cite-dialog" role="dialog" tabindex="-1">')
-			.attr('aria-labelledby', id + '-title').css('width', template ? 720 : 550)
+		const $resize = $('<div>').addClass('cite-dialog-resize');
+		this.$dialog = $('<div>').addClass('cite-dialog')
+			.attr({ role: 'dialog', tabindex: -1, 'aria-labelledby': id + '-title' })
+			.css('width', template ? 720 : 550)
 			.append($title, this.$content, $buttons, $resize).hide().appendTo(document.body);
 		$title.on('mousedown touchstart', e => this.startDrag(e, false));
 		$resize.on('mousedown touchstart', e => this.startDrag(e, true));
@@ -123,8 +124,11 @@ CiteTB.Dialog = class {
 				CiteTB.prevParseClick();
 			});
 		} else {
-			this.$content.append($('<img alt="">').attr('src', '//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif'),
-				document.createTextNode(' ' + mw.msg('cite-loading')));
+			const $loading = $('<img>').attr({
+				alt: '',
+				src: '//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif'
+			});
+			this.$content.append($loading, document.createTextNode(' ' + mw.msg('cite-loading')));
 			// Set up each reference dialog once, even if the other dialog loaded the data first.
 			const $submit = $buttons.find('button').first().prop('disabled', true);
 			CiteTB.refsReady.add(() => {
@@ -148,7 +152,7 @@ CiteTB.Dialog = class {
 		}
 		this.modal = CiteTB.getOption('modal');
 		if (this.modal) {
-			this.$overlay = $('<div class="cite-dialog-overlay">').insertBefore(this.$dialog);
+			this.$overlay = $('<div>').addClass('cite-dialog-overlay').insertBefore(this.$dialog);
 			this.$dialog.attr('aria-modal', 'true');
 			this.$background = $('body').children().not(this.$dialog).not(this.$overlay)
 				.not('script, style, link, [inert]').attr('inert', '');
