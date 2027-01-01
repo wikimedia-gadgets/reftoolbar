@@ -116,6 +116,14 @@ for (const autoparse of [true, false]) {
 	});
 }
 
+test('a citation already inserted into the full editor appears only once', async () => {
+	const { openDialog } = await startEditor();
+	window.CiteTB.mainRefList.push({ refname: 'source', content: 'Example' });
+	$('#wpTextbox1').val('<ref name="source">Example</ref>');
+	const dialog = openDialog('cite-toolbar-namedrefs');
+	expect(dialog.find('option')).toHaveLength(2);
+});
+
 test('a page without named references shows an explanation', async () => {
 	const { openDialog } = await startEditor();
 	$('#wpTextbox1').val('<ref>Unnamed</ref>');

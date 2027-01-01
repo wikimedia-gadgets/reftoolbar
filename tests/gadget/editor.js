@@ -24,6 +24,11 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 	});
 
 	const dialogs = {};
+	$.fn.textSelection = jest.fn(function (method) {
+		if (method === 'getContents') {
+			return this.val();
+		}
+	});
 	const toolbars = [];
 	$.fn.wikiEditor = function (method, data) {
 		switch (method) {
@@ -31,8 +36,6 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 				return Object.assign(dialogs, data);
 			case 'addToToolbar':
 				return toolbars.push(data);
-			case 'getContents':
-				return { text: () => this.val() };
 			default:
 				throw new Error('Unexpected WikiEditor method ' + method);
 		}

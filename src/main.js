@@ -370,6 +370,10 @@ CiteTB.loadRefs = function () {
 	if (CiteTB.refsLoaded || (CiteTB.refsRequest && CiteTB.refsRequest.state() === 'pending')) {
 		return;
 	}
+	// A full-page read already includes references inserted through the toolbar.
+	if ($("input[name='wpSection']").val() === '') {
+		CiteTB.mainRefList.length = 0;
+	}
 	CiteTB.refsRequest = CiteTB.getPageText(CiteTB.loadRefsInternal);
 };
 
@@ -462,13 +466,12 @@ CiteTB.getPageText = function (callback) {
 			},
 			'json'
 		);
-	} else {
-		if (CiteTB.getOption('expandtemplates')) {
-			return CiteTB.expandtemplates($('#wpTextbox1').wikiEditor('getContents').text(), callback);
-		} else {
-			callback($('#wpTextbox1').wikiEditor('getContents').text());
-		}
 	}
+	const text = $('#wpTextbox1').textSelection('getContents');
+	if (CiteTB.getOption('expandtemplates')) {
+		return CiteTB.expandtemplates(text, callback);
+	}
+	callback(text);
 };
 
 // Safe version of decodeURIComponent() that doesn't throw exceptions.
