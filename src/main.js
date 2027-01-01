@@ -123,7 +123,7 @@ CiteTB.init = function () {
 		} catch (e) {
 			// TypeError: range is null
 		}
-		temlist[sform] = {label: tem.templatename, action: actionobj};
+		temlist[sform] = { label: tem.templatename, action: actionobj };
 	}
 
 	var refsection = {
@@ -281,7 +281,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 	var template = CiteTB.getOpenTemplate();
 	var templatename = template.templatename;
 	var res = '';
-	var refobj = {shorttag: false};
+	var refobj = { shorttag: false };
 	if (!inneronly) {
 		group = $('#cite-' + CiteTB.escStr(template.shortform) + '-group').val();
 		var refname = $('#cite-' + CiteTB.escStr(template.shortform) + '-name').val();
@@ -352,7 +352,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 // Make a reference to a named ref
 CiteTB.getNamedRef = function (refname, forinsert) {
 	if (forinsert) {
-		CiteTB.mainRefList.push({shorttag: true, refname: refname});
+		CiteTB.mainRefList.push({ shorttag: true, refname: refname });
 	}
 	return '<ref name=' + CiteTB.getQuotedString(refname) + ' />';
 };
@@ -411,7 +411,7 @@ CiteTB.loadRefsInternal = function (text) {
 // Parse some wikitext and hand it off to a callback function
 CiteTB.parse = function (text, callback) {
 	$.post(mw.util.wikiScript('api'),
-		{action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json'},
+		{ action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json' },
 		function (data) {
 			var html = data.parse.text['*'];
 			callback(html);
@@ -423,7 +423,7 @@ CiteTB.parse = function (text, callback) {
 // Use the API to expand templates on some text
 CiteTB.expandtemplates = function (text, callback) {
 	$.post(mw.util.wikiScript('api'),
-		{action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json'},
+		{ action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json' },
 		function (data) {
 			var restext = data.expandtemplates['*'];
 			callback(restext);
