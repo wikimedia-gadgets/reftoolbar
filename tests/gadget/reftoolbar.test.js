@@ -59,6 +59,18 @@ test('standalone imports request local messages and configuration', async () => 
 	expect(mw.loader.load).toHaveBeenCalledTimes(2);
 });
 
+test('rebuilding a citation form does not duplicate access date handlers', async () => {
+	await startEditor();
+	const { CiteTB } = window;
+	const template = CiteTB.Templates['cite web'];
+	const formatDate = jest.spyOn(CiteTB, 'formatDate');
+	const form = $('<div>').appendTo('body');
+	form.append(template.getForm());
+	form.empty().append(template.getForm());
+	$('#cite-date-web-access-date').trigger('click');
+	expect(formatDate).toHaveBeenCalledTimes(1);
+});
+
 for (const template of ['web', 'news', 'book', 'journal']) {
 	test('cite ' + template + ' builds a named citation with two authors', async () => {
 		const { openDialog } = await startEditor();

@@ -27,7 +27,6 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 	this.makeFormInner = function (fields, incrsetup) {
 		let i = 0;
 		const trs = [];
-		const autofills = [];
 		let tr;
 		for (i = 0; i < fields.length; i++) {
 			const fieldobj = fields[i];
@@ -63,7 +62,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-date-' + CiteTB.escStr(this.shortform) + '-' + field);
-				$(document).on('click', '#cite-date-' + CiteTB.escStr(this.shortform) + '-' + field, CiteTB.fillAccessdate);
+				ad.on('click', CiteTB.fillAccessdate);
 			}
 
 			if (fieldobj.autofillid) {
@@ -73,7 +72,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-auto-' + CiteTB.escStr(this.shortform) + '-' + field + '-' + autotype);
-				autofills.push('#cite-auto-' + CiteTB.escStr(this.shortform) + '-' + field + '-' + autotype);
+				ad.on('click', CiteTB.initAutofill);
 			}
 
 			if (fieldobj.increment_button) {
@@ -83,6 +82,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				ad = $('<a />').attr('href', '#');
 				ad.append(im);
 				ad.attr('id', 'cite-incr-' + CiteTB.escStr(this.shortform) + '-' + incrtype);
+				ad.on('click', CiteTB.incrementFields);
 			}
 
 			let display = mw.messages.get('cite-' + labelfield + '-label');
@@ -139,18 +139,8 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
 				trs.push(tr);
 			}
 		}
-		let needsetup = false;
-		for (const g in this.incrementables) {
-			if (!this.incrementables[g].setup) {
-				needsetup = true;
-				$(document).on('click', '#cite-incr-' + CiteTB.escStr(this.shortform) + '-' + g, CiteTB.incrementFields);
-				this.incrementables[g].setup = true;
-			}
-		}
-		if (needsetup || Object.keys(this.incrementables).length === 0) {
-			for (i = 0; i < autofills.length; i++) {
-				$(document).on('click', autofills[i], CiteTB.initAutofill);
-			}
+		for (const group of Object.values(this.incrementables)) {
+			group.setup = true;
 		}
 		return trs;
 
