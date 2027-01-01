@@ -15,7 +15,6 @@ module.exports = defineConfig([
 		languageOptions: { sourceType: 'script' },
 		rules: {
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
-			'comma-dangle': 'off',
 			'dot-notation': 'off',
 			eqeqeq: 'off',
 			'max-len': 'off',
@@ -43,6 +42,7 @@ module.exports = defineConfig([
 		rules: {
 			'array-bracket-spacing': ['error', 'never'],
 			'arrow-parens': 'off',
+			'comma-dangle': 'off',
 			'computed-property-spacing': ['error', 'never'],
 			'space-in-parens': ['error', 'never'],
 			'template-curly-spacing': ['error', 'never'],
