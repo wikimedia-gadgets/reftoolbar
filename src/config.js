@@ -13,7 +13,7 @@
 * year - The full year (4 digits)
 *
 * "autodate fields" is a list of template fields that should have a button to insert the current date
-* 
+*
 * "months" is a list of localized month names
 *
 * "modal" - if true, the dialogs will be modal windows, blocking access to the rest of the window.

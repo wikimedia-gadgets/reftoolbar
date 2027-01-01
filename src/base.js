@@ -229,7 +229,7 @@ window.citeTemplate = function (templatename, shortform, basicfields, expandedfi
     * 'search' - apply a function ro the page text
       * function should accept the page text as a string, return an array of strings
    The strings returned by the function should be valid HTML
-   
+
    func - The function described above
    testname - Name of the error check, must not contain spaces
    desc - A short description of the test
