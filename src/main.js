@@ -145,12 +145,11 @@ CiteTB.Dialog = class {
 			});
 		}
 
-		this.$dialog.css({ left: '', top: '', transform: '', maxHeight: '' })
-			.show();
+		// Center once so adding fields grows the dialog downwards.
+		this.$dialog.css('maxHeight', '').show();
+		const { width, height } = this.$dialog[0].getBoundingClientRect();
+		this.position((window.innerWidth - width) / 2, (window.innerHeight - height) / 2);
 		$(window).on('resize.citeDialog', () => {
-			if (!this.$dialog[0].style.top) {
-				return;
-			}
 			const rect = this.$dialog[0].getBoundingClientRect();
 			this.position(rect.left, rect.top);
 		});
@@ -205,7 +204,7 @@ CiteTB.Dialog = class {
 	position(left, top) {
 		top = Math.max(0, Math.min(top, window.innerHeight - this.$dialog.outerHeight()));
 		left = Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth()));
-		this.$dialog.css({ left, top, transform: 'none', maxHeight: window.innerHeight - top });
+		this.$dialog.css({ left, top, maxHeight: window.innerHeight - top });
 	}
 
 	startDrag(e, isResizing) {
@@ -216,9 +215,6 @@ CiteTB.Dialog = class {
 
 		const start = e.touches ? e.touches[0] : e;
 		const rect = this.$dialog[0].getBoundingClientRect();
-		if (isResizing) {
-			this.position(rect.left, rect.top);
-		}
 
 		const stop = () => {
 			$(document).off('.citeDrag');
