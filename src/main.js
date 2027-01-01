@@ -37,94 +37,279 @@ CiteTB.getOption = function (opt) {
 	return CiteTB.DefaultOptions[opt];
 };
 
-CiteTB.init = function () {
-	/* Main stuff, build the actual toolbar structure
-	 * 1. get the template list, make the dropdown list and set up the template dialog boxes
-	 * 2. actually build the toolbar:
-	 *    * A section for cites
-	 *    ** dropdown for the templates (previously defined)
-	 *    ** button for named refs with a dialog box
-	 *    ** button for errorcheck
-	 * 3. add the whole thing to the main toolbar
-	*/
+// Keep the styles with the script for wikis that import it directly.
+mw.util.addCSS(`
+.cite-dialog-overlay {
+	position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+	background: rgba(170, 170, 170, 0.3); z-index: 1001;
+}
+.cite-dialog {
+	position: fixed; z-index: 1002; left: 50%; top: 50%; transform: translate(-50%, -50%);
+	display: flex; flex-direction: column; overflow: auto;
+	box-sizing: border-box; max-width: 100vw; max-height: 100vh;
+	padding: 0.2em; border: 1px solid var(--border-color-base, #aaa); border-radius: 5px;
+	background: var(--background-color-base, #fff); color: var(--color-base, #222);
+	font: 14px/1.5 Verdana, Arial, sans-serif;
+}
+.cite-dialog-titlebar {
+	display: flex; align-items: center; justify-content: space-between;
+	padding: 0.4em 0.6em 0.4em 1em; border-radius: 4px; font-weight: bold;
+	border: 1px solid var(--border-color-base, #aaa);
+	background: var(--background-color-interactive, #e6e6e6);
+	cursor: move; touch-action: none; user-select: none;
+}
+.cite-dialog-close {
+	background: transparent; border: 0; color: inherit; font: bold 20px/1 sans-serif; cursor: pointer;
+}
+.cite-dialog-content { overflow: auto; padding: 0.5em 1em; flex: 1 1 auto; min-height: 0; }
+.cite-dialog input, .cite-dialog select { box-sizing: border-box; font: inherit; }
+.cite-dialog-buttons {
+	display: flex; flex-wrap: wrap; justify-content: flex-end;
+	border-top: 1px solid var(--border-color-subtle, #aaa); padding: 0.5em 1em;
+}
+.cite-dialog-buttons button {
+	margin: 0.25em 0.2em; padding: 0.35em 0.8em; font: inherit; color: inherit;
+	background: var(--background-color-interactive-subtle, #f2f2f2);
+	border: 1px solid var(--border-color-base, #ccc); border-radius: 4px; cursor: pointer;
+}
+.cite-dialog button:hover { background: var(--background-color-interactive, #ddd); }
+.cite-dialog-resize {
+	position: absolute; bottom: 3px; right: 3px; width: 14px; height: 14px;
+	cursor: se-resize; touch-action: none;
+	background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px);
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+`);
 
+CiteTB.Dialog = class {
+	// WikiEditor passes the editor context to callback actions. Build each dialog on first use.
+	static action(options) {
+		let dialog;
+		return {
+			type: 'callback',
+			execute(context) {
+				if (!dialog) {
+					dialog = new CiteTB.Dialog(options);
+				}
+				dialog.open(context);
+			}
+		};
+	}
+
+	constructor({ name, title, template, setup, buttons }) {
+		this.template = template;
+		const id = 'citetoolbar-' + name;
+		const $title = $('<div class="cite-dialog-titlebar">').append(
+			$('<span>').attr('id', id + '-title').text(mw.msg(title)),
+			$('<button type="button" class="cite-dialog-close">').text('×')
+				.attr('aria-label', mw.msg('cite-err-report-close')).on('click', () => this.close())
+		);
+		this.$content = $('<div class="cite-dialog-content">').attr('id', id);
+		const $buttons = $('<div class="cite-dialog-buttons">');
+		for (const message in buttons) {
+			$('<button type="button">').text(mw.msg(message))
+				.on('click', () => buttons[message](this)).appendTo($buttons);
+		}
+		const $resize = $('<div class="cite-dialog-resize">');
+		this.$dialog = $('<div class="cite-dialog" role="dialog" tabindex="-1">')
+			.attr('aria-labelledby', id + '-title').css('width', template ? 680 : 550)
+			.append($title, this.$content, $buttons, $resize).hide().appendTo(document.body);
+		$title.on('mousedown touchstart', e => this.startDrag(e, false));
+		$resize.on('mousedown touchstart', e => this.startDrag(e, true));
+		this.$dialog.on('keydown', e => this.onKeyDown(e));
+		if (template) {
+			this.$content.on('click', '.cite-prev-parse', e => {
+				e.preventDefault();
+				CiteTB.prevParseClick();
+			});
+		} else {
+			this.$content.append($('<img alt="">').attr('src', '//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif'),
+				document.createTextNode(' ' + mw.msg('cite-loading')));
+			// Set up each reference dialog once, even if the other dialog loaded the data first.
+			const $submit = $buttons.find('button').first().prop('disabled', true);
+			CiteTB.refsReady.add(() => {
+				setup();
+				$submit.prop('disabled', false);
+			});
+		}
+	}
+
+	open(context) {
+		if (CiteTB.activeDialog) {
+			CiteTB.activeDialog.close();
+		}
+		CiteTB.activeDialog = this;
+		this.context = context;
+		context.fn.saveSelection();
+		if (this.template) {
+			this.$content.empty().append(this.template.getForm());
+		} else {
+			CiteTB.loadRefs();
+		}
+		this.modal = CiteTB.getOption('modal');
+		if (this.modal) {
+			this.$overlay = $('<div class="cite-dialog-overlay">').insertBefore(this.$dialog);
+			this.$dialog.attr('aria-modal', 'true');
+			this.$background = $('body').children().not(this.$dialog).not(this.$overlay)
+				.not('script, style, link, [inert]').attr('inert', '');
+			// Older Safari lacks inert. Keep keyboard focus inside the dialog there too.
+			$(document).on('focusin.citeDialog', e => {
+				if (!this.$dialog[0].contains(e.target)) {
+					this.$dialog[0].focus();
+				}
+			});
+		}
+		this.$dialog.css({ left: '', top: '', transform: '', maxHeight: '' }).show();
+		$(window).on('resize.citeDialog', () => {
+			if (!this.$dialog[0].style.top) {
+				return;
+			}
+			const rect = this.$dialog[0].getBoundingClientRect();
+			this.position(rect.left, rect.top);
+		});
+		const field = this.$content.find('input:enabled, select:enabled').first()[0];
+		(field || this.$dialog[0]).focus();
+	}
+
+	close() {
+		this.$dialog.hide().removeAttr('aria-modal');
+		if (this.template) {
+			// Discard the form and detach any outstanding lookups from the next one.
+			this.$content.empty();
+		}
+		$(document).off('.citeDialog .citeDrag');
+		$(window).off('.citeDialog .citeDrag');
+		if (this.modal) {
+			this.$overlay.remove();
+			this.$background.removeAttr('inert');
+			this.$background = null;
+		}
+		CiteTB.activeDialog = null;
+		this.context.fn.restoreSelection();
+	}
+
+	insert(ref) {
+		const $textarea = this.context.$textarea;
+		this.close();
+		if (!$textarea.prop('readOnly')) {
+			$textarea.textSelection('encapsulateSelection', { post: ref });
+		}
+	}
+
+	onKeyDown(e) {
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			this.close();
+		} else if (this.modal && e.key === 'Tab') {
+			// The citation fields use tabindex="1" and precede the title bar close button.
+			const first = this.$content.find('.cite-basic-fields input:enabled')[0] ||
+				this.$dialog.find('.cite-dialog-close')[0];
+			const last = this.$dialog.find('.cite-dialog-buttons button').last()[0];
+			if (e.target === this.$dialog[0] || e.target === (e.shiftKey ? first : last)) {
+				e.preventDefault();
+				(e.shiftKey ? last : first).focus();
+			}
+		}
+	}
+
+	position(left, top) {
+		top = Math.max(0, Math.min(top, window.innerHeight - this.$dialog.outerHeight()));
+		this.$dialog.css({
+			transform: 'none',
+			left: Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth())),
+			top,
+			maxHeight: window.innerHeight - top
+		});
+	}
+
+	startDrag(e, resize) {
+		if (e.target.closest('button') || e.button > 0) {
+			return;
+		}
+		e.preventDefault();
+		const start = e.touches ? e.touches[0] : e;
+		const rect = this.$dialog[0].getBoundingClientRect();
+		if (resize) {
+			this.position(rect.left, rect.top);
+		}
+		const stop = () => {
+			$(document).off('.citeDrag');
+			$(window).off('.citeDrag');
+		};
+		$(window).on('blur.citeDrag', stop);
+		$(document).on('mousemove.citeDrag touchmove.citeDrag', event => {
+			const point = event.touches ? event.touches[0] : event;
+			const dx = point.clientX - start.clientX;
+			const dy = point.clientY - start.clientY;
+			if (resize) {
+				this.$dialog.css({
+					width: Math.min(window.innerWidth - rect.left, Math.max(300, rect.width + dx)),
+					height: Math.min(window.innerHeight - rect.top, Math.max(180, rect.height + dy))
+				});
+			} else {
+				this.position(rect.left + dx, rect.top + dy);
+			}
+		}).on('mouseup.citeDrag touchend.citeDrag touchcancel.citeDrag', stop);
+	}
+};
+
+CiteTB.init = function () {
 	if (typeof $('div[rel=cites]')[0] !== 'undefined') { // Mystery IE bug workaround
 		return;
 	}
 	$('head').trigger('reftoolbarbase');
 	const $target = $('#wpTextbox1');
 	const temlist = {};
-	for (const t in CiteTB.Templates) {
-		const tem = CiteTB.Templates[t];
-		const sform = CiteTB.escStr(tem.shortform);
-		const actionobj = {
-			type: 'dialog',
-			module: 'cite-dialog-' + sform
-		};
-		const dialogobj = {};
-		dialogobj['cite-dialog-' + sform] = {
-			resizeme: false,
-			// * cite-dialog-web
-			// * cite-dialog-news
-			// * cite-dialog-book
-			// * cite-dialog-journal
-			title: mw.message('cite-dialog-' + sform),
-			id: 'citetoolbar-' + sform,
-			init: function () {
-			},
-			html: tem.getInitial(),
-			dialog: {
-				width: 680,
-				open: function () {
-					$(this).html(CiteTB.getOpenTemplate().getForm());
-					/** @param {jQuery.Event} e */
-					$('.cite-prev-parse').on('click', function (e) {
-						e.preventDefault();
-						CiteTB.prevParseClick();
-					});
-				},
+	for (const template of Object.values(CiteTB.Templates)) {
+		const name = CiteTB.escStr(template.shortform);
+		temlist[name] = {
+			label: template.templatename,
+			action: CiteTB.Dialog.action({
+				name,
+				template,
+				title: 'cite-dialog-' + name,
 				buttons: {
-					'cite-form-submit': function () {
-						const ref = CiteTB.getRef(false, true);
-						$(this).dialog('close');
-						$.wikiEditor.modules.toolbar.fn.doAction($(this).data('context'), {
-							type: 'encapsulate',
-							options: {
-								post: ref
-							}
-						}, $(this));
-					},
+					'cite-form-submit': dialog => dialog.insert(CiteTB.getRef(false, true)),
 					'cite-form-showhide': CiteTB.showHideExtra,
-					'cite-refpreview': function () {
-						const ref = CiteTB.getRef(false, false);
-						const template = CiteTB.getOpenTemplate();
-						const div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
-						div.find('.cite-preview-label').show();
-						div.find('.cite-ref-preview').text(ref).show();
-						if (CiteTB.getOption('autoparse')) {
-							CiteTB.prevParseClick();
-						} else {
-							div.find('.cite-prev-parse').show();
-							div.find('.cite-prev-parsed-label').hide();
-							div.find('.cite-preview-parsed').html('');
-						}
-					},
-					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
-					},
-					'cite-form-reset': function () {
-						CiteTB.resetForm();
-					}
+					'cite-refpreview': CiteTB.preview,
+					'wikieditor-toolbar-tool-link-cancel': dialog => dialog.close(),
+					'cite-form-reset': CiteTB.resetForm
 				}
-			}
+			})
 		};
-		try {
-			$target.wikiEditor('addDialog', dialogobj);
-		} catch (e) {
-			// TypeError: range is null
-		}
-		temlist[sform] = { label: tem.templatename, action: actionobj };
 	}
+
+	const namedRefs = CiteTB.Dialog.action({
+		name: 'namedrefs',
+		title: 'cite-named-refs-title',
+		setup: CiteTB.setupNamedRefs,
+		buttons: {
+			'cite-form-submit': dialog => {
+				const name = $('#cite-namedref-select').val();
+				if (name) {
+					dialog.insert(CiteTB.getNamedRef(name, true));
+				}
+			},
+			'wikieditor-toolbar-tool-link-cancel': dialog => dialog.close()
+		}
+	});
+
+	const errorCheck = CiteTB.Dialog.action({
+		name: 'errorcheck',
+		title: 'cite-errorcheck-label',
+		setup: CiteTB.setupErrorCheck,
+		buttons: {
+			'cite-errorcheck-submit': dialog => {
+				let errors = [];
+				for (const input of dialog.$content.find('input:checked').get()) {
+					errors = errors.concat(CiteTB.ErrorChecks[input.value].run());
+				}
+				CiteTB.displayErrors(errors);
+				dialog.close();
+			},
+			'wikieditor-toolbar-tool-link-cancel': dialog => dialog.close()
+		}
+	});
 
 	const refsection = {
 		sections: {
@@ -146,10 +331,7 @@ CiteTB.init = function () {
 						tools: {
 							nrefs: {
 								type: 'button',
-								action: {
-									type: 'dialog',
-									module: 'cite-toolbar-namedrefs'
-								},
+								action: namedRefs,
 								icon: '//thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Nuvola_clipboard_lined.svg/60px-Nuvola_clipboard_lined.svg.png',
 								section: 'cites',
 								group: 'namedrefs',
@@ -162,10 +344,7 @@ CiteTB.init = function () {
 						tools: {
 							echeck: {
 								type: 'button',
-								action: {
-									type: 'dialog',
-									module: 'cite-toolbar-errorcheck'
-								},
+								action: errorCheck,
 								icon: '//thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Nuvola_apps_korganizer-NO.png/60px-Nuvola_apps_korganizer-NO.png',
 								section: 'cites',
 								group: 'errorcheck',
@@ -178,91 +357,6 @@ CiteTB.init = function () {
 		}
 	};
 
-	// WikiEditor creates dialogs on first use, possibly after the other dialog loaded the refs.
-	const defaultdialogs = {
-		'cite-toolbar-errorcheck': {
-			title: mw.message('cite-errorcheck-label'),
-			id: 'citetoolbar-errorcheck',
-			resizeme: false,
-			init: function () {
-				if (CiteTB.refsLoaded) {
-					CiteTB.setupErrorCheck();
-				}
-			},
-			html: '<div id="cite-namedref-loading">' +
-				'<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />' +
-				'&nbsp;' + mw.messages.get('cite-loading') + '</div>',
-			dialog: {
-				width: 550,
-				open: function () {
-					CiteTB.loadRefs();
-				},
-				buttons: {
-					'cite-errorcheck-submit': function () {
-						const errorchecks = $("input[name='cite-err-test']:checked");
-						let errors = [];
-						for (let i = 0; i < errorchecks.length; i++) {
-							errors = errors.concat(CiteTB.ErrorChecks[$(errorchecks[i]).val()].run());
-						}
-						CiteTB.displayErrors(errors);
-						$(this).dialog('close');
-					},
-					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
-					}
-				}
-			}
-		},
-		'cite-toolbar-namedrefs': {
-			title: mw.message('cite-named-refs-title'),
-			resizeme: false,
-			id: 'citetoolbar-namedrefs',
-			html: '<div id="cite-namedref-loading">' +
-				'<img src="//upload.wikimedia.org/wikipedia/commons/4/42/Loading.gif" />' +
-				'&nbsp;' + mw.messages.get('cite-loading') + '</div>',
-			init: function () {
-				if (CiteTB.refsLoaded) {
-					CiteTB.setupNamedRefs();
-				}
-			},
-			dialog: {
-				width: 550,
-				open: function () {
-					CiteTB.loadRefs();
-				},
-				buttons: {
-					'cite-form-submit': function () {
-						const refname = $('#cite-namedref-select').val();
-						if (refname === '') {
-							return;
-						}
-						$(this).dialog('close');
-						$.wikiEditor.modules.toolbar.fn.doAction($(this).data('context'), {
-							type: 'encapsulate',
-							options: {
-								post: CiteTB.getNamedRef(refname, true)
-							}
-						}, $(this));
-					},
-					'wikieditor-toolbar-tool-link-cancel': function () {
-						$(this).dialog('close');
-					}
-				}
-			}
-		}
-	};
-
-	try {
-		$target.wikiEditor('addDialog', defaultdialogs);
-	} catch (e) {
-		// error occurred setting up wikieditor.
-	}
-	$('#citetoolbar-namedrefs').off('dialogopen');
-	if (!CiteTB.getOption('modal')) {
-		mw.util.addCSS('.ui-widget-overlay {' +
-			'display:none !important;' +
-			'}');
-	}
 	try {
 		$target.wikiEditor('addToToolbar', refsection);
 	} catch (e) {
@@ -279,7 +373,7 @@ if (!window.refToolbarUseResourceLoader) {
 
 // Setup the main object
 CiteTB.mainRefList = [];
-CiteTB.refsLoaded = false;
+CiteTB.refsReady = $.Callbacks('once memory');
 
 // REF FUNCTIONS
 // Actually assemble a ref from user input
@@ -367,7 +461,7 @@ CiteTB.getNamedRef = function (refname, forinsert) {
 // Function to load the ref list
 CiteTB.loadRefs = function () {
 	// Section edits and template expansion fetch the text asynchronously.
-	if (CiteTB.refsLoaded || (CiteTB.refsRequest && CiteTB.refsRequest.state() === 'pending')) {
+	if (CiteTB.refsReady.fired() || (CiteTB.refsRequest && CiteTB.refsRequest.state() === 'pending')) {
 		return;
 	}
 	// A full-page read already includes references inserted through the toolbar.
@@ -414,9 +508,7 @@ CiteTB.loadRefsInternal = function (text) {
 		}
 		CiteTB.mainRefList.push(refobj);
 	}
-	CiteTB.refsLoaded = true;
-	CiteTB.setupErrorCheck();
-	CiteTB.setupNamedRefs();
+	CiteTB.refsReady.fire();
 };
 
 // AJAX FUNCTIONS
@@ -658,7 +750,7 @@ CiteTB.initAutofill = function () {
 	}).then(function (results) {
 		// A failed lookup is a 404, which rejects. Do not clear the fields
 		// the user already filled in.
-		if (!results || !results[0]) {
+		if (!results || !results[0] || !document.contains($lookup[0])) {
 			return;
 		}
 		CiteTB.autoFill(CiteTB.transformCitoidResponse(results[0], tem), tem, autotype);
@@ -793,12 +885,13 @@ CiteTB.autoFill = function (data, template, type) {
 
 // FORM DIALOG FUNCTIONS
 // Add new incrementable fields
-CiteTB.incrementFields = function () {
+CiteTB.incrementFields = function (e) {
+	e.preventDefault();
 	const template = CiteTB.getOpenTemplate();
 	const currentrow = $(this).parents('tr')[0];
-	$(this).prev().css('width', '100%');
-	$(this).detach();
 	const elemid = $(this).attr('id');
+	$(this).prev().css('width', '100%');
+	$(this).remove();
 	const res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
 	const increments = template.incrementables[res[2]];
 	increments.val += 1;
@@ -969,21 +1062,27 @@ CiteTB.namedRefSelectClick = function () {
 	}
 };
 
-// callback function for parsed preview
-CiteTB.fillTemplatePreview = function (text) {
-	const template = CiteTB.getOpenTemplate();
-	const div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
-	div.find('.cite-prev-parsed-label').show();
-	div.find('.cite-preview-parsed').html(text);
+CiteTB.preview = function (dialog) {
+	const div = dialog.$content;
+	div.find('.cite-preview-label').show();
+	div.find('.cite-ref-preview').text(CiteTB.getRef(false, false)).show();
+	if (CiteTB.getOption('autoparse')) {
+		CiteTB.prevParseClick();
+	} else {
+		div.find('.cite-prev-parse').show();
+		div.find('.cite-prev-parsed-label').hide();
+		div.find('.cite-preview-parsed').empty();
+	}
 };
 
-// Click handler for template parsed preview
+// Keep the response tied to the form that requested it, even after a reset or reopen.
 CiteTB.prevParseClick = function () {
-	const ref = CiteTB.getRef(true, false);
-	const template = CiteTB.getOpenTemplate();
-	const div = $('#citetoolbar-' + CiteTB.escStr(template.shortform));
-	div.find('.cite-prev-parse').hide();
-	CiteTB.parse(ref, CiteTB.fillTemplatePreview);
+	const form = CiteTB.activeDialog.$content.find('.cite-form-container');
+	form.find('.cite-prev-parse').hide();
+	CiteTB.parse(CiteTB.getRef(true, false), function (text) {
+		form.find('.cite-prev-parsed-label').show();
+		form.find('.cite-preview-parsed').html(text);
+	});
 };
 
 // Show/hide the extra fields in the dialog box
@@ -1042,9 +1141,7 @@ CiteTB.escStr = function (s) {
 // MISC FUNCTIONS
 // Determine which template form is open, and get the template object for it
 CiteTB.getOpenTemplate = function () {
-	const dialogs = $('.ui-dialog-content.ui-widget-content:visible');
-	const templatename = $(dialogs[0]).find('.cite-template').val();
-	return CiteTB.Templates[templatename];
+	return CiteTB.activeDialog && CiteTB.activeDialog.template;
 };
 
 // Display the report for the error checks

@@ -1,13 +1,6 @@
 'use strict';
 
-const { createEditor, loadGadget, toolbarReady } = require('./editor.js');
-
-async function startEditor(options) {
-	const editor = createEditor(options);
-	await loadGadget();
-	toolbarReady();
-	return editor;
-}
+const { createEditor, loadGadget, startEditor, toolbarReady } = require('./editor.js');
 
 test('the gadget waits for WikiEditor and adds Cite only once', async () => {
 	const editor = createEditor();
@@ -70,7 +63,7 @@ for (const template of ['web', 'news', 'book', 'journal']) {
 	test('cite ' + template + ' builds a named citation with two authors', async () => {
 		const { openDialog } = await startEditor();
 		const { CiteTB } = window;
-		openDialog('cite-dialog-' + template);
+		openDialog(template);
 		$('#cite-' + template + '-name').val('Example');
 		$('#cite-' + template + '-group').val('notes');
 		const data = CiteTB.transformCitoidResponse({
@@ -96,7 +89,7 @@ for (const autoparse of [true, false]) {
 			expect(params.action).toBe('parse');
 			callback({ parse: { text: { '*': '<b>' + params.text + '</b>' } } });
 		});
-		openDialog('cite-toolbar-namedrefs');
+		openDialog('namedrefs');
 		const select = $('#cite-namedref-select');
 		expect(select.find('option')).toHaveLength(3);
 		for (const [name, text] of [['001', 'First'], ['1', 'Second']]) {
@@ -120,14 +113,14 @@ test('a citation already inserted into the full editor appears only once', async
 	const { openDialog } = await startEditor();
 	window.CiteTB.mainRefList.push({ refname: 'source', content: 'Example' });
 	$('#wpTextbox1').val('<ref name="source">Example</ref>');
-	const dialog = openDialog('cite-toolbar-namedrefs');
+	const dialog = openDialog('namedrefs');
 	expect(dialog.find('option')).toHaveLength(2);
 });
 
 test('a page without named references shows an explanation', async () => {
 	const { openDialog } = await startEditor();
 	$('#wpTextbox1').val('<ref>Unnamed</ref>');
-	const dialog = openDialog('cite-toolbar-namedrefs');
+	const dialog = openDialog('namedrefs');
 	expect(dialog.text()).toBe(mw.msg('cite-no-namedrefs'));
 });
 
@@ -136,12 +129,12 @@ for (const order of [['namedrefs', 'errorcheck'], ['errorcheck', 'namedrefs']]) 
 		const { openDialog } = await startEditor();
 		$('#wpTextbox1').val('<ref name="example">Example</ref>');
 		for (const name of order) {
-			openDialog('cite-toolbar-' + name);
+			openDialog(name);
 		}
 		expect($('#cite-namedref-select option').last().val()).toBe('example');
 		expect($('#cite-errcheck-list input')).toHaveLength(3);
 		$('#cite-errcheck-list input').first().prop('checked', true);
-		openDialog('cite-toolbar-errorcheck');
+		openDialog('errorcheck');
 		expect($('#cite-errcheck-list input:checked')).toHaveLength(1);
 	});
 }
@@ -155,12 +148,14 @@ test('both dialogs share the pending request for the whole page during a section
 		expect(params.pageids).toBe(123);
 		return request.done(callback);
 	});
-	const dialog = openDialog('cite-toolbar-namedrefs');
+	const dialog = openDialog('namedrefs');
 	expect(dialog.find('select')).toHaveLength(0);
-	openDialog('cite-toolbar-errorcheck');
+	const check = openDialog('errorcheck').siblings('.cite-dialog-buttons').find('button').first();
+	expect(check.prop('disabled')).toBe(true);
 	expect(get).toHaveBeenCalledTimes(1);
 	const revisions = [{ '*': '<ref name="source">From another section</ref>' }];
 	request.resolve({ query: { pages: { 123: { revisions } } } });
+	expect(check.prop('disabled')).toBe(false);
 	expect(dialog.find('option').last().val()).toBe('source');
 	expect($('#cite-errcheck-list input')).toHaveLength(3);
 });
@@ -175,15 +170,15 @@ test('a failed template expansion can be retried when the dialog reopens', async
 		requests.push(request);
 		return request;
 	});
-	openDialog('cite-toolbar-namedrefs');
-	openDialog('cite-toolbar-errorcheck');
+	openDialog('namedrefs');
+	openDialog('errorcheck');
 	expect(requests).toHaveLength(1);
 	requests[0].reject();
-	openDialog('cite-toolbar-namedrefs');
+	openDialog('namedrefs');
 	expect(requests).toHaveLength(2);
 	// An HTTP 200 API error currently throws in the success callback. Reopening must still retry.
 	expect(() => requests[1].resolve({ error: { code: 'maxlag' } })).toThrow(TypeError);
-	openDialog('cite-toolbar-namedrefs');
+	openDialog('namedrefs');
 	expect(requests).toHaveLength(3);
 	requests[2].resolve({ expandtemplates: { '*': '<ref name="expanded">Example</ref>' } });
 	expect($('#cite-namedref-select option').last().val()).toBe('expanded');
@@ -192,7 +187,7 @@ test('a failed template expansion can be retried when the dialog reopens', async
 test('error checks distinguish repeated names from duplicate contents', async () => {
 	const { openDialog } = await startEditor();
 	$('#wpTextbox1').val('<ref name="a">One</ref><ref name="a">Two</ref><ref name="b">One</ref>');
-	openDialog('cite-toolbar-errorcheck');
+	openDialog('errorcheck');
 	const { ErrorChecks } = window.CiteTB;
 	expect($('#cite-errcheck-list input')).toHaveLength(3);
 	expect(ErrorChecks.repeated.run().map(error => error.err)).toEqual(['a']);
