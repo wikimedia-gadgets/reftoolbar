@@ -17,7 +17,6 @@ module.exports = defineConfig([
 			// Existing field names in the public citeTemplate API.
 			camelcase: ['error', { allow: ['^increment_group$', '^increment_button$'] }],
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
-			eqeqeq: 'off',
 			'max-len': 'off',
 			'new-cap': 'off',
 			'no-jquery/no-global-selector': 'off',
