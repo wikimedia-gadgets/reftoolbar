@@ -312,15 +312,11 @@ CiteTB.Dialog = class {
 
 	position(left, top) {
 		top = Math.max(0, Math.min(top, window.innerHeight - this.$dialog.outerHeight()));
-		this.$dialog.css({
-			transform: 'none',
-			left: Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth())),
-			top,
-			maxHeight: window.innerHeight - top
-		});
+		left = Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth()));
+		this.$dialog.css({ left, top, transform: 'none', maxHeight: window.innerHeight - top });
 	}
 
-	startDrag(e, resize) {
+	startDrag(e, isResizing) {
 		if (e.target.closest('button') || e.button > 0) {
 			return;
 		}
@@ -328,7 +324,7 @@ CiteTB.Dialog = class {
 
 		const start = e.touches ? e.touches[0] : e;
 		const rect = this.$dialog[0].getBoundingClientRect();
-		if (resize) {
+		if (isResizing) {
 			this.position(rect.left, rect.top);
 		}
 
@@ -342,7 +338,7 @@ CiteTB.Dialog = class {
 			const point = event.touches ? event.touches[0] : event;
 			const dx = point.clientX - start.clientX;
 			const dy = point.clientY - start.clientY;
-			if (resize) {
+			if (isResizing) {
 				this.$dialog.css({
 					width: Math.min(window.innerWidth - rect.left, Math.max(300, rect.width + dx)),
 					height: Math.min(window.innerHeight - rect.top, Math.max(180, rect.height + dy))
