@@ -146,7 +146,7 @@ CiteTB.Dialog = class {
 		}
 
 		// Center once so adding fields grows the dialog downwards.
-		this.$dialog.css('maxHeight', '').show();
+		this.$dialog.show();
 		const { width, height } = this.$dialog[0].getBoundingClientRect();
 		this.position((window.innerWidth - width) / 2, (window.innerHeight - height) / 2);
 		$(window).on('resize.citeDialog', () => {
@@ -204,7 +204,7 @@ CiteTB.Dialog = class {
 	position(left, top) {
 		top = Math.max(0, Math.min(top, window.innerHeight - this.$dialog.outerHeight()));
 		left = Math.max(0, Math.min(left, window.innerWidth - this.$dialog.outerWidth()));
-		this.$dialog.css({ left, top, maxHeight: window.innerHeight - top });
+		this.$dialog.css({ left: window.scrollX + left, top: window.scrollY + top });
 	}
 
 	startDrag(e, isResizing) {
