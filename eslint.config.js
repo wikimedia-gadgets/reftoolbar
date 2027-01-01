@@ -10,8 +10,11 @@ module.exports = defineConfig([
 		languageOptions: { sourceType: 'commonjs' }
 	},
 	{
-		files: ['tests/gadget*.js', 'tests/editor.js'],
-		extends: [wikimedia('jest')],
+		files: ['tests/**/*.js'],
+		extends: [wikimedia('jest')]
+	},
+	{
+		files: ['tests/gadget/**/*.js'],
 		languageOptions: {
 			globals: { $: 'readonly', mw: 'readonly', window: 'readonly', document: 'readonly' }
 		}

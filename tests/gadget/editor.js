@@ -60,11 +60,11 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 
 // Same order as the refToolbar gadget in gadget-definition.txt.
 async function loadGadget() {
-	require('../src/loader.js');
-	require('../src/base.js');
-	require('../src/main.js');
-	require('../src/messages-en.js');
-	require('../src/config.js');
+	require('../../src/loader.js');
+	require('../../src/base.js');
+	require('../../src/main.js');
+	require('../../src/messages-en.js');
+	require('../../src/config.js');
 	// Queue behind the gadget's document-ready handlers.
 	await $.ready;
 }

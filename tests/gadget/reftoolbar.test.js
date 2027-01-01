@@ -49,18 +49,18 @@ for (const [description, options] of [
 
 test('standalone imports request local messages and configuration', async () => {
 	const { toolbars } = createEditor();
-	require('../src/base.js');
-	require('../src/main.js');
+	require('../../src/base.js');
+	require('../../src/main.js');
 	await $.ready;
 	expect(mw.loader.load).toHaveBeenCalledTimes(1);
 	expect(mw.loader.load).toHaveBeenNthCalledWith(1,
 		expect.stringMatching(/^\/w\/index\.php\?title=MediaWiki:RefToolbarMessages-en\.js&/));
-	require('../src/messages-en.js');
+	require('../../src/messages-en.js');
 	await $.ready;
 	expect(mw.loader.load).toHaveBeenNthCalledWith(2,
 		expect.stringMatching(/^\/w\/index\.php\?title=MediaWiki:RefToolbarConfig\.js&/));
 	expect(toolbars).toHaveLength(0);
-	require('../src/config.js');
+	require('../../src/config.js');
 	await $.ready;
 	expect(toolbars).toHaveLength(1);
 	expect(mw.loader.load).toHaveBeenCalledTimes(2);
