@@ -26,7 +26,6 @@ module.exports = defineConfig([
 			'no-jquery/variable-pattern': 'off',
 			'no-new': 'off',
 			'no-useless-escape': 'off',
-			'no-var': 'off',
 			'prefer-arrow-callback': 'off'
 		}
 	},
