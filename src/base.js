@@ -247,7 +247,7 @@ window.citeErrorCheck = function (obj) {
 				break;
 			case 'search': {
 				const func = this.obj.func;
-				CiteTB.getPageText(function (text) {
+				CiteTB.getPageText((text) => {
 					errors = func(text);
 				});
 				break;

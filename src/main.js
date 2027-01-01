@@ -78,7 +78,7 @@ CiteTB.init = function () {
 				open: function () {
 					$(this).html(CiteTB.getOpenTemplate().getForm());
 					/** @param {jQuery.Event} e */
-					$('.cite-prev-parse').on('click', function (e) {
+					$('.cite-prev-parse').on('click', (e) => {
 						e.preventDefault();
 						CiteTB.prevParseClick();
 					});
@@ -272,7 +272,7 @@ CiteTB.init = function () {
 
 // Standalone imports on other wikis still need their local messages.
 if (!window.refToolbarUseResourceLoader) {
-	$(function () {
+	$(() => {
 		mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
 	});
 }
@@ -420,7 +420,7 @@ CiteTB.loadRefsInternal = function (text) {
 CiteTB.parse = function (text, callback) {
 	$.post(mw.util.wikiScript('api'),
 		{ action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json' },
-		function (data) {
+		(data) => {
 			const html = data.parse.text['*'];
 			callback(html);
 		},
@@ -432,7 +432,7 @@ CiteTB.parse = function (text, callback) {
 CiteTB.expandtemplates = function (text, callback) {
 	return $.post(mw.util.wikiScript('api'),
 		{ action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json' },
-		function (data) {
+		(data) => {
 			const restext = data.expandtemplates['*'];
 			callback(restext);
 		},
@@ -456,7 +456,7 @@ CiteTB.getPageText = function (callback) {
 		}
 		return $.get(mw.util.wikiScript('api'),
 			postdata,
-			function (data) {
+			(data) => {
 				const pagetext = data.query.pages[mw.config.get('wgArticleId').toString()].revisions[0]['*'];
 				callback(pagetext);
 			},
@@ -502,7 +502,7 @@ CiteTB.transformCitoidResponse = function (entry, tem) {
 	// cite book has a chapter field.
 	const isBookSection = entry.itemType === 'bookSection' && tem === 'book';
 
-	Object.keys(entry).forEach(function (key) {
+	Object.keys(entry).forEach((key) => {
 		let value = escapePipes(entry[key]);
 
 		// Zotero has one field name for each item type. The /mediawiki/
@@ -588,7 +588,7 @@ CiteTB.transformCitoidResponse = function (entry, tem) {
 				result.location = value;
 				break;
 			case 'author':
-				value.forEach(function (author) {
+				value.forEach((author) => {
 					// Reject name parts that start with a digit. These are
 					// dates from bad metadata.
 					const firstName = /^\d/.test(author[0]) ? '' : escapePipes(author[0]);
@@ -649,10 +649,10 @@ CiteTB.initAutofill = function () {
 			timeout: 30 * 1000, // 30 seconds
 			type: 'GET'
 		}
-	})).get().always(function () {
+	})).get().always(() => {
 		$loading.remove();
 		$lookup.removeData('loading').show();
-	}).then(function (results) {
+	}).then((results) => {
 		// A failed lookup is a 404, which rejects. Do not clear the fields
 		// the user already filled in.
 		if (!results || !results[0]) {
@@ -991,7 +991,7 @@ CiteTB.showHideExtra = function () {
 	const setting = div.find('.cite-form-status').val();
 	if (setting === 'closed') {
 		div.find('.cite-form-status').val('open');
-		div.find('.cite-extra-fields').show(1, function () {
+		div.find('.cite-extra-fields').show(1, () => {
 			// jQuery adds "display:block", which screws things up
 			div.find('.cite-extra-fields').attr('style', 'width:100%; background-color:transparent;');
 		});
@@ -1061,7 +1061,7 @@ CiteTB.displayErrors = function (errors) {
 	th2.append(ad);
 	tr1.append(th1).append(th2);
 	table.append(tr1);
-	$('#cite-err-check-close').on('click', function () {
+	$('#cite-err-check-close').on('click', () => {
 		$('#cite-err-report').remove();
 	});
 	if (errors.length === 0) {
