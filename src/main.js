@@ -1,20 +1,17 @@
-/* global mw, $ */
+/* global CiteTB */
 // TODO: make autodate an option in the CiteTemplate object, not a preference
 
-// Global object
-// TODO:
-// * Remove this once the page is moved to a module 'ext.gadget.refToolbarDialogs' depending on 'ext.gadget.refToolbarBase'
-if (typeof CiteTB === 'undefined') {
-	var CiteTB = {
-		"Templates": {}, // All templates
-		"Options": {}, // Global options
-		"UserOptions": {}, // User options
-		"DefaultOptions": {}, // Script defaults
-		"ErrorChecks": {} // Error check functions
+// Other wikis may load this file directly without the base module.
+if (window.CiteTB === undefined) {
+	window.CiteTB = {
+		Templates: {}, // All templates
+		Options: {}, // Global options
+		UserOptions: {}, // User options
+		DefaultOptions: {}, // Script defaults
+		ErrorChecks: {} // Error check functions
 	};
 }
 
-// TODO: Move this to [[MediaWiki:Gadget-refToolbarDialogs.css]] and add it to the definition of module 'ext.gadget.refToolbarDialogs'
 mw.util.addCSS(".cite-form-td {" +
 	"height: 0 !important;" +
 	"padding: 0.1em !important;" +
@@ -24,10 +21,10 @@ mw.util.addCSS(".cite-form-td {" +
 CiteTB.DefaultOptions = {
 	"date format": "<year>-<zmonth>-<zdate>",
 	"autodate fields": [],
-	"months": ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-	"modal": true,
-	"autoparse": false,
-	"expandtemplates": false
+	months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+	modal: true,
+	autoparse: false,
+	expandtemplates: false
 };
 
 // Get an option - user settings override global which override defaults
@@ -67,6 +64,10 @@ CiteTB.init = function () {
 		var dialogobj = {};
 		dialogobj['cite-dialog-' + sform] = {
 			resizeme: false,
+			// * cite-dialog-web
+			// * cite-dialog-news
+			// * cite-dialog-book
+			// * cite-dialog-journal
 			title: mw.message('cite-dialog-' + sform),
 			id: 'citetoolbar-' + sform,
 			init: function () {
@@ -122,31 +123,28 @@ CiteTB.init = function () {
 		} catch (e) {
 			// TypeError: range is null
 		}
-		//if (!CiteTB.getOption('modal')) {
-		//$('#citetoolbar-'+sform).dialog('option', 'modal', false);
-		//}
-		temlist[sform] = {label: tem.templatename, action: actionobj};
+		temlist[sform] = { label: tem.templatename, action: actionobj };
 	}
 
 	var refsection = {
-		'sections': {
-			'cites': {
+		sections: {
+			cites: {
 				type: 'toolbar',
 				label: mw.msg('cite-section-label'),
 				groups: {
-					'template': {
+					template: {
 						tools: {
-							'template': {
+							template: {
 								type: 'select',
 								label: mw.msg('cite-template-list'),
 								list: temlist
 							}
 						}
 					},
-					'namedrefs': {
+					namedrefs: {
 						label: mw.msg('cite-named-refs-label'),
 						tools: {
-							'nrefs': {
+							nrefs: {
 								type: 'button',
 								action: {
 									type: 'dialog',
@@ -159,10 +157,10 @@ CiteTB.init = function () {
 							}
 						}
 					},
-					'errorcheck': {
+					errorcheck: {
 						label: mw.msg('cite-errorcheck-label'),
 						tools: {
-							'echeck': {
+							echeck: {
 								type: 'button',
 								action: {
 									type: 'dialog',
@@ -254,8 +252,6 @@ CiteTB.init = function () {
 	}
 	$('#citetoolbar-namedrefs').off('dialogopen');
 	if (!CiteTB.getOption('modal')) {
-		//$('#citetoolbar-namedrefs').dialog('option', 'modal', false);
-		//$('#citetoolbar-errorcheck').dialog('option', 'modal', false);
 		mw.util.addCSS(".ui-widget-overlay {" +
 			"display:none !important;" +
 			"}");
@@ -267,10 +263,12 @@ CiteTB.init = function () {
 	}
 };
 
-// Load local data - messages, cite templates, etc.
-$(document).ready(function () {
-	mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
-});
+// Standalone imports on other wikis still need their local messages.
+if (!window.refToolbarUseResourceLoader) {
+	$(function () {
+		mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarMessages-en.js&action=raw&ctype=text/javascript');
+	});
+}
 
 // Setup the main object
 CiteTB.mainRefList = [];
@@ -283,7 +281,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 	var template = CiteTB.getOpenTemplate();
 	var templatename = template.templatename;
 	var res = '';
-	var refobj = {'shorttag': false};
+	var refobj = { shorttag: false };
 	if (!inneronly) {
 		group = $('#cite-' + CiteTB.escStr(template.shortform) + '-group').val();
 		var refname = $('#cite-' + CiteTB.escStr(template.shortform) + '-name').val();
@@ -305,9 +303,9 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		group = template.incrementables[g];
 		for (i = 1; i <= group.val; i++) {
 			for (j = 0; j < group.fields.length; j++) {
-				var fieldname = group.fields[j].field;
+				const fieldname = group.fields[j].field;
 				var fieldid = fieldname.replace('<N>', i.toString());
-				var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldid).val();
+				const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldid).val();
 				if (field) {
 					content += ' |' + fieldid + '=';
 					content += field.trim();
@@ -319,8 +317,8 @@ CiteTB.getRef = function (inneronly, forinsert) {
 		if (template.basic[i].increment_group) {
 			continue;
 		}
-		var fieldname = template.basic[i].field;
-		var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
+		const fieldname = template.basic[i].field;
+		const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 		if (field) {
 			content += ' |' + fieldname + '=';
 			content += field.trim();
@@ -331,8 +329,8 @@ CiteTB.getRef = function (inneronly, forinsert) {
 			if (template.extra[i].increment_group) {
 				continue;
 			}
-			var fieldname = template.extra[i].field;
-			var field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
+			const fieldname = template.extra[i].field;
+			const field = $('#cite-' + CiteTB.escStr(template.shortform) + '-' + fieldname).val();
 			if (field) {
 				content += ' |' + fieldname + '=';
 				content += field.trim();
@@ -354,7 +352,7 @@ CiteTB.getRef = function (inneronly, forinsert) {
 // Make a reference to a named ref
 CiteTB.getNamedRef = function (refname, forinsert) {
 	if (forinsert) {
-		CiteTB.mainRefList.push({'shorttag': true, 'refname': refname});
+		CiteTB.mainRefList.push({ shorttag: true, refname: refname });
 	}
 	return '<ref name=' + CiteTB.getQuotedString(refname) + ' />';
 };
@@ -379,7 +377,6 @@ CiteTB.loadRefsInternal = function (text) {
 		}
 		var refobj = {};
 		if (ref[9]) { // Content + short tag check
-			//alert('"'+ref[9]+'"');
 			refobj.content = ref[9];
 			refobj.shorttag = false;
 		} else {
@@ -414,7 +411,7 @@ CiteTB.loadRefsInternal = function (text) {
 // Parse some wikitext and hand it off to a callback function
 CiteTB.parse = function (text, callback) {
 	$.post(mw.util.wikiScript('api'),
-		{action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json'},
+		{ action: 'parse', title: mw.config.get('wgPageName'), text: text, prop: 'text', format: 'json' },
 		function (data) {
 			var html = data.parse.text['*'];
 			callback(html);
@@ -426,7 +423,7 @@ CiteTB.parse = function (text, callback) {
 // Use the API to expand templates on some text
 CiteTB.expandtemplates = function (text, callback) {
 	$.post(mw.util.wikiScript('api'),
-		{action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json'},
+		{ action: 'expandtemplates', title: mw.config.get('wgPageName'), text: text, format: 'json' },
 		function (data) {
 			var restext = data.expandtemplates['*'];
 			callback(restext);
@@ -586,7 +583,7 @@ CiteTB.transformCitoidResponse = function (entry, tem) {
 				value.forEach(function (author) {
 					// Reject name parts that start with a digit. These are
 					// dates from bad metadata.
-					var firstName = /^\d/.test(author[0]) ?  '' : escapePipes(author[0]);
+					var firstName = /^\d/.test(author[0]) ? '' : escapePipes(author[0]);
 					var lastName = /^\d/.test(author[1]) ? '' : escapePipes(author[1]);
 					// Accept an institutional author, which has no first name.
 					if (lastName) {
@@ -662,15 +659,14 @@ CiteTB.initAutofill = function () {
 // TODO: Autofill the URL, at least for DOI
 CiteTB.autoFill = function (data, template, type) {
 	var cl = 'cite-' + template + '-';
-	var i, j, coauthors;
 	$('.' + cl + 'title').val(data.title);
 	// Fill in authors
 	if (data.authors && data.authors.length > 0) {
 		if ($('.' + cl + 'last-incr-1').length != 0) {
-			var classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
-			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/;
-			for (var c = 0; c < classes.length; c++) {
+			const classes = $('.' + cl + 'last-incr-1').eq(0).attr('class').split(/\s+/);
+			let group = false;
+			const patt = /cite-[^-]*?-incr-(.*)/;
+			for (let c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];
 					break;
@@ -678,36 +674,36 @@ CiteTB.autoFill = function (data, template, type) {
 			}
 			$('.' + cl + 'last-incr-1').val(data.authors[0][0]);
 			$('.' + cl + 'first-incr-1').val(data.authors[0][1]);
-			elemid = '#cite-incr-' + template + '-' + group;
-			for (var i = 2; i < data.authors.length + 1; i++) {
+			const elemid = '#cite-incr-' + template + '-' + group;
+			for (let i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'last-incr-' + i.toString()).val(data.authors[i - 1][0]);
 				$('.' + cl + 'first-incr-' + i.toString()).val(data.authors[i - 1][1]);
 			}
 		} else if ($('.' + cl + 'author-incr-1').length != 0) {
-			var classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
-			var group = false;
-			var patt = /cite-[^-]*?-incr-(.*)/
-			for (var c = 0; c < classes.length; c++) {
+			const classes = $('.' + cl + 'author-incr-1').eq(0).attr('class').split(/\s+/);
+			let group = false;
+			const patt = /cite-[^-]*?-incr-(.*)/;
+			for (let c = 0; c < classes.length; c++) {
 				if (patt.exec(classes[c])) {
 					group = patt.exec(classes[c])[1];
 					break;
 				}
 			}
 			$('.' + cl + 'author-incr-1').val(data.authors[0].join(', '));
-			elemid = '#cite-incr-' + template + '-' + group;
-			for (var i = 2; i < data.authors.length + 1; i++) {
+			const elemid = '#cite-incr-' + template + '-' + group;
+			for (let i = 2; i < data.authors.length + 1; i++) {
 				$(elemid).trigger('click');
 				$('.' + cl + 'author-incr-' + i.toString()).val(data.authors[i - 1].join(', '));
 			}
 		} else if ($('.' + cl + 'last1').length != 0) {
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				if ($('.' + cl + 'last' + (i + 1)).length) {
 					$('.' + cl + 'last' + (i + 1)).val(data.authors[i][0]);
 					$('.' + cl + 'first' + (i + 1)).val(data.authors[i][1]);
 				} else {
-					coauthors = [];
-					for (j = i; j < data.authors.length; j++) {
+					const coauthors = [];
+					for (let j = i; j < data.authors.length; j++) {
 						coauthors.push(data.authors[j].join(', '));
 					}
 					$('.' + cl + 'coauthors').val(coauthors.join('; '));
@@ -715,12 +711,12 @@ CiteTB.autoFill = function (data, template, type) {
 				}
 			}
 		} else if ($('.' + cl + 'author1').length !== 0) {
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				if ($('.' + cl + 'author' + (i + 1)).length) {
 					$('.' + cl + 'author' + (i + 1)).val(data.authors[i].join(', '));
 				} else {
-					coauthors = [];
-					for (j = i; j < data.authors.length; j++) {
+					const coauthors = [];
+					for (let j = i; j < data.authors.length; j++) {
 						coauthors.push(data.authors[j].join(', '));
 					}
 					$('.' + cl + 'coauthors').val(coauthors.join('; '));
@@ -729,7 +725,7 @@ CiteTB.autoFill = function (data, template, type) {
 			}
 		} else {
 			var authors = [];
-			for (i = 0; data.authors && i < data.authors.length; i++) {
+			for (let i = 0; data.authors && i < data.authors.length; i++) {
 				authors.push(data.authors[i].join(', '));
 			}
 			$('.' + cl + 'authors').val(authors.join('; '));
@@ -787,18 +783,15 @@ CiteTB.autoFill = function (data, template, type) {
 // FORM DIALOG FUNCTIONS
 // Add new incrementable fields
 CiteTB.incrementFields = function () {
-	template = CiteTB.getOpenTemplate();
+	const template = CiteTB.getOpenTemplate();
 	var currentrow = $(this).parents('tr')[0];
 	$(this).prev().css('width', '100%');
 	$(this).detach();
 	var elemid = $(this).attr('id');
 	var res = /^cite\-incr\-(.*?)\-(.*)$/.exec(elemid);
-	group = res[2];
-	increments = template.incrementables[group];
-	fields = increments.fields;
-	incrval = increments.val + 1;
-	template.incrementables[group].val += 1;
-	trs = template.makeFormInner(fields, false);
+	const increments = template.incrementables[res[2]];
+	increments.val += 1;
+	const trs = template.makeFormInner(increments.fields, false);
 	trs.reverse();
 	for (var i = 0; i < trs.length; i++) {
 		$(currentrow).after(trs[i]);

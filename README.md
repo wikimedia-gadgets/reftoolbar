@@ -4,21 +4,23 @@
 
 ## Source files
 
-Each script corresponds to one MediaWiki page. There is no build step.
+The `refToolbar` gadget runs the loader, base script, main script, messages and configuration in that order. The hidden `refToolbarBase` gadget temporarily still serves the same base script as it's being loaded by other wikis. 
+
+There is no build step.
 
 | File | Wiki page | Purpose |
 | --- | --- | --- |
 | `src/loader.js` | [MediaWiki:Gadget-refToolbar.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbar.js) | Start RefToolbar when the editor is ready |
 | `src/base.js` | [MediaWiki:Gadget-refToolbarBase.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarBase.js) | Define citation templates and error checks |
-| `src/main.js` | [MediaWiki:RefToolbar.js](https://en.wikipedia.org/wiki/MediaWiki:RefToolbar.js) | Handle dialogs, autofill and citation insertion |
-| `src/messages-en.js` | [MediaWiki:RefToolbarMessages-en.js](https://en.wikipedia.org/wiki/MediaWiki:RefToolbarMessages-en.js) | Supply English interface messages |
-| `src/config.js` | [MediaWiki:RefToolbarConfig.js](https://en.wikipedia.org/wiki/MediaWiki:RefToolbarConfig.js) | Configure template fields, defaults and error checks |
+| `src/main.js` | [MediaWiki:Gadget-refToolbarMain.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarMain.js) | Handle dialogs, autofill and citation insertion |
+| `src/messages-en.js` | [MediaWiki:Gadget-refToolbarMessages-en.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarMessages-en.js) | Supply English interface messages |
+| `src/config.js` | [MediaWiki:Gadget-refToolbarConfig.js](https://en.wikipedia.org/wiki/MediaWiki:Gadget-refToolbarConfig.js) | Configure template fields, defaults and error checks |
 
-[RefToolbar 1.0](https://en.wikipedia.org/wiki/MediaWiki:RefToolbarLegacy.js) is maintained separately on-wiki.
+[RefToolbar 1.0](https://en.wikipedia.org/wiki/MediaWiki:RefToolbarLegacy.js) is maintained separately on-wiki and loaded as part of the legacyToolbar gadget.
 
 ## History
 
-The initial Git history comes from the five English Wikipedia pages above. Each imported commit links to its source revision in the `Wiki-Revision` trailer. The imported email addresses are synthetic. [`.mailmap`](.mailmap) associates known wiki accounts with their public Git identities.
+The initial Git history comes from the five original English Wikipedia pages. Each imported commit links to its source revision in the `Wiki-Revision` trailer. The imported email addresses are synthetic. [`.mailmap`](.mailmap) associates known wiki accounts with their public Git identities.
 
 ## Development
 
@@ -26,18 +28,32 @@ Use Node.js 22.13 or later in the 22.x series, or Node.js 24 or newer. Run `npm 
 
 - `npm run lint` checks the gadget, deployment script and tests with ESLint.
 - `npm run lint:fix` applies automatic fixes.
-- `npm test` runs the offline deployment tests.
+- `npm test` runs the offline deployment and dev server tests.
+
+### Test on a wiki
+
+Temporarily add this to your `Special:MyPage/common.js` on the test wiki of your choice.
+
+```js
+mw.loader.load('http://localhost:5511');
+```
+
+Run `npm start` and refresh a wikitext edit page to test changes. The server combines all five local scripts on each request. Set `PORT` to change the port and update the URL above to match.
+
+For automatic switching, use the [local deployment settings](#publish-locally) for the same wiki and account, with permission to change preferences. `npm start` reads `.env` automatically. It disables RefToolbar on startup and enables it on Ctrl+C or SIGTERM, even if it was previously disabled. Without credentials, switch the gadget manually in `Special:Preferences`. Check there too if the server stops unexpectedly.
 
 ## Deployment
 
 ### Preview changes
 
-Dry runs compare the same five scripts on each wiki. They ignore credentials and make only anonymous read requests.
+Dry runs compare the same five scripts on each wiki and show the proposed edit summaries. They ignore credentials and make only anonymous read requests.
 
 ```sh
 API_URL=https://test.wikipedia.org/w/api.php npm run deploy -- --dry-run
 API_URL=https://en.wikipedia.org/w/api.php npm run deploy -- --dry-run
 ```
+
+Each edit summary starts with `Repo at <short hash>:` and lists the non-merge commits that changed that file since the page’s last deployment. On the first deployment, the script uses the imported revision if it matches the page. If it cannot identify a starting point, it uses the latest commit for that file.
 
 ### Publish with Gadget Deploy
 

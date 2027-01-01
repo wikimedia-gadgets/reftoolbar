@@ -14,41 +14,23 @@ module.exports = defineConfig([
 		extends: [wikimedia('client', 'jquery', 'mediawiki')],
 		languageOptions: { sourceType: 'script' },
 		rules: {
+			// Existing field names in the public citeTemplate API.
+			camelcase: ['error', { allow: ['^increment_group$', '^increment_button$'] }],
 			// These rules fail on the imported gadget. Re-enable them as we clean it up.
-			'block-scoped-var': 'off',
-			'comma-dangle': 'off',
-			'dot-notation': 'off',
-			'eol-last': 'off',
 			eqeqeq: 'off',
-			indent: 'off',
-			'jsdoc/check-tag-names': 'off',
-			'key-spacing': 'off',
 			'max-len': 'off',
-			'mediawiki/class-doc': 'off',
-			'mediawiki/msg-doc': 'off',
 			'new-cap': 'off',
-			'no-implicit-globals': 'off',
 			'no-jquery/no-global-selector': 'off',
 			'no-jquery/no-jquery-ui': 'off',
 			'no-jquery/no-parse-html-literal': 'off',
-			'no-jquery/no-ready-shorthand': 'off',
 			'no-jquery/no-sizzle': 'off',
 			'no-jquery/variable-pattern': 'off',
-			'no-multi-spaces': 'off',
 			'no-new': 'off',
-			'no-redeclare': 'off',
-			'no-trailing-spaces': 'off',
-			'no-undef': 'off',
-			'no-unused-vars': 'off',
 			'no-use-before-define': 'off',
 			'no-useless-escape': 'off',
 			'no-var': 'off',
-			'object-curly-spacing': 'off',
 			'prefer-arrow-callback': 'off',
-			'quote-props': 'off',
-			quotes: 'off',
-			semi: 'off',
-			'spaced-comment': 'off'
+			quotes: 'off'
 		}
 	},
 	{
@@ -56,6 +38,7 @@ module.exports = defineConfig([
 		rules: {
 			'array-bracket-spacing': ['error', 'never'],
 			'arrow-parens': 'off',
+			'comma-dangle': 'off',
 			'computed-property-spacing': ['error', 'never'],
 			'space-in-parens': ['error', 'never'],
 			'template-curly-spacing': ['error', 'never'],

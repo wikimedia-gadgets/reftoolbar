@@ -1,3 +1,5 @@
+/* global CiteTB, citeTemplate, citeErrorCheck */
+
 /* Sitewide options for the the Cite toolbar button:
 * All options should be specified
 *
@@ -11,7 +13,7 @@
 * year - The full year (4 digits)
 *
 * "autodate fields" is a list of template fields that should have a button to insert the current date
-* 
+*
 * "months" is a list of localized month names
 *
 * "modal" - if true, the dialogs will be modal windows, blocking access to the rest of the window.
@@ -31,236 +33,239 @@
 CiteTB.Options = {
 	"date format": "<date> <monthname> <year>",
 	"autodate fields": ['access-date'],
-	"months": ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-	"modal": true,
-	"autoparse": true,
-	"expandtemplates": false
+	months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+	modal: true,
+	autoparse: true,
+	expandtemplates: false
 };
 
 // Cite template definitions
 new citeTemplate('cite web', 'web',
 	[ // Basic fields
-		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
-		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
-		{"field": "title", "autofillprop": "title"},
-		{"field": "url", "autofillid": "url"},
-		{"field": "website", "autofillprop": "journal"},
-		{"field": "publisher", "autofillprop": "publisher"},
-		{"field": "access-date"},
-		{"field": "ref", "tooltip": "cite-ref-tooltip"}
+		{ field: "last<N>", autofillprop: "last-incr", increment_group: 'author' },
+		{ field: "first<N>", autofillprop: "first-incr", increment_group: 'author', increment_button: true },
+		{ field: "title", autofillprop: "title" },
+		{ field: "url", autofillid: "url" },
+		{ field: "website", autofillprop: "journal" },
+		{ field: "publisher", autofillprop: "publisher" },
+		{ field: "access-date" },
+		{ field: "ref", tooltip: "cite-ref-tooltip" }
 	],
 	[ // Expanded fields
-		{"field": "author<N>", 'increment_group': 'author_alt', 'increment_button': true},
+		{ field: "author<N>", increment_group: 'author_alt', increment_button: true },
 		{
-			"field": "author<N>-link",
-			"tooltip": "cite-authorlink-tooltip",
-			'increment_group': 'authorlink',
-			'increment_button': true
+			field: "author<N>-link",
+			tooltip: "cite-authorlink-tooltip",
+			increment_group: 'authorlink',
+			increment_button: true
 		},
-		{"field": "archive-url"},
-		{"field": "archive-date"},
-		{"field": "location"},
-		{"field": "page", "tooltip": "cite-page-tooltip"},
-		{"field": "pages", "autofillprop": "pages", "tooltip": "cite-pages-tooltip"},
-		{"field": "language", "autofillprop": "language"},
-		{"field": "format"},
-		{"field": "doi", "autofillid": "doi", "autofillprop": "doi"},
-		{"field": "date", "autofillprop": "date"},
-		{"field": "quote"},
-		{"field": "url-status", "tooltip": "cite-urlstatus-tooltip"},
-		{"field": "trans-title"},
+		{ field: "archive-url" },
+		{ field: "archive-date" },
+		{ field: "location" },
+		{ field: "page", tooltip: "cite-page-tooltip" },
+		{ field: "pages", autofillprop: "pages", tooltip: "cite-pages-tooltip" },
+		{ field: "language", autofillprop: "language" },
+		{ field: "format" },
+		{ field: "doi", autofillid: "doi", autofillprop: "doi" },
+		{ field: "date", autofillprop: "date" },
+		{ field: "quote" },
+		{ field: "url-status", tooltip: "cite-urlstatus-tooltip" },
+		{ field: "trans-title" },
 	]);
 
 new citeTemplate('cite news', 'news',
 	[ // Basic fields
-		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
-		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
-		{"field": "title", "autofillprop": "title"},
-		{"field": "url", "autofillid": "url"},
-		{"field": "access-date"},
-		{"field": "work", "tooltip": "cite-work-tooltip", "autofillprop": "journal"},
-		{"field": "agency", "tooltip": "cite-agency-tooltip"},
-		{"field": "volume"},
-		{"field": "issue"},
-		{"field": "publisher", "tooltip": "cite-publisher-tooltip", "autofillprop": "publisher"},
-		{"field": "date", "autofillprop": "date"},
-		{"field": "ref", "tooltip": "cite-ref-tooltip"}
+		{ field: "last<N>", autofillprop: "last-incr", increment_group: 'author' },
+		{ field: "first<N>", autofillprop: "first-incr", increment_group: 'author', increment_button: true },
+		{ field: "title", autofillprop: "title" },
+		{ field: "url", autofillid: "url" },
+		{ field: "access-date" },
+		{ field: "work", tooltip: "cite-work-tooltip", autofillprop: "journal" },
+		{ field: "agency", tooltip: "cite-agency-tooltip" },
+		{ field: "volume" },
+		{ field: "issue" },
+		{ field: "publisher", tooltip: "cite-publisher-tooltip", autofillprop: "publisher" },
+		{ field: "date", autofillprop: "date" },
+		{ field: "ref", tooltip: "cite-ref-tooltip" }
 	],
 	[ // Expanded fields
-		{"field": "author<N>", 'increment_group': 'author_alt', 'increment_button': true},
+		{ field: "author<N>", increment_group: 'author_alt', increment_button: true },
 		{
-			"field": "author<N>-link",
-			"tooltip": "cite-authorlink-tooltip",
-			'increment_group': 'authorlink',
-			'increment_button': true
+			field: "author<N>-link",
+			tooltip: "cite-authorlink-tooltip",
+			increment_group: 'authorlink',
+			increment_button: true
 		},
-		{"field": "archive-url"},
-		{"field": "archive-date"},
-		{"field": "location"},
-		{"field": "page", "tooltip": "cite-page-tooltip"},
-		{"field": "pages", "autofillprop": "pages", "tooltip": "cite-pages-tooltip"},
-		{"field": "language", "autofillprop": "language"},
-		{"field": "format"},
-		{"field": "doi", "autofillid": "doi", "autofillprop": "doi"},
-		{"field": "quote"},
-		{"field": "url-status", "tooltip": "cite-urlstatus-tooltip"},
-		{"field": "trans-title"}
+		{ field: "archive-url" },
+		{ field: "archive-date" },
+		{ field: "location" },
+		{ field: "page", tooltip: "cite-page-tooltip" },
+		{ field: "pages", autofillprop: "pages", tooltip: "cite-pages-tooltip" },
+		{ field: "language", autofillprop: "language" },
+		{ field: "format" },
+		{ field: "doi", autofillid: "doi", autofillprop: "doi" },
+		{ field: "quote" },
+		{ field: "url-status", tooltip: "cite-urlstatus-tooltip" },
+		{ field: "trans-title" }
 	]);
 
 new citeTemplate('cite book', 'book',
 	[ // Basic fields
-		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
-		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
-		{"field": "title", "autofillprop": "title"},
-		{"field": "date", "autofillprop": "date"},
-		{"field": "publisher", "autofillprop": "publisher"},
-		{"field": "location", "autofillprop": "location"},
-		{"field": "isbn", "autofillid": "isbn", "autofillprop": "isbn"},
-		{"field": "page", "tooltip": "cite-page-tooltip"},
-		{"field": "pages", "autofillprop": "pages", "tooltip": "cite-pages-tooltip"},
-		{"field": "edition", "autofillprop": "edition"},
-		{"field": "url", "autofillid": "url"},
-		{"field": "access-date"},
-		{"field": "ref", "tooltip": "cite-ref-tooltip"},
+		{ field: "last<N>", autofillprop: "last-incr", increment_group: 'author' },
+		{ field: "first<N>", autofillprop: "first-incr", increment_group: 'author', increment_button: true },
+		{ field: "title", autofillprop: "title" },
+		{ field: "date", autofillprop: "date" },
+		{ field: "publisher", autofillprop: "publisher" },
+		{ field: "location", autofillprop: "location" },
+		{ field: "isbn", autofillid: "isbn", autofillprop: "isbn" },
+		{ field: "page", tooltip: "cite-page-tooltip" },
+		{ field: "pages", autofillprop: "pages", tooltip: "cite-pages-tooltip" },
+		{ field: "edition", autofillprop: "edition" },
+		{ field: "url", autofillid: "url" },
+		{ field: "access-date" },
+		{ field: "ref", tooltip: "cite-ref-tooltip" },
 	],
 	[ // Expanded fields
-		{"field": "author<N>", 'increment_group': 'author_alt', 'increment_button': true},
+		{ field: "author<N>", increment_group: 'author_alt', increment_button: true },
 		{
-			"field": "author<N>-link",
-			"tooltip": "cite-authorlink-tooltip",
-			'increment_group': 'authorlink',
-			'increment_button': true
+			field: "author<N>-link",
+			tooltip: "cite-authorlink-tooltip",
+			increment_group: 'authorlink',
+			increment_button: true
 		},
-		{"field": "editor<N>-last", "increment_group": "editor"},
-		{"field": "editor<N>-first", "increment_group": "editor", "increment_button": true},
-		{"field": "editor<N>-link", 'increment_group': 'editorlink', 'increment_button': true},
-		{"field": "archive-url"},
-		{"field": "archive-date"},
-		{"field": "language", "autofillprop": "language"},
-		{"field": "format"},
-		{"field": "chapter", "autofillprop": "chapter"},
-		{"field": "quote"},
-		{"field": "url-status", "tooltip": "cite-urlstatus-tooltip"},
-		{"field": "trans-title"}
+		{ field: "editor<N>-last", increment_group: "editor" },
+		{ field: "editor<N>-first", increment_group: "editor", increment_button: true },
+		{ field: "editor<N>-link", increment_group: 'editorlink', increment_button: true },
+		{ field: "archive-url" },
+		{ field: "archive-date" },
+		{ field: "language", autofillprop: "language" },
+		{ field: "format" },
+		{ field: "chapter", autofillprop: "chapter" },
+		{ field: "quote" },
+		{ field: "url-status", tooltip: "cite-urlstatus-tooltip" },
+		{ field: "trans-title" }
 	]);
 
 new citeTemplate('cite journal', 'journal',
 	[ // Basic fields
-		{"field": "last<N>", "autofillprop": "last-incr", 'increment_group': 'author'},
-		{"field": "first<N>", "autofillprop": "first-incr", 'increment_group': 'author', 'increment_button': true},
-		{"field": "title", "autofillprop": "title"},
-		{"field": "journal", "autofillprop": "journal"},
-		{"field": "date", "autofillprop": "date"},
-		{"field": "volume", "autofillprop": "volume"},
-		{"field": "issue", "autofillprop": "issue"},
-		{"field": "page", "tooltip": "cite-page-tooltip"},
-		{"field": "pages", "autofillprop": "pages", "tooltip": "cite-pages-tooltip"},
-		{"field": "doi", "autofillid": "doi", "autofillprop": "doi"},
-		{"field": "pmid", "autofillid": "pmid"},
-		{"field": "url", "autofillid": "url"},
-		{"field": "access-date"},
-		{"field": "ref", "tooltip": "cite-ref-tooltip"},
+		{ field: "last<N>", autofillprop: "last-incr", increment_group: 'author' },
+		{ field: "first<N>", autofillprop: "first-incr", increment_group: 'author', increment_button: true },
+		{ field: "title", autofillprop: "title" },
+		{ field: "journal", autofillprop: "journal" },
+		{ field: "date", autofillprop: "date" },
+		{ field: "volume", autofillprop: "volume" },
+		{ field: "issue", autofillprop: "issue" },
+		{ field: "page", tooltip: "cite-page-tooltip" },
+		{ field: "pages", autofillprop: "pages", tooltip: "cite-pages-tooltip" },
+		{ field: "doi", autofillid: "doi", autofillprop: "doi" },
+		{ field: "pmid", autofillid: "pmid" },
+		{ field: "url", autofillid: "url" },
+		{ field: "access-date" },
+		{ field: "ref", tooltip: "cite-ref-tooltip" },
 	],
 	[ // Expanded fields
-		{"field": "author<N>", 'increment_group': 'author_alt', 'increment_button': true},
+		{ field: "author<N>", increment_group: 'author_alt', increment_button: true },
 		{
-			"field": "author<N>-link",
-			"tooltip": "cite-authorlink-tooltip",
-			'increment_group': 'authorlink',
-			'increment_button': true
+			field: "author<N>-link",
+			tooltip: "cite-authorlink-tooltip",
+			increment_group: 'authorlink',
+			increment_button: true
 		},
-		{"field": "editor<N>-last", "increment_group": "editor"},
-		{"field": "editor<N>-first", "increment_group": "editor", "increment_button": true},
-		{"field": "editor<N>-link", 'increment_group': 'editorlink', 'increment_button': true},
-		{"field": "series"},
-		{"field": "at", "tooltip": "cite-at-tooltip"},
-		{"field": "trans-title"},
-		{"field": "publisher", "autofillprop": "publisher"},
-		{"field": "location"},
-		{"field": "language", "autofillprop": "language"},
-		{"field": "format"},
-		{"field": "issn", "autofillprop": "issn"},
-		{"field": "pmc"},
-		{"field": "oclc"},
-		{"field": "bibcode"},
-		{"field": "id"},
-		{"field": "quote"},
-		{"field": "postscript", "tooltip": "cite-postscript-tooltip"},
-		{"field": "url-status", "tooltip": "cite-urlstatus-tooltip"}
+		{ field: "editor<N>-last", increment_group: "editor" },
+		{ field: "editor<N>-first", increment_group: "editor", increment_button: true },
+		{ field: "editor<N>-link", increment_group: 'editorlink', increment_button: true },
+		{ field: "series" },
+		{ field: "at", tooltip: "cite-at-tooltip" },
+		{ field: "trans-title" },
+		{ field: "publisher", autofillprop: "publisher" },
+		{ field: "location" },
+		{ field: "language", autofillprop: "language" },
+		{ field: "format" },
+		{ field: "issn", autofillprop: "issn" },
+		{ field: "pmc" },
+		{ field: "oclc" },
+		{ field: "bibcode" },
+		{ field: "id" },
+		{ field: "quote" },
+		{ field: "postscript", tooltip: "cite-postscript-tooltip" },
+		{ field: "url-status", tooltip: "cite-urlstatus-tooltip" }
 	]);
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'samecontent', 'desc': 'cite-samecontent-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var refs2 = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag) {
-					if (refs2.includes(reflist[i].content)) {
-						if (!errors.includes(reflist[i].content)) {
-							errors.push(reflist[i].content);
-						}
-					} else {
-						refs2.push(reflist[i].content);
+	type: 'reflist', testname: 'samecontent', desc: 'cite-samecontent-desc',
+	func: function (reflist) {
+		var errors = [];
+		var refs2 = [];
+		for (var i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag) {
+				if (refs2.includes(reflist[i].content)) {
+					if (!errors.includes(reflist[i].content)) {
+						errors.push(reflist[i].content);
 					}
+				} else {
+					refs2.push(reflist[i].content);
 				}
 			}
-			ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-samecontent-error', 'err': errors[j]});
-			}
-			return ret;
 		}
+		const ret = [];
+		for (var j = 0; j < errors.length; j++) {
+			ret.push({ msg: 'cite-samecontent-error', err: errors[j] });
+		}
+		return ret;
 	}
+}
 );
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'repeated', 'desc': 'cite-repeated-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var refs2 = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag && reflist[i].refname) {
-					if (refs2.includes(reflist[i].refname)) {
-						if (!errors.includes(reflist[i].refname)) {
-							errors.push(reflist[i].refname);
-						}
-					} else {
-						refs2.push(reflist[i].refname);
+	type: 'reflist', testname: 'repeated', desc: 'cite-repeated-desc',
+	func: function (reflist) {
+		var errors = [];
+		var refs2 = [];
+		for (var i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag && reflist[i].refname) {
+				if (refs2.includes(reflist[i].refname)) {
+					if (!errors.includes(reflist[i].refname)) {
+						errors.push(reflist[i].refname);
 					}
+				} else {
+					refs2.push(reflist[i].refname);
 				}
 			}
-			ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-repeated-error', 'err': errors[j]});
-			}
-			return ret;
 		}
+		const ret = [];
+		for (var j = 0; j < errors.length; j++) {
+			ret.push({ msg: 'cite-repeated-error', err: errors[j] });
+		}
+		return ret;
 	}
+}
 );
 
 new citeErrorCheck({
-		'type': 'reflist', 'testname': 'undefined', 'desc': 'cite-undefined-desc',
-		'func': function (reflist) {
-			var errors = [];
-			var longrefs = [];
-			for (var i = 0; i < reflist.length; i++) {
-				if (!reflist[i].shorttag && reflist[i].refname) {
-					longrefs.push(reflist[i].refname);
-				}
+	type: 'reflist', testname: 'undefined', desc: 'cite-undefined-desc',
+	func: function (reflist) {
+		var errors = [];
+		var longrefs = [];
+		let i;
+		for (i = 0; i < reflist.length; i++) {
+			if (!reflist[i].shorttag && reflist[i].refname) {
+				longrefs.push(reflist[i].refname);
 			}
-			for (var j = 0; i < reflist.length; j++) {
-				if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
-					errors.push(reflist[i].refname);
-				}
-			}
-			ret = [];
-			for (var j = 0; j < errors.length; j++) {
-				ret.push({'msg': 'cite-undefined-error', 'err': errors[j]});
-			}
-			return ret;
 		}
+		for (let j = 0; i < reflist.length; j++) {
+			if (reflist[i].shorttag && !errors.includes(reflist[i].refname) && !longrefs.includes(reflist[i].refname)) {
+				errors.push(reflist[i].refname);
+			}
+		}
+		const ret = [];
+		for (const err of errors) {
+			ret.push({ msg: 'cite-undefined-error', err: err });
+		}
+		return ret;
 	}
+}
 );
 
-CiteTB.init();
+if (!window.refToolbarUseResourceLoader) {
+	CiteTB.init();
+}

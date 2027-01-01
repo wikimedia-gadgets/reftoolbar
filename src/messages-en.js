@@ -16,7 +16,7 @@ mw.messages.set({
 	'cite-form-submit': 'Insert',
 	'cite-form-showhide': 'Show/hide extra fields',
 	'cite-no-namedrefs': 'Cannot find any named references on the page',
-	'cite-namedrefs-intro' : "Select a name from the list to see the ref content. Click 'Insert' to insert a reference to it in the text.",
+	'cite-namedrefs-intro': "Select a name from the list to see the ref content. Click 'Insert' to insert a reference to it in the text.",
 	'cite-raw-preview': 'Wikitext:',
 	'cite-parsed-label': 'Parsed wikitext:',
 	'cite-form-parse': 'Show parsed preview',
@@ -113,5 +113,7 @@ mw.messages.set({
 	'cite-increment-alt': 'Add another', // Alt text for field increment button, not specific to a particular field
 });
 
-// Load configuration for site
-mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
+// Standalone imports on other wikis still need their local configuration.
+if (!window.refToolbarUseResourceLoader) {
+	mw.loader.load('/w/index.php?title=MediaWiki:RefToolbarConfig.js&action=raw&ctype=text/javascript');
+}
