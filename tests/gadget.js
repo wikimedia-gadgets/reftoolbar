@@ -1,0 +1,204 @@
+'use strict';
+
+const { createEditor, loadGadget, toolbarReady } = require('./editor.js');
+
+async function startEditor(options) {
+	const editor = createEditor(options);
+	await loadGadget();
+	toolbarReady();
+	return editor;
+}
+
+test('the gadget waits for WikiEditor and adds Cite only once', async () => {
+	const editor = createEditor();
+	await loadGadget();
+	expect(editor.toolbars).toHaveLength(0);
+	toolbarReady();
+	toolbarReady();
+	expect(editor.toolbars).toHaveLength(1);
+	expect(editor.toolbars[0].sections.cites.label).toBe('Cite');
+	expect(mw.loader.load).not.toHaveBeenCalled();
+});
+
+test('the toolbar appears on preview even if WikiEditor was already ready', async () => {
+	const editor = createEditor({ action: 'submit' });
+	toolbarReady();
+	await loadGadget();
+	expect(editor.toolbars).toHaveLength(1);
+});
+
+test('leave an existing installation alone', async () => {
+	const editor = createEditor();
+	window.refToolbarInstalled = true;
+	await loadGadget();
+	toolbarReady();
+	expect(editor.toolbars).toHaveLength(0);
+});
+
+for (const [description, options] of [
+	['page views', { action: 'view' }],
+	['non-wikitext pages', { model: 'javascript' }],
+	['read-only textareas', { readonly: true }]
+]) {
+	test('skip the toolbar for ' + description, async () => {
+		const editor = await startEditor(options);
+		expect(editor.toolbars).toHaveLength(0);
+		expect(mw.loader.load).not.toHaveBeenCalled();
+	});
+}
+
+test('standalone imports request local messages and configuration', async () => {
+	const { toolbars } = createEditor();
+	require('../src/base.js');
+	require('../src/main.js');
+	await $.ready;
+	expect(mw.loader.load).toHaveBeenCalledTimes(1);
+	expect(mw.loader.load).toHaveBeenNthCalledWith(1,
+		expect.stringMatching(/^\/w\/index\.php\?title=MediaWiki:RefToolbarMessages-en\.js&/));
+	require('../src/messages-en.js');
+	await $.ready;
+	expect(mw.loader.load).toHaveBeenNthCalledWith(2,
+		expect.stringMatching(/^\/w\/index\.php\?title=MediaWiki:RefToolbarConfig\.js&/));
+	expect(toolbars).toHaveLength(0);
+	require('../src/config.js');
+	await $.ready;
+	expect(toolbars).toHaveLength(1);
+	expect(mw.loader.load).toHaveBeenCalledTimes(2);
+});
+
+for (const template of ['web', 'news', 'book', 'journal']) {
+	test('cite ' + template + ' builds a named citation with two authors', async () => {
+		const { openDialog } = await startEditor();
+		const { CiteTB } = window;
+		openDialog('cite-dialog-' + template);
+		$('#cite-' + template + '-name').val('Example');
+		$('#cite-' + template + '-group').val('notes');
+		const data = CiteTB.transformCitoidResponse({
+			title: 'Science | Art',
+			author: [['Ada', 'Lovelace'], ['Grace', 'Hopper']]
+		}, template);
+		CiteTB.autoFill(data, template, 'url');
+		const citation = '{{cite ' + template + ' |last1=Lovelace |first1=Ada |last2=Hopper |first2=Grace' +
+			' |title=Science {{!}} Art}}';
+		expect(CiteTB.getRef(true, false)).toBe(citation);
+		expect(CiteTB.mainRefList).toHaveLength(0);
+		expect(CiteTB.getRef(false, true)).toBe('<ref name="Example" group="notes">' + citation + '</ref>');
+		expect(CiteTB.mainRefList[0].content).toBe(citation);
+	});
+}
+
+for (const autoparse of [true, false]) {
+	test('named reference previews with autoparse ' + autoparse, async () => {
+		const { openDialog } = await startEditor();
+		window.CiteTB.UserOptions.autoparse = autoparse;
+		$('#wpTextbox1').val('<ref name="001">First</ref><ref name="1">Second</ref><ref name="1" />');
+		const parse = jest.spyOn($, 'post').mockImplementation((url, params, callback) => {
+			expect(params.action).toBe('parse');
+			callback({ parse: { text: { '*': '<b>' + params.text + '</b>' } } });
+		});
+		openDialog('cite-toolbar-namedrefs');
+		const select = $('#cite-namedref-select');
+		expect(select.find('option')).toHaveLength(3);
+		for (const [name, text] of [['001', 'First'], ['1', 'Second']]) {
+			select.val(name).trigger('change');
+			expect($('#cite-namedref-preview').text()).toBe(text);
+			expect($('#cite-namedref-parsed').text()).toBe(autoparse ? text : '');
+			if (!autoparse) {
+				$('#cite-nref-parse').trigger('click');
+			}
+			expect($('#cite-namedref-parsed b').text()).toBe(text);
+			select.trigger('change');
+		}
+		expect(parse).toHaveBeenCalledTimes(2);
+		select.val('').trigger('change');
+		expect($('#cite-namedref-preview').text()).toBe('');
+		expect($('#cite-namedref-parsed').text()).toBe('');
+	});
+}
+
+test('a page without named references shows an explanation', async () => {
+	const { openDialog } = await startEditor();
+	$('#wpTextbox1').val('<ref>Unnamed</ref>');
+	const dialog = openDialog('cite-toolbar-namedrefs');
+	expect(dialog.text()).toBe(mw.msg('cite-no-namedrefs'));
+});
+
+for (const order of [['namedrefs', 'errorcheck'], ['errorcheck', 'namedrefs']]) {
+	test('both dialogs populate when opening ' + order.join(' then '), async () => {
+		const { openDialog } = await startEditor();
+		$('#wpTextbox1').val('<ref name="example">Example</ref>');
+		for (const name of order) {
+			openDialog('cite-toolbar-' + name);
+		}
+		expect($('#cite-namedref-select option').last().val()).toBe('example');
+		expect($('#cite-errcheck-list input')).toHaveLength(3);
+		$('#cite-errcheck-list input').first().prop('checked', true);
+		openDialog('cite-toolbar-errorcheck');
+		expect($('#cite-errcheck-list input:checked')).toHaveLength(1);
+	});
+}
+
+test('both dialogs share the pending request for the whole page during a section edit', async () => {
+	const { openDialog } = await startEditor();
+	$('input[name="wpSection"]').val('2');
+	$('#wpTextbox1').val('<ref name="source" />');
+	const request = $.Deferred();
+	const get = jest.spyOn($, 'get').mockImplementation((url, params, callback) => {
+		expect(params.pageids).toBe(123);
+		return request.done(callback);
+	});
+	const dialog = openDialog('cite-toolbar-namedrefs');
+	expect(dialog.find('select')).toHaveLength(0);
+	openDialog('cite-toolbar-errorcheck');
+	expect(get).toHaveBeenCalledTimes(1);
+	const revisions = [{ '*': '<ref name="source">From another section</ref>' }];
+	request.resolve({ query: { pages: { 123: { revisions } } } });
+	expect(dialog.find('option').last().val()).toBe('source');
+	expect($('#cite-errcheck-list input')).toHaveLength(3);
+});
+
+test('a failed template expansion can be retried when the dialog reopens', async () => {
+	const { openDialog } = await startEditor();
+	window.CiteTB.UserOptions.expandtemplates = true;
+	const requests = [];
+	jest.spyOn($, 'post').mockImplementation((url, params, callback) => {
+		expect(params.action).toBe('expandtemplates');
+		const request = $.Deferred().done(callback);
+		requests.push(request);
+		return request;
+	});
+	openDialog('cite-toolbar-namedrefs');
+	openDialog('cite-toolbar-errorcheck');
+	expect(requests).toHaveLength(1);
+	requests[0].reject();
+	openDialog('cite-toolbar-namedrefs');
+	expect(requests).toHaveLength(2);
+	// An HTTP 200 API error currently throws in the success callback. Reopening must still retry.
+	expect(() => requests[1].resolve({ error: { code: 'maxlag' } })).toThrow(TypeError);
+	openDialog('cite-toolbar-namedrefs');
+	expect(requests).toHaveLength(3);
+	requests[2].resolve({ expandtemplates: { '*': '<ref name="expanded">Example</ref>' } });
+	expect($('#cite-namedref-select option').last().val()).toBe('expanded');
+});
+
+test('error checks distinguish repeated names from duplicate contents', async () => {
+	const { openDialog } = await startEditor();
+	$('#wpTextbox1').val('<ref name="a">One</ref><ref name="a">Two</ref><ref name="b">One</ref>');
+	openDialog('cite-toolbar-errorcheck');
+	const { ErrorChecks } = window.CiteTB;
+	expect($('#cite-errcheck-list input')).toHaveLength(3);
+	expect(ErrorChecks.repeated.run().map(error => error.err)).toEqual(['a']);
+	expect(ErrorChecks.samecontent.run().map(error => error.err)).toEqual(['One']);
+});
+
+test('custom search checks receive the current editor text', async () => {
+	await startEditor();
+	$('#wpTextbox1').val('Unsaved edit');
+	const CiteErrorCheck = window.citeErrorCheck;
+	const check = new CiteErrorCheck({
+		type: 'search',
+		testname: 'custom',
+		func: text => [text]
+	});
+	expect(check.run()).toEqual(['Unsaved edit']);
+});

@@ -5,9 +5,16 @@ const wikimedia = require('eslint-config-wikimedia/flat');
 
 module.exports = defineConfig([
 	{
-		files: ['eslint.config.js', 'scripts/**/*.js', 'tests/**/*.js'],
+		files: ['*.config.js', 'scripts/**/*.js', 'tests/**/*.js'],
 		extends: [wikimedia('server')],
 		languageOptions: { sourceType: 'commonjs' }
+	},
+	{
+		files: ['tests/gadget*.js', 'tests/editor.js'],
+		extends: [wikimedia('jest')],
+		languageOptions: {
+			globals: { $: 'readonly', mw: 'readonly', window: 'readonly', document: 'readonly' }
+		}
 	},
 	{
 		files: ['src/**/*.js'],
