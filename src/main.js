@@ -366,16 +366,11 @@ CiteTB.getNamedRef = function (refname, forinsert) {
 
 // Function to load the ref list
 CiteTB.loadRefs = function () {
-	if (CiteTB.refsLoaded || CiteTB.refsRequest) {
+	// Section edits and template expansion fetch the text asynchronously.
+	if (CiteTB.refsLoaded || (CiteTB.refsRequest && CiteTB.refsRequest.state() === 'pending')) {
 		return;
 	}
 	CiteTB.refsRequest = CiteTB.getPageText(CiteTB.loadRefsInternal);
-	// Section edits and template expansion fetch the text asynchronously.
-	if (CiteTB.refsRequest) {
-		CiteTB.refsRequest.always(() => {
-			CiteTB.refsRequest = null;
-		});
-	}
 };
 
 // Function that actually loads the list from the page text
