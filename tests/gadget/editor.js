@@ -1,6 +1,12 @@
 'use strict';
 
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
+
 afterEach(() => {
+	if (window.CiteTB && window.CiteTB.activeDialog) {
+		window.CiteTB.activeDialog.close();
+	}
 	$(document).off();
 	$('head style').remove();
 	delete window.CiteTB;
@@ -15,6 +21,7 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 	$('#wpTextbox1').prop('readOnly', readonly);
 	mw.config.set({ wgAction: action, wgPageContentModel: model, wgArticleId: 123 });
 	mw.messages = new mw.Map();
+	mw.messages.set('wikieditor-toolbar-tool-link-cancel', 'Cancel');
 	// Hooks remember previous events. Give each test its own set.
 	const hook = mw.hook;
 	jest.spyOn(mw, 'hook').mockImplementation(name => hook(expect.getState().currentTestName + '.' + name));
@@ -23,43 +30,44 @@ function createEditor({ action = 'edit', model = 'wikitext', readonly = false } 
 		throw new Error('Unexpected network request');
 	});
 
-	const dialogs = {};
+	$.fn.textSelection = jest.fn(function (method) {
+		if (method === 'getContents') {
+			return this.val();
+		}
+	});
 	const toolbars = [];
 	$.fn.wikiEditor = function (method, data) {
-		switch (method) {
-			case 'addDialog':
-				return Object.assign(dialogs, data);
-			case 'addToToolbar':
-				return toolbars.push(data);
-			case 'getContents':
-				return { text: () => this.val() };
-			default:
-				throw new Error('Unexpected WikiEditor method ' + method);
+		if (method !== 'addToToolbar') {
+			throw new Error('Unexpected WikiEditor method ' + method);
+		}
+		toolbars.push(data);
+	};
+
+	const context = {
+		$textarea: $('#wpTextbox1'),
+		fn: {
+			saveSelection: jest.fn(),
+			restoreSelection: jest.fn()
 		}
 	};
 
-	// WikiEditor creates the dialog on first use and calls open on every visit.
-	let activeDialog;
 	function openDialog(name) {
-		const { id, html, init, dialog } = dialogs[name];
-		let element = document.getElementById(id);
-		if (!element) {
-			element = $('<div>').attr('id', id).addClass('ui-dialog-content ui-widget-content')
-				.html(html).appendTo('body')[0];
-			// jsdom has no layout. Give the dialog a width for jQuery's :visible selector.
-			Object.defineProperty(element, 'offsetWidth', { get: () => activeDialog === element ? 500 : 0 });
-			init.call(element);
-		}
-		activeDialog = element;
-		dialog.open.call(element);
-		return $(element);
+		const { template, namedrefs, errorcheck } = toolbars[0].sections.cites.groups;
+		const tools = {
+			namedrefs: namedrefs.tools.nrefs,
+			errorcheck: errorcheck.tools.echeck,
+			...template.tools.template.list
+		};
+		tools[name].action.execute(context);
+		return $('#citetoolbar-' + name);
 	}
 
-	return { toolbars, openDialog };
+	return { toolbars, openDialog, context };
 }
 
 // Same order as the refToolbar gadget in gadget-definition.txt.
 async function loadGadget() {
+	mw.util.addCSS(readFileSync(path.join(__dirname, '../../src/main.css'), 'utf8'));
 	require('../../src/loader.js');
 	require('../../src/base.js');
 	require('../../src/main.js');
@@ -73,4 +81,11 @@ function toolbarReady() {
 	mw.hook('wikiEditor.toolbarReady').fire();
 }
 
-module.exports = { createEditor, loadGadget, toolbarReady };
+async function startEditor(options) {
+	const editor = createEditor(options);
+	await loadGadget();
+	toolbarReady();
+	return editor;
+}
+
+module.exports = { createEditor, loadGadget, startEditor, toolbarReady };

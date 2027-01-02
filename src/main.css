@@ -1,0 +1,110 @@
+.cite-form-td {
+	height: 0 !important;
+	padding: 0.1em !important;
+}
+
+.cite-dialog-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(170, 170, 170, 0.3);
+	z-index: 1001;
+}
+
+.cite-dialog {
+	position: absolute;
+	z-index: 1002;
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+	box-sizing: border-box;
+	max-width: 100vw;
+	padding: 0.2em;
+	border: 1px solid var(--border-color-base, #aaa);
+	border-radius: 5px;
+	background: var(--background-color-base, #fff);
+	color: var(--color-base, #222);
+	font: 0.8em sans-serif;
+}
+
+.cite-dialog-titlebar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.4em 0.6em 0.4em 1em;
+	border-radius: 4px;
+	font-weight: bold;
+	border: 1px solid var(--border-color-base, #aaa);
+	background: var(--background-color-interactive, #e6e6e6);
+	cursor: move;
+	touch-action: none;
+	user-select: none;
+}
+
+.cite-dialog-close {
+	background: transparent;
+	border: 0;
+	color: inherit;
+	font: bold 20px/1 sans-serif;
+	cursor: pointer;
+}
+
+.cite-dialog-content {
+	overflow: auto;
+	padding: 0.5em 1em;
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.cite-dialog input,
+.cite-dialog select {
+	box-sizing: border-box;
+	font: inherit;
+}
+
+/* Override the inline 85% width only while an icon follows the input. */
+.cite-dialog .cite-form-td > input:not(:last-child) {
+	width: calc(100% - 24px) !important;
+}
+
+.cite-dialog .cite-form-td img {
+	width: 20px;
+	height: 20px;
+}
+
+.cite-dialog-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	border-top: 1px solid var(--border-color-subtle, #aaa);
+	padding: 0.5em 1em;
+}
+
+.cite-dialog-buttons button {
+	margin: 0.25em 0.2em;
+	padding: 0.35em 0.8em;
+	font: inherit;
+	color: inherit;
+	background: var(--background-color-interactive-subtle, #f2f2f2);
+	border: 1px solid var(--border-color-base, #ccc);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.cite-dialog button:hover {
+	background: var(--background-color-interactive, #ddd);
+}
+
+.cite-dialog-resize {
+	position: absolute;
+	bottom: 3px;
+	right: 3px;
+	width: 14px;
+	height: 14px;
+	cursor: se-resize;
+	touch-action: none;
+	background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px);
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}

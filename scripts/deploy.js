@@ -11,6 +11,7 @@ const ENWIKI = 'https://en.wikipedia.org/w/api.php';
 
 // Publish the entry point last.
 const TARGETS = [
+	{ file: 'src/main.css', title: 'MediaWiki:Gadget-refToolbar.css' },
 	{ file: 'src/base.js', title: 'MediaWiki:Gadget-refToolbarBase.js' },
 	{ file: 'src/config.js', title: 'MediaWiki:Gadget-refToolbarConfig.js' },
 	{ file: 'src/messages-en.js', title: 'MediaWiki:Gadget-refToolbarMessages-en.js' },
@@ -97,8 +98,9 @@ async function deploy({ site, accessToken, username, password, dryRun = false })
 		const page = response.query.pages.find((p) => p.title === title);
 		const revision = page?.revisions?.[0];
 		const slot = revision?.slots?.main;
-		if (slot?.contentmodel !== 'javascript' || typeof slot.content !== 'string') {
-			throw new Error('Missing or unreadable JavaScript page: ' + title);
+		const model = file.endsWith('.css') ? 'css' : 'javascript';
+		if (slot?.contentmodel !== model || typeof slot.content !== 'string') {
+			throw new Error('Missing or unreadable ' + model + ' page: ' + title);
 		}
 		if (slot.content.trimEnd() === text) {
 			console.log(`${title}: unchanged`);

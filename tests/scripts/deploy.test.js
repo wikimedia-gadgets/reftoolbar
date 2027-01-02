@@ -33,12 +33,12 @@ afterEach(() => {
 	}
 });
 
-function page(title, file) {
+function page(title, file, contentmodel = 'javascript') {
 	// eslint-disable-next-line security/detect-non-literal-fs-filename -- Fixed test filenames.
 	const content = readFileSync(path.join(__dirname, '../../src', file), 'utf8');
 	return {
 		title: 'MediaWiki:' + title,
-		revisions: [{ slots: { main: { contentmodel: 'javascript', content } } }]
+		revisions: [{ slots: { main: { contentmodel, content } } }]
 	};
 }
 
@@ -49,7 +49,8 @@ function mockWiki() {
 		page('Gadget-refToolbarBase.js', 'base.js'),
 		page('Gadget-refToolbarMain.js', 'main.js'),
 		page('Gadget-refToolbarConfig.js', 'config.js'),
-		page('Gadget-refToolbarMessages-en.js', 'messages-en.js')
+		page('Gadget-refToolbarMessages-en.js', 'messages-en.js'),
+		page('Gadget-refToolbar.css', 'main.css', 'css')
 	];
 	const calls = [];
 	const response = { query: { pages } };
@@ -90,7 +91,7 @@ function mockWiki() {
 }
 
 for (const site of [enwiki, testwiki]) {
-	test('dry run checks all five pages anonymously on ' + site, async () => {
+	test('dry run checks all pages anonymously on ' + site, async () => {
 		const { calls, pages } = mockWiki();
 		await deploy({ ...options, site, dryRun: true, username: 'Test', password: 'mock' });
 		expect(calls).toHaveLength(1);
@@ -102,12 +103,29 @@ for (const site of [enwiki, testwiki]) {
 		expect(params.rvprop).toBe('content|comment');
 		expect(params.titles.split('|').sort()).toEqual(pages.map((p) => p.title).sort());
 	});
+
+	test('a missing stylesheet stops deployment before any writes on ' + site, async () => {
+		const { calls, pages } = mockWiki();
+		pages[5] = { title: pages[5].title, missing: true };
+		pages[2].revisions[0].slots.main.content = '// old main script';
+		await expect(deploy({ ...options, site })).rejects.toThrow(pages[5].title);
+		expect(calls.every((c) => c.params.action === 'query')).toBe(true);
+	});
 }
 
 test('unchanged pages are skipped', async () => {
 	const { calls } = mockWiki();
 	await deploy(options);
 	expect(calls.map((c) => c.params.action)).toEqual(['query', 'query']);
+});
+
+test('an existing stylesheet is updated without recreating it', async () => {
+	const { calls, pages } = mockWiki();
+	pages[5].revisions[0].slots.main.content = '/* old styles */';
+	await deploy(options);
+	const edits = calls.filter((c) => c.params.action === 'edit');
+	expect(edits).toHaveLength(1);
+	expect(edits[0].params).toMatchObject({ title: pages[5].title, nocreate: '1' });
 });
 
 test('saves only changed pages with OAuth and the loader last', async () => {
