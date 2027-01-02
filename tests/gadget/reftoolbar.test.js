@@ -105,8 +105,9 @@ for (const autoparse of [true, false]) {
 		window.CiteTB.UserOptions.autoparse = autoparse;
 		$('#wpTextbox1').val('<ref name="001">First</ref><ref name="1">Second</ref><ref name="1" />');
 		const parse = jest.spyOn(window.CiteTB, 'parse');
-		jest.spyOn(mw.Api.prototype, 'post').mockImplementation(({ action, text }) => {
+		jest.spyOn(mw.Api.prototype, 'post').mockImplementation(({ action, formatversion, text }) => {
 			expect(action).toBe('parse');
+			expect(formatversion).toBe(2);
 			return $.Deferred().resolve({ parse: { text: '<b>' + text + '</b>' } });
 		});
 		openDialog('cite-toolbar-namedrefs');
@@ -162,9 +163,9 @@ test('both dialogs share the pending request for the whole page during a section
 	expect(dialog.find('select')).toHaveLength(0);
 	openDialog('cite-toolbar-errorcheck');
 	expect(get).toHaveBeenCalledTimes(1);
-	expect(get).toHaveBeenCalledWith(expect.objectContaining({ pageids: 123, rvprop: 'content' }));
-	const revisions = [{ '*': '<ref name="source">From another section</ref>' }];
-	request.resolve({ query: { pages: { 123: { revisions } } } });
+	expect(get).toHaveBeenCalledWith(expect.objectContaining({ formatversion: 2, pageids: 123, rvprop: 'content' }));
+	const revisions = [{ content: '<ref name="source">From another section</ref>' }];
+	request.resolve({ query: { pages: [{ pageid: 123, revisions }] } });
 	await window.CiteTB.refsRequest;
 	expect(dialog.find('option').last().val()).toBe('source');
 	expect($('#cite-errcheck-list input')).toHaveLength(3);
@@ -175,7 +176,10 @@ test('a failed template expansion can be retried when the dialog reopens', async
 	window.CiteTB.UserOptions.expandtemplates = true;
 	const requests = [];
 	$.ajax.mockImplementation(({ data }) => {
-		expect(new URLSearchParams(data).get('action')).toBe('expandtemplates');
+		const params = new URLSearchParams(data);
+		expect(params.get('action')).toBe('expandtemplates');
+		expect(params.get('formatversion')).toBe('2');
+		expect(params.get('prop')).toBe('wikitext');
 		const request = $.Deferred();
 		requests.push(request);
 		return request;
@@ -192,7 +196,7 @@ test('a failed template expansion can be retried when the dialog reopens', async
 	await expect(window.CiteTB.refsRequest).rejects.toBe('maxlag');
 	openDialog('cite-toolbar-namedrefs');
 	expect(requests).toHaveLength(3);
-	requests[2].resolve({ expandtemplates: { '*': '<ref name="expanded">Example</ref>' } });
+	requests[2].resolve({ expandtemplates: { wikitext: '<ref name="expanded">Example</ref>' } });
 	await window.CiteTB.refsRequest;
 	expect($('#cite-namedref-select option').last().val()).toBe('expanded');
 });

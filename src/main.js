@@ -425,9 +425,11 @@ CiteTB.parse = function (text, callback) {
 CiteTB.expandtemplates = function (text, callback) {
 	return new mw.Api().post({
 		action: 'expandtemplates',
+		formatversion: 2,
+		prop: 'wikitext',
 		title: mw.config.get('wgPageName'),
 		text
-	}).then(data => callback(data.expandtemplates['*']));
+	}).then(data => callback(data.expandtemplates.wikitext));
 };
 
 // Function to get the page text
@@ -436,6 +438,7 @@ CiteTB.getPageText = function (callback) {
 	if (section !== '') {
 		const params = {
 			action: 'query',
+			formatversion: 2,
 			prop: 'revisions',
 			rvprop: 'content',
 			pageids: mw.config.get('wgArticleId')
@@ -444,7 +447,7 @@ CiteTB.getPageText = function (callback) {
 			params.rvexpandtemplates = '1';
 		}
 		return new mw.Api().get(params).then(data => {
-			callback(data.query.pages[params.pageids].revisions[0]['*']);
+			callback(data.query.pages[0].revisions[0].content);
 		});
 	} else {
 		if (CiteTB.getOption('expandtemplates')) {
