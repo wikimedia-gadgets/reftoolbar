@@ -857,7 +857,7 @@ CiteTB.autoFill = function (data, template, type) {
 };
 
 // FORM DIALOG FUNCTIONS
-// Add new incrementable fields
+// Older copies of refToolbarBase on other wikis still use this handler for table rows.
 CiteTB.incrementFields = function (e) {
 	e.preventDefault();
 	const template = CiteTB.getOpenTemplate();
@@ -1068,10 +1068,7 @@ CiteTB.showHideExtra = function () {
 	const setting = div.find('.cite-form-status').val();
 	if (setting === 'closed') {
 		div.find('.cite-form-status').val('open');
-		div.find('.cite-extra-fields').show(1, () => {
-			// jQuery adds "display:block", which screws things up
-			div.find('.cite-extra-fields').attr('style', 'width:100%; background-color:transparent;');
-		});
+		div.find('.cite-extra-fields').show();
 	} else {
 		div.find('.cite-form-status').val('closed');
 		div.find('.cite-extra-fields').hide();
