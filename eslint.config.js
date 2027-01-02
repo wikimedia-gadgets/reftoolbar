@@ -33,8 +33,7 @@ module.exports = defineConfig([
 			'no-jquery/no-parse-html-literal': 'off',
 			'no-jquery/variable-pattern': 'off',
 			'no-new': 'off',
-			'no-useless-escape': 'off',
-			'prefer-arrow-callback': 'off'
+			'no-useless-escape': 'off'
 		}
 	},
 	{

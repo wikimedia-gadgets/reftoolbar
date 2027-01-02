@@ -25,7 +25,7 @@ test('serves one uncached script in dependency order', async () => {
 	expect(response.headers.get('content-type')).toMatch(/javascript/);
 	expect(response.headers.get('cache-control')).toBe('no-store');
 	const bundle = await response.text();
-	expect(bundle).toMatch(/^mw\.loader\.using\('mediawiki\.util'\)/);
+	expect(bundle).toMatch(/^mw\.loader\.using\(\['mediawiki\.util', 'mediawiki\.api'\]\)/);
 	const css = readFileSync(path.join(__dirname, '../../src/main.css'), 'utf8');
 	expect(bundle).toContain(`mw.util.addCSS(${JSON.stringify(css)})`);
 	let index = -1;

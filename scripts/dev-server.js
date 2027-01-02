@@ -30,7 +30,7 @@ const server = http.createServer((req, res) => {
 			return readFileSync(file, 'utf8');
 		}).join('\n;\n');
 
-		const code = `mw.loader.using('mediawiki.util').then(function () {
+		const code = `mw.loader.using(['mediawiki.util', 'mediawiki.api']).then(function () {
 mw.util.addCSS(${JSON.stringify(css)});
 ${bundle}
 });

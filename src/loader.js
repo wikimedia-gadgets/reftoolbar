@@ -22,7 +22,7 @@
 		mw.config.get('wgPageContentModel') === 'wikitext' &&
 		!$('#wpTextbox1[readonly]').length
 	) {
-		$(function () {
+		$(() => {
 			mw.hook('wikiEditor.toolbarReady').add(() => {
 				if (!window.refToolbarInstalled) {
 					window.refToolbarInstalled = true;

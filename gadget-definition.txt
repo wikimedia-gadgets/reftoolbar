@@ -1,2 +1,2 @@
-* refToolbar [default |dependencies=mediawiki.util |actions=edit |contentModels=wikitext] |refToolbar.js |refToolbarBase.js |refToolbarMain.js |refToolbarMessages-en.js |refToolbarConfig.js |refToolbar.css
+* refToolbar [default |dependencies=mediawiki.util,mediawiki.api |actions=edit |contentModels=wikitext] |refToolbar.js |refToolbarBase.js |refToolbarMain.js |refToolbarMessages-en.js |refToolbarConfig.js |refToolbar.css
 * refToolbarBase [hidden] |refToolbarBase.js
